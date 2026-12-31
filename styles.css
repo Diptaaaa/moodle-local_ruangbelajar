@@ -1,0 +1,9098 @@
+/* Ruang Belajar - learner portal. Colours: red #D9242A, navy #172E55, cream #F1DDBD, page #FAF6EF. */
+
+/* ---------- Base type: works on Boost and any Boost child theme ---------- */
+.local-ruangbelajar .rb-display {
+    font-family: var(--rb-font-display, inherit);
+    font-weight: 700;
+    letter-spacing: .01em;
+    color: #172E55;
+    line-height: 1.15;
+}
+
+.local-ruangbelajar .rb-eyebrow {
+    display: inline-block;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #B51D22; /* 4.5:1 or more on cream (WCAG AA). */
+}
+
+.local-ruangbelajar #page-header {
+    display: none;
+}
+
+.local-ruangbelajar #page.drawers .main-inner {
+    background-color: transparent;
+    padding-top: 0;
+    margin-top: 0;
+}
+
+.rb-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem 0 3rem;
+    color: #27324A;
+}
+
+.rb-title {
+    font-size: 2.25rem;
+    margin: 0 0 .25rem;
+}
+
+.rb-h2 {
+    font-size: 1.75rem;
+    margin: 0 0 .15rem;
+}
+
+.rb-subtitle {
+    color: #5B6475;
+    margin: 0;
+}
+
+/* ---------- Hero ---------- */
+.rb-hero {
+    background-color: #F1DDBD;
+    border-radius: 0 0 28px 28px;
+    margin: 0 -.5rem;
+    padding: 2rem 1.5rem 4.25rem;
+}
+
+.rb-hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.rb-hero-title {
+    font-size: 2.5rem;
+    margin: .35rem 0 .35rem;
+}
+
+.rb-hero-meta {
+    margin: 0;
+    color: #4A5363; /* 4.5:1 or more on the cream hero (WCAG AA). */
+    font-weight: 600;
+}
+
+.rb-hero-mascot {
+    width: 150px;
+    height: auto;
+    flex-shrink: 0;
+    filter: drop-shadow(0 8px 14px rgba(23, 46, 85, .18));
+}
+
+/* ---------- Summary cards ---------- */
+.rb-page-home {
+    padding-top: 0;
+}
+
+.rb-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: -3rem 0 1.75rem;
+    position: relative;
+    z-index: 2;
+}
+
+.rb-summary-card {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 16px;
+    padding: 1rem 1.15rem;
+    box-shadow: 0 8px 24px rgba(23, 46, 85, .08);
+}
+
+.rb-summary-value {
+    display: block;
+    color: #172E55;
+    font-size: 1rem;
+    line-height: 1.3;
+}
+
+.rb-summary-sub {
+    display: block;
+    color: #5B6475;
+    font-size: .82rem;
+}
+
+.rb-ring {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    transform: rotate(-90deg);
+}
+
+.rb-ring-track,
+.rb-ring-value {
+    fill: none;
+    stroke-width: 6;
+}
+
+.rb-ring-track {
+    stroke: #F3E7D3;
+}
+
+.rb-ring-value {
+    stroke: #D9242A;
+    stroke-linecap: round;
+}
+
+.rb-summary-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.rb-summary-icon-red {
+    background: #FDECEC;
+    color: #D9242A;
+}
+
+.rb-summary-icon-gold {
+    background: #FDF3D3;
+    color: #A87A00;
+}
+
+/* ---------- Pills & progress ---------- */
+.rb-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    padding: .2rem .65rem;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.rb-pill-cream {
+    background: #F6E9D2;
+    color: #6B4F23;
+}
+
+.rb-pill-amber {
+    background: #F2C230;
+    color: #3D2E00;
+    margin-top: .25rem;
+}
+
+.rb-pill-green {
+    background: #E3F4EA;
+    color: #1E7A47;
+}
+
+.rb-pill-muted {
+    background: #EFF0F2;
+    color: #5B6475;
+}
+
+.rb-progress {
+    height: 6px;
+    border-radius: 999px;
+    background: #F3E7D3;
+    overflow: hidden;
+}
+
+.rb-progress span {
+    display: block;
+    height: 100%;
+    background: #D9242A;
+    border-radius: 999px;
+    min-width: 0;
+}
+
+.rb-progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: .8rem;
+    color: #5B6475;
+    margin: .6rem 0 .35rem;
+}
+
+/* ---------- Continue learning ---------- */
+.rb-continue {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 16px;
+    padding: 1.1rem;
+    margin-bottom: 2.25rem;
+    color: inherit;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .06);
+    transition: box-shadow .15s ease, transform .15s ease;
+}
+
+.rb-continue:hover,
+.rb-continue:focus {
+    color: inherit;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(23, 46, 85, .10);
+    transform: translateY(-2px);
+}
+
+.rb-continue-thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 2.6rem;
+}
+
+.rb-continue-thumb img,
+.rb-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.rb-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 48px;
+    height: 48px;
+    margin: -24px 0 0 -24px;
+    border-radius: 50%;
+    background: #D9242A;
+    color: #fff;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+}
+
+.rb-continue > * {
+    min-width: 0;
+}
+
+.rb-continue-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .4rem .5rem;
+}
+
+.rb-continue-top .rb-pill {
+    white-space: normal;
+    max-width: 100%;
+}
+
+.rb-continue-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #172E55;
+    margin: .5rem 0 0;
+}
+
+.rb-continue-btn {
+    margin-top: 1rem;
+    min-width: 140px;
+}
+
+/* ---------- Category cards ---------- */
+.rb-section-head {
+    margin-bottom: 1.25rem;
+}
+
+.rb-grid {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.rb-grid-categories {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.rb-grid-materials {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.rb-catcard {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 16px;
+    color: inherit;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .06);
+    transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+
+.rb-catcard:hover,
+.rb-catcard:focus {
+    border-color: #D9242A;
+    box-shadow: 0 8px 24px rgba(217, 36, 42, .12);
+    transform: translateY(-2px);
+    color: inherit;
+    text-decoration: none;
+}
+
+.rb-caticon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: #D9242A;
+    color: #fff;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.rb-catcard-body {
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+    flex: 1;
+}
+
+.rb-catcard-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+}
+
+.rb-catcard-count {
+    font-size: .78rem;
+    color: #5B6475;
+    font-weight: 600;
+}
+
+.rb-catname {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #172E55;
+    margin: 0;
+    flex: 1;
+}
+
+.rb-catlink {
+    color: #D9242A;
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+/* ---------- Category page ---------- */
+.rb-back {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .3rem .85rem;
+    margin-bottom: 1rem;
+    border-radius: 999px;
+    background: #FDECEC;
+    color: #B51D22; /* Darker brand red for 4.5:1 on the pink pill (WCAG AA). */
+    font-size: .85rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.rb-back:hover {
+    background: #FAD9DA;
+    color: #8F161A;
+    text-decoration: none;
+}
+
+/* Top row of a category page: back link left, view switch right (managers only). */
+.rb-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: 1rem;
+}
+
+.rb-topbar .rb-back {
+    margin-bottom: 0;
+}
+
+/* "Learner view | Moodle page" switch, used on the Ruang Belajar page and the Moodle course page. */
+.rb-viewswitch {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 999px;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .05);
+}
+
+.rb-viewswitch-opt {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    min-height: 36px;
+    padding: .3rem .9rem;
+    border-radius: 999px;
+    color: #4A5363;
+    font-size: .85rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.rb-viewswitch-opt:hover,
+.rb-viewswitch-opt:focus {
+    background: #F7F1E8;
+    color: #172E55;
+    text-decoration: none;
+}
+
+.rb-viewswitch-opt.active,
+.rb-viewswitch-opt.active:hover,
+.rb-viewswitch-opt.active:focus {
+    background: #172E55;
+    color: #fff;
+}
+
+.rb-viewswitch-opt:focus-visible {
+    outline: 2px solid #172E55;
+    outline-offset: 2px;
+}
+
+/* Moodle course page: keep the switch from squeezing the course title. */
+.header-actions-container .rb-viewswitch {
+    flex-shrink: 0;
+}
+
+@media (max-width: 575.98px) {
+    /* Full-width switch with two equal halves under the back link / course title. */
+    .rb-viewswitch {
+        display: flex;
+        width: 100%;
+    }
+    .rb-viewswitch-opt {
+        flex: 1 1 0;
+        justify-content: center;
+        min-height: 40px;
+        padding: .3rem .5rem;
+        gap: .35rem;
+        font-size: .8rem;
+    }
+    /* Moodle course page: put the switch on its own row instead of squeezing the title. */
+    #page-header .d-flex.align-items-center:has(.rb-viewswitch) {
+        flex-wrap: wrap;
+        row-gap: .75rem;
+    }
+    #page-header .d-flex.align-items-center:has(.rb-viewswitch) > .me-auto {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+    #page-header .header-actions-container:has(.rb-viewswitch) {
+        flex: 1 1 100%;
+        margin-left: 0 !important;
+    }
+    #page-header .header-action:has(.rb-viewswitch) {
+        margin-left: 0 !important;
+    }
+}
+
+.rb-head {
+    margin-bottom: 1.5rem;
+}
+
+.rb-head-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.rb-head-main {
+    flex: 1 1 420px;
+}
+
+.rb-head-progress {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-top: .85rem;
+    max-width: 420px;
+}
+
+.rb-head-progress .rb-progress {
+    flex: 1;
+}
+
+.rb-head-progress-label {
+    font-size: .82rem;
+    font-weight: 700;
+    color: #5B6475;
+    white-space: nowrap;
+}
+
+.rb-tools {
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+}
+
+.rb-search {
+    min-width: 260px;
+    border-radius: 999px;
+    background: #fff;
+}
+
+.rb-manage {
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.rb-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: 1.5rem;
+}
+
+.rb-filters-label {
+    color: #5B6475;
+    font-size: .9rem;
+    margin-right: .25rem;
+}
+
+.rb-chip {
+    border: 1px solid #E8E1D6;
+    background: #fff;
+    color: #27324A;
+    border-radius: 999px;
+    padding: .4rem 1rem;
+    font-size: .88rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    min-height: 40px;
+}
+
+.rb-chip:hover {
+    border-color: #D6CCBC;
+    background: #FFFCF7;
+}
+
+.rb-chip.active,
+.rb-chip.active i {
+    background: #172E55;
+    border-color: #172E55;
+    color: #fff !important;
+}
+
+.rb-section {
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.rb-section-title {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #172E55;
+    padding-bottom: .9rem;
+    margin: 0 0 1.15rem;
+    border-bottom: 1px solid #F1ECE3;
+}
+
+.rb-card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 14px;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .06);
+    transition: box-shadow .15s ease, transform .15s ease;
+}
+
+.rb-card:hover,
+.rb-card:focus {
+    box-shadow: 0 8px 24px rgba(23, 46, 85, .10);
+    transform: translateY(-2px);
+    color: inherit;
+    text-decoration: none;
+}
+
+.rb-thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.6rem;
+    color: #fff;
+}
+
+.rb-thumb-video { background: linear-gradient(135deg, #172E55, #D9242A); }
+.rb-thumb-ebook { background: linear-gradient(135deg, #172E55, #3A64A8); }
+.rb-thumb-link  { background: linear-gradient(135deg, #14532D, #1E9E5A); }
+.rb-thumb-kuis  { background: linear-gradient(135deg, #4C1D95, #7A4CC2); }
+.rb-thumb-tugas { background: linear-gradient(135deg, #7C2D12, #E07A1F); }
+
+.rb-card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .35rem;
+    padding: .9rem 1rem 1.1rem;
+    flex: 1;
+}
+
+.rb-card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #172E55;
+    margin: 0;
+}
+
+.rb-card:hover .rb-card-title {
+    color: #D9242A;
+}
+
+.rb-card-desc {
+    color: #5B6475;
+    font-size: .85rem;
+    margin: 0 0 .25rem;
+}
+
+.rb-type-video { color: #D9242A; }
+.rb-type-ebook { color: #24427A; }
+.rb-type-link  { color: #1E9E5A; }
+.rb-type-kuis  { color: #7A4CC2; }
+.rb-type-tugas { color: #E07A1F; }
+
+.rb-empty {
+    padding: 3rem 1rem;
+    text-align: center;
+    color: #5B6475;
+    background: #fff;
+    border: 1px dashed #D6CCBC;
+    border-radius: 16px;
+}
+
+.rb-empty img {
+    width: 110px;
+    height: auto;
+    margin-bottom: .75rem;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 991.98px) {
+    .rb-grid-categories,
+    .rb-grid-materials {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .rb-continue {
+        grid-template-columns: 240px 1fr;
+    }
+    .rb-summary-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: .6rem;
+    }
+    .rb-summary-value {
+        font-size: .95rem;
+    }
+    .rb-hero-title {
+        font-size: 2.1rem;
+    }
+    .rb-hero-mascot {
+        width: 120px;
+    }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 575.98px) {
+    .rb-page {
+        padding: 1rem 1rem 2.5rem;
+    }
+    .rb-page-home {
+        padding-top: 0;
+    }
+    .rb-hero {
+        margin: 0;
+        border-radius: 0 0 22px 22px;
+        padding: 1.25rem 1rem 3.75rem;
+    }
+    .rb-hero-title {
+        font-size: 1.7rem;
+    }
+    .rb-hero-mascot {
+        width: 84px;
+    }
+    .rb-summary {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: .75rem;
+        margin: -2.75rem -1rem 1.5rem;
+        padding: 0 1rem .5rem;
+        -webkit-overflow-scrolling: touch;
+    }
+    .rb-summary-card {
+        flex: 0 0 82%;
+        flex-direction: row;
+        align-items: center;
+        scroll-snap-align: start;
+    }
+    .rb-continue {
+        grid-template-columns: 1fr;
+        gap: .9rem;
+        padding: .85rem;
+    }
+    .rb-continue-btn {
+        width: 100%;
+    }
+    .rb-grid-categories,
+    .rb-grid-materials {
+        grid-template-columns: 1fr;
+        gap: .85rem;
+    }
+    .rb-catcard {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: .85rem;
+        padding: 1rem;
+    }
+    .rb-title {
+        font-size: 1.8rem;
+    }
+    .rb-tools {
+        width: 100%;
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+    .rb-search {
+        min-width: 0;
+        width: 100%;
+        min-height: 44px;
+    }
+    .rb-filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin: 0 -1rem 1.25rem;
+        padding: 0 1rem .4rem;
+    }
+    .rb-filters-label {
+        display: none;
+    }
+    .rb-section {
+        padding: 1rem;
+    }
+}
+
+/* =====================================================================
+   Player page (view.php): video, PDF reader, link
+   ===================================================================== */
+.rb-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem;
+    font-size: .85rem;
+    color: #5B6475;
+    margin-bottom: 1rem;
+}
+
+.rb-crumbs a {
+    color: #D9242A;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.rb-crumbs a:hover {
+    text-decoration: underline;
+}
+
+.rb-player-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 1.75rem;
+    align-items: start;
+}
+
+.rb-video {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #0B1426;
+    box-shadow: 0 10px 30px rgba(23, 46, 85, .18);
+}
+
+.rb-video iframe,
+.rb-video video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #0B1426;
+}
+
+.rb-player-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin: 1.4rem 0 .75rem;
+}
+
+.rb-player-head-main {
+    min-width: 0;
+}
+
+.rb-player-type {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.rb-player-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #172E55;
+    margin: .3rem 0 .25rem;
+    line-height: 1.25;
+}
+
+.rb-player-meta {
+    color: #5B6475;
+    font-size: .9rem;
+    margin: 0;
+}
+
+.rb-player-donepill {
+    margin-top: .3rem;
+    flex-shrink: 0;
+}
+
+.rb-player-desc {
+    color: #27324A;
+    margin-bottom: 1rem;
+}
+
+.rb-player-desc p:last-child {
+    margin-bottom: 0;
+}
+
+.rb-player-desc img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+.rb-keypoints {
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 16px;
+    padding: 0;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .06);
+}
+
+.rb-keypoints summary {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    padding: 1rem 1.25rem;
+    font-weight: 700;
+    color: #172E55;
+    cursor: pointer;
+    list-style: none;
+}
+
+.rb-keypoints summary::-webkit-details-marker {
+    display: none;
+}
+
+.rb-keypoints summary .fa {
+    color: #E0A800;
+}
+
+.rb-keypoints summary::after {
+    content: "";
+    margin-left: auto;
+    width: .55rem;
+    height: .55rem;
+    border-right: 2px solid #5B6475;
+    border-bottom: 2px solid #5B6475;
+    transform: rotate(45deg);
+    transition: transform .15s ease;
+}
+
+.rb-keypoints[open] summary::after {
+    transform: rotate(-135deg);
+}
+
+.rb-keypoints ul {
+    margin: 0;
+    padding: 0 1.25rem 1.1rem 1.25rem;
+    list-style: none;
+    border-top: 1px solid #F1ECE3;
+}
+
+.rb-keypoints li {
+    position: relative;
+    padding: .6rem 0 0 1.4rem;
+}
+
+.rb-keypoints li::before {
+    content: "";
+    position: absolute;
+    left: .2rem;
+    top: 1.05rem;
+    width: .45rem;
+    height: .45rem;
+    border-radius: 50%;
+    background: #D9242A;
+}
+
+.rb-player-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .65rem;
+    padding-top: .25rem;
+}
+
+.rb-tool-grow {
+    flex: 1 1 auto;
+}
+
+.btn.rb-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 44px;
+    padding: .55rem 1.35rem;
+    border-radius: 999px;
+    border: 2px solid #D9242A;
+    background: #D9242A;
+    color: #fff;
+    font-weight: 700;
+}
+
+.btn.rb-mark:hover,
+.btn.rb-mark:focus {
+    background: #B51D22;
+    border-color: #B51D22;
+    color: #fff;
+}
+
+.btn.rb-mark.is-done {
+    background: #E3F4EA;
+    border-color: #BFE5CD;
+    color: #1E7A47;
+}
+
+.btn.rb-mark.is-done:hover,
+.btn.rb-mark.is-done:focus {
+    background: #D2EDDC;
+    border-color: #1E7A47;
+    color: #1E7A47;
+}
+
+.btn.rb-mark:disabled {
+    opacity: .7;
+}
+
+.btn.rb-btn-navy,
+.btn.rb-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    min-height: 44px;
+    padding: .55rem 1.2rem;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.btn.rb-btn-navy {
+    border: 2px solid #172E55;
+    color: #172E55;
+    background: transparent;
+}
+
+.btn.rb-btn-navy:hover,
+.btn.rb-btn-navy:focus {
+    background: #172E55;
+    color: #fff;
+}
+
+.btn.rb-btn-ghost {
+    border: 2px solid transparent;
+    color: #5B6475;
+    background: transparent;
+}
+
+.btn.rb-btn-ghost:hover,
+.btn.rb-btn-ghost:focus {
+    color: #172E55;
+    background: #F3EDE3;
+}
+
+.rb-player-autonote {
+    font-size: .85rem;
+    color: #5B6475;
+}
+
+/* Materials list */
+.rb-player-side {
+    position: sticky;
+    top: calc(60px + 1rem);
+}
+
+.rb-side-card {
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 16px;
+    padding: 1.1rem .75rem .75rem;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .06);
+}
+
+.rb-side-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #172E55;
+    margin: 0 .5rem .75rem;
+}
+
+.rb-side-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: calc(100vh - 220px);
+    overflow-y: auto;
+    position: relative;
+}
+
+.rb-side-item {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .65rem .75rem;
+    border-radius: 10px;
+    border-left: 3px solid transparent;
+    color: #27324A;
+    font-size: .9rem;
+    text-decoration: none;
+}
+
+.rb-side-item:hover,
+.rb-side-item:focus {
+    background: #FFF6F0;
+    color: #172E55;
+    text-decoration: none;
+}
+
+.rb-side-item.is-current {
+    background: #FDECEC;
+    border-left-color: #D9242A;
+    color: #172E55;
+    font-weight: 700;
+}
+
+.rb-side-icon {
+    width: 1.1rem;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.rb-side-name {
+    flex: 1;
+    min-width: 0;
+}
+
+.rb-side-check {
+    color: #1E9E5A;
+    flex-shrink: 0;
+}
+
+/* Link material */
+.rb-linkcard {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .06);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Pattern pattern on the right edge only, fading out towards the text so it never sits behind it. */
+.rb-linkcard::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 260px;
+    background: url([[pix:local_ruangbelajar|pattern]]) right top / 130px auto repeat;
+    opacity: .5;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 75%);
+    mask-image: linear-gradient(to right, transparent, #000 75%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.rb-linkcard-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #14532D, #1E9E5A);
+    color: #fff;
+    font-size: 1.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.rb-linkcard-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.rb-linkcard-host {
+    font-weight: 700;
+    color: #172E55;
+    font-size: 1.1rem;
+    overflow-wrap: anywhere;
+}
+
+.rb-linkcard-hint {
+    color: #5B6475;
+    font-size: .85rem;
+}
+
+.rb-linkcard-btn {
+    border-radius: 999px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Phone bottom bar (video / link) */
+.rb-bottombar {
+    display: none;
+}
+
+/* ---------- PDF reader ---------- */
+.rb-reader {
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(23, 46, 85, .10);
+}
+
+.rb-reader-toolbar {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    padding: .45rem .6rem;
+    background: #172E55;
+    color: #fff;
+}
+
+.rb-tool {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 .55rem;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #fff;
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.rb-tool:hover,
+.rb-tool:focus {
+    background: rgba(255, 255, 255, .14);
+    color: #fff;
+    text-decoration: none;
+}
+
+.rb-tool:disabled {
+    opacity: .4;
+    background: transparent;
+}
+
+.rb-tool[aria-pressed="true"] {
+    background: rgba(255, 255, 255, .16);
+}
+
+.rb-tool-download {
+    background: #D9242A;
+    padding: 0 .9rem;
+    margin-left: .25rem;
+}
+
+.rb-tool-download:hover,
+.rb-tool-download:focus {
+    background: #B51D22;
+}
+
+.rb-tool-sep {
+    width: 1px;
+    height: 22px;
+    background: rgba(255, 255, 255, .22);
+    margin: 0 .3rem;
+}
+
+.rb-reader-pageno {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    font-size: .9rem;
+    white-space: nowrap;
+}
+
+.rb-pageinput {
+    width: 3.2rem;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 700;
+    color: #172E55;
+    -moz-appearance: textfield;
+}
+
+.rb-pageinput::-webkit-outer-spin-button,
+.rb-pageinput::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.rb-reader-zoom {
+    min-width: 3.2rem;
+    text-align: center;
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.rb-reader-body {
+    display: flex;
+    height: clamp(480px, calc(100vh - 230px), 1100px);
+    background: #ECE6DC;
+}
+
+.rb-reader-thumbs {
+    width: 172px;
+    flex-shrink: 0;
+    overflow-y: auto;
+    padding: .9rem .75rem;
+    background: #F4EFE7;
+    border-right: 1px solid #E2DACD;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+    position: relative;
+}
+
+.rb-reader.thumbs-hidden .rb-reader-thumbs,
+.rb-reader.is-single .rb-reader-thumbs,
+.rb-reader.is-single .rb-tool-thumbs,
+.rb-reader.is-failed .rb-reader-thumbs {
+    display: none;
+}
+
+.rb-thumb-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .3rem;
+    padding: .4rem;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #5B6475;
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+.rb-thumb-page:hover {
+    background: #EAE2D5;
+}
+
+.rb-thumb-canvas {
+    display: block;
+    width: 100%;
+    background: #fff;
+    border-radius: 3px;
+    box-shadow: 0 1px 4px rgba(23, 46, 85, .18);
+    overflow: hidden;
+}
+
+.rb-thumb-canvas canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.rb-thumb-page.is-active {
+    color: #D9242A;
+}
+
+.rb-thumb-page.is-active .rb-thumb-canvas {
+    outline: 3px solid #D9242A;
+    outline-offset: 2px;
+}
+
+.rb-reader-pages {
+    flex: 1;
+    min-width: 0;
+    overflow: auto;
+    padding: 1.25rem;
+    position: relative;
+}
+
+.rb-reader-pages:focus-visible {
+    outline: 3px solid #F2C230;
+    outline-offset: -3px;
+}
+
+.rb-pdf-page {
+    margin: 0 auto 1rem;
+    background: #fff;
+    border-radius: 3px;
+    box-shadow: 0 4px 16px rgba(23, 46, 85, .14);
+    overflow: hidden;
+}
+
+.rb-pdf-page canvas {
+    display: block;
+}
+
+.rb-reader-status,
+.rb-reader-failed {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    min-height: 100%;
+    color: #5B6475;
+    text-align: center;
+}
+
+.rb-reader-failed .fa {
+    font-size: 2.6rem;
+    color: #24427A;
+}
+
+.rb-reader-failed.d-none,
+.rb-reader-end.d-none {
+    display: none !important;
+}
+
+.rb-reader-end {
+    max-width: 420px;
+    margin: 1.5rem auto .5rem;
+    padding: 1.25rem;
+    background: #fff;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(23, 46, 85, .10);
+}
+
+.rb-reader-end p {
+    font-weight: 700;
+    color: #172E55;
+    margin-bottom: .75rem;
+}
+
+.rb-reader:fullscreen {
+    display: flex;
+    flex-direction: column;
+    border-radius: 0;
+    border: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.rb-reader:fullscreen .rb-reader-body {
+    flex: 1;
+    height: auto;
+    /* Without this the flex item grows to the height of all pages and nothing can scroll. */
+    min-height: 0;
+}
+
+/* ---------- Player: tablet ---------- */
+@media (max-width: 991.98px) {
+    .rb-player-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .rb-player-side {
+        position: static;
+    }
+    .rb-side-list {
+        max-height: none;
+    }
+    .rb-reader-thumbs,
+    .rb-tool-thumbs {
+        display: none;
+    }
+    .rb-reader-body {
+        height: clamp(460px, calc(100vh - 260px), 980px);
+    }
+}
+
+/* ---------- Player: phone ---------- */
+@media (max-width: 767.98px) {
+    /* #page has a fixed height on phones and its content overflows, so the room for the bar goes inside the footer. */
+    /* Same 1rem side padding on every phone width; with Boost's .5rem around the content, edge-to-edge parts use -1.5rem. */
+    .rb-page.rb-player {
+        padding: 1rem 1rem 0;
+    }
+    body.rb-player-page #page.drawers .main-inner {
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+    .rb-player-grid {
+        margin-bottom: 1.25rem;
+    }
+    .rb-crumbs {
+        font-size: .8rem;
+    }
+    .rb-video {
+        margin: 0 -1.5rem;
+        border-radius: 0;
+    }
+    .rb-player-title {
+        font-size: 1.4rem;
+    }
+    .rb-player-actions .rb-mark {
+        display: none;
+    }
+    .rb-player-actions .rb-btn-navy,
+    .rb-player-actions .rb-btn-ghost {
+        flex: 1 1 auto;
+        justify-content: center;
+        white-space: nowrap;
+        font-size: .875rem;
+        padding: .5rem .8rem;
+    }
+    .rb-player-actions .rb-tool-grow {
+        display: none;
+    }
+    .rb-linkcard {
+        flex-wrap: wrap;
+        padding: 1.15rem;
+    }
+    /* On phones the text runs the full card width: no pattern behind it. */
+    .rb-linkcard::after {
+        display: none;
+    }
+    .rb-linkcard-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    /* Stays at the bottom of the window while reading, stops above the footer at the end of the page. */
+    .rb-bottombar {
+        display: flex;
+        gap: .6rem;
+        position: sticky;
+        bottom: 0;
+        z-index: 1020;
+        margin: 0 -1.5rem;
+        padding: .65rem 1rem calc(.65rem + env(safe-area-inset-bottom));
+        background: #fff;
+        border-top: 1px solid #E8E1D6;
+        box-shadow: 0 -6px 18px rgba(23, 46, 85, .10);
+    }
+    .rb-bottombar .rb-mark {
+        flex: 1;
+    }
+    .rb-bottombar-next {
+        width: 48px;
+        padding: 0;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    /* PDF: pages fill the width and scroll with the page; compact toolbar fixed at the bottom. */
+    .rb-reader {
+        margin: 0 -1.5rem;
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+        box-shadow: none;
+        /* Toolbar goes under the pages and sticks to the bottom of the window while the document is on screen. */
+        display: flex;
+        flex-direction: column;
+        overflow: visible;
+    }
+    .rb-reader-body {
+        order: 1;
+    }
+    .rb-reader-body {
+        height: auto;
+        min-height: 60vh;
+    }
+    .rb-reader-pages {
+        overflow: visible;
+        padding: .75rem;
+    }
+    .rb-pdf-page {
+        margin-bottom: .75rem;
+    }
+    .rb-reader-toolbar {
+        order: 2;
+        position: sticky;
+        bottom: 0;
+        z-index: 1020;
+        justify-content: space-between;
+        padding: .5rem .75rem calc(.5rem + env(safe-area-inset-bottom));
+        box-shadow: 0 -6px 18px rgba(23, 46, 85, .18);
+    }
+    .rb-tool-zoom,
+    .rb-tool-label,
+    .rb-tool-grow,
+    .rb-reader-toolbar .rb-tool-sep {
+        display: none;
+    }
+    .rb-tool-download {
+        padding: 0 .75rem;
+    }
+    .rb-reader:fullscreen .rb-reader-pages {
+        overflow: auto;
+        height: calc(100vh - 60px);
+    }
+}
+
+/* =====================================================================
+   Progres Saya (progress.php) and certificate cards
+   ===================================================================== */
+.rb-progresspage {
+    padding-top: 1.25rem;
+}
+
+.rb-profile {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.75rem;
+    border-radius: 24px;
+    background: #F1DDBD;
+    box-shadow: 0 8px 24px rgba(23, 46, 85, .08);
+    isolation: isolate;
+    z-index: 30;
+}
+
+/* Pattern on the right, small and fading out to the left so it never ends in a hard edge
+   or sits behind the name (same treatment as the link card). */
+.rb-profile::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 62%;
+    background: url([[pix:local_ruangbelajar|pattern]]) right top / 140px auto repeat;
+    opacity: .6;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 65%);
+    mask-image: linear-gradient(to right, transparent, #000 65%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.rb-profile-main {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    min-width: 0;
+}
+
+.rb-profile-avatar img,
+.rb-profile-avatar .rb-avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    box-shadow: 0 6px 16px rgba(23, 46, 85, .18);
+    object-fit: cover;
+}
+
+.rb-profile-avatar .userinitials {
+    width: 96px;
+    height: 96px;
+    font-size: 2rem;
+    border: 4px solid #fff;
+    background: #D9242A;
+    color: #fff;
+}
+
+.rb-profile-name {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #172E55;
+    margin: .2rem 0 .2rem;
+}
+
+.rb-profile-meta {
+    font-weight: 700;
+    color: #6B4F23;
+    margin: 0 0 .25rem;
+}
+
+.rb-profile-joined {
+    color: #4A5363;
+    font-size: .88rem;
+    margin: 0;
+}
+
+.rb-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.rb-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 118px;
+    padding: .9rem .75rem;
+    background: #fff;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(23, 46, 85, .08);
+}
+
+.rb-stat .fa {
+    color: #D9242A;
+    font-size: 1.1rem;
+}
+
+.rb-stat strong {
+    font-family: var(--rb-font-display, inherit);
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1.1;
+    color: #172E55;
+}
+
+.rb-stat span {
+    font-size: .8rem;
+    color: #5B6475;
+    font-weight: 600;
+}
+
+.rb-block {
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 18px;
+    padding: 1.35rem 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .06);
+}
+
+.rb-block-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #172E55;
+    margin: 0 0 1rem;
+}
+
+.rb-muted {
+    color: #5B6475;
+    margin: 0;
+}
+
+/* Progress rows */
+.rb-prog-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.rb-prog-row {
+    display: grid;
+    /* Fixed last column so every progress bar has the same length. */
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 7.5rem;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    padding: .9rem 0;
+    border-top: 1px solid #F1ECE3;
+}
+
+.rb-prog-row:first-child {
+    border-top: 0;
+    padding-top: .25rem;
+}
+
+.rb-prog-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.rb-prog-name {
+    font-weight: 700;
+    color: #172E55;
+    text-decoration: none;
+}
+
+.rb-prog-name:hover {
+    color: #D9242A;
+}
+
+.rb-prog-count {
+    font-size: .8rem;
+    color: #5B6475;
+}
+
+.rb-prog-bar {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.rb-prog-bar .rb-progress {
+    flex: 1;
+    height: 8px;
+}
+
+.rb-prog-percent {
+    font-weight: 700;
+    color: #172E55;
+    min-width: 3rem;
+    text-align: right;
+}
+
+.rb-prog-action {
+    justify-self: end;
+}
+
+.rb-prog-continue {
+    font-weight: 700;
+    color: #D9242A;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.rb-prog-continue:hover {
+    color: #B51D22;
+    text-decoration: underline;
+}
+
+/* Certificate cards: cream paper, red ribbon, gold seal */
+.rb-certs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.rb-cert {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    padding: 1.25rem 1.25rem 1.1rem;
+    border-radius: 14px;
+    background: #FFFBF3;
+    border: 1px solid #EBDDC2;
+    box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 6px #EBD9AE, 0 6px 18px rgba(23, 46, 85, .08);
+}
+
+.rb-cert-ribbon {
+    position: absolute;
+    top: 14px;
+    right: -34px;
+    width: 120px;
+    height: 20px;
+    background: #D9242A;
+    transform: rotate(40deg);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+}
+
+.rb-cert-logo {
+    width: 36px;
+    height: 36px;
+    margin-bottom: .25rem;
+}
+
+.rb-cert-eyebrow {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #D9242A;
+}
+
+.rb-cert-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #172E55;
+    margin: 0;
+    padding-right: 3rem;
+}
+
+.rb-cert-date {
+    font-size: .85rem;
+    color: #5B6475;
+    margin: .15rem 0 0;
+}
+
+.rb-cert-number {
+    font-size: .75rem;
+    color: #8A7A5C;
+    font-family: monospace;
+    margin: 0 0 .6rem;
+}
+
+.rb-cert-seal {
+    position: absolute;
+    right: 1rem;
+    bottom: 4.2rem;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FFE08A, #F2C230 55%, #C99A10);
+    color: #172E55;
+    font-weight: 800;
+    font-size: .85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 4px #E0B425, 0 4px 10px rgba(0, 0, 0, .15);
+}
+
+.rb-cert-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: auto;
+}
+
+.rb-cert-actions .btn {
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: .85rem;
+    padding: .4rem 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+}
+
+.btn.rb-btn-outline-navy {
+    /* Bootstrap reads these for :active and .show (open dropdown); without them an open "Laporan" menu
+       left its button blank: white text on a white background. */
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #172E55;
+    --bs-btn-active-border-color: #172E55;
+    border: 2px solid #172E55;
+    color: #172E55;
+    background: transparent;
+}
+
+.btn.rb-btn-outline-navy:hover,
+.btn.rb-btn-outline-navy:focus,
+.btn.rb-btn-outline-navy:active,
+.btn.rb-btn-outline-navy.show {
+    background: #172E55;
+    border-color: #172E55;
+    color: #fff;
+}
+
+.rb-cert.is-locked {
+    background: #F4F4F6;
+    border-color: #E1E3E8;
+    box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 6px #E1E3E8;
+}
+
+.rb-cert.is-locked .rb-cert-eyebrow,
+.rb-cert.is-locked .rb-cert-name {
+    color: #8A90A0;
+}
+
+.rb-cert-lock {
+    font-size: 1.4rem;
+    color: #8A90A0;
+    margin-bottom: .25rem;
+}
+
+.rb-cert.is-locked .rb-progress {
+    margin-top: .5rem;
+    background: #E4E6EB;
+}
+
+.rb-cert.is-locked .rb-progress span {
+    background: #8A90A0;
+}
+
+.rb-cert-remaining {
+    font-size: .85rem;
+    font-weight: 700;
+    color: #5B6475;
+    margin: .4rem 0 0;
+}
+
+/* Timeline */
+.rb-timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+}
+
+.rb-timeline::before {
+    content: "";
+    position: absolute;
+    left: 19px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: #F1ECE3;
+}
+
+.rb-timeline li {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: .9rem;
+    padding: .5rem 0;
+}
+
+.rb-timeline-icon {
+    position: relative;
+    z-index: 1;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: .95rem;
+    box-shadow: 0 0 0 4px #fff;
+}
+
+.rb-timeline-body {
+    display: flex;
+    flex-direction: column;
+    padding-top: .15rem;
+    min-width: 0;
+}
+
+.rb-timeline-body a {
+    font-weight: 700;
+    color: #172E55;
+    text-decoration: none;
+}
+
+.rb-timeline-body a:hover {
+    color: #D9242A;
+}
+
+.rb-timeline-body span {
+    font-size: .8rem;
+    color: #5B6475;
+}
+
+/* Progres Saya: tablet */
+@media (max-width: 991.98px) {
+    .rb-profile {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .rb-stat {
+        min-width: 0;
+    }
+    .rb-certs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Progres Saya: phone */
+@media (max-width: 575.98px) {
+    .rb-profile {
+        padding: 1.25rem 1rem;
+        border-radius: 20px;
+    }
+    /* Text is centred on phones: keep the pattern to the top-right corner only. */
+    .rb-profile::before {
+        width: 60%;
+        bottom: auto;
+        height: 150px;
+        background-size: 110px auto;
+        opacity: .5;
+        -webkit-mask-image: radial-gradient(farthest-side at 100% 0, #000 25%, transparent 100%);
+        mask-image: radial-gradient(farthest-side at 100% 0, #000 25%, transparent 100%);
+    }
+    .rb-profile-main {
+        flex-direction: column;
+        text-align: center;
+        gap: .6rem;
+    }
+    .rb-profile-name {
+        font-size: 1.5rem;
+    }
+    .rb-stats {
+        gap: .5rem;
+    }
+    .rb-stat {
+        padding: .65rem .4rem;
+    }
+    .rb-stat strong {
+        font-size: 1.6rem;
+    }
+    .rb-stat span {
+        font-size: .72rem;
+    }
+    .rb-block {
+        padding: 1.1rem 1rem;
+    }
+    .rb-prog-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: .5rem 1rem;
+    }
+    .rb-prog-bar {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+    .rb-prog-action {
+        grid-column: 2;
+        grid-row: 1;
+    }
+    /* Certificates as a horizontal scroll of cards. */
+    .rb-certs {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: .75rem;
+        margin: 0 -1rem;
+        padding: .25rem 1rem .75rem;
+    }
+    .rb-cert {
+        flex: 0 0 82%;
+        scroll-snap-align: start;
+    }
+}
+/* =====================================================================
+   Kelola Materi (manage.php, edit.php)
+   ===================================================================== */
+.rb-manage-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.rb-manage-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.rb-manage-tools .btn {
+    border-radius: 999px;
+    font-weight: 700;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .5rem 1.2rem;
+}
+
+.btn.rb-btn-ghost-sm {
+    color: #5B6475;
+    background: transparent;
+    border: 0;
+}
+
+.btn.rb-btn-ghost-sm:hover {
+    color: #172E55;
+    background: #F3EDE3;
+}
+
+.rb-managepage .rb-btn-outline-navy[aria-pressed="true"] {
+    background: #172E55;
+    color: #fff;
+}
+
+.rb-order-hint {
+    display: none;
+    background: #FDF3D3;
+    border: 1px solid #F2DB92;
+    color: #7A5600;
+    border-radius: 12px;
+    padding: .6rem 1rem;
+    font-size: .9rem;
+}
+
+.rb-managepage.is-ordering .rb-order-hint {
+    display: block;
+}
+
+/* Table (div grid so it can turn into cards on phones) */
+.rb-mtable {
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .06);
+}
+
+/* The order column is display:none (out of the grid) unless "Atur Urutan" is on. */
+.rb-mrow {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr) 9.5rem 8rem 11rem;
+    align-items: center;
+    gap: 1rem;
+    padding: .8rem 1.25rem;
+    border-top: 1px solid #F1ECE3;
+}
+
+.rb-managepage.is-ordering .rb-mrow {
+    grid-template-columns: 5rem 8.5rem minmax(0, 1fr) 9.5rem 8rem 11rem;
+}
+
+.rb-mcol-order {
+    display: none;
+    gap: .25rem;
+}
+
+.rb-managepage.is-ordering .rb-mcol-order {
+    display: flex;
+}
+
+.rb-mhead {
+    border-top: 0;
+    background: #FAF6EF;
+    font-size: .78rem;
+    font-weight: 700;
+    color: #5B6475;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    padding-top: .65rem;
+    padding-bottom: .65rem;
+}
+
+.rb-mrow.is-hidden .rb-mname,
+.rb-mrow.is-hidden .rb-typetag {
+    opacity: .55;
+}
+
+.rb-mcol-name {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.rb-mname {
+    font-weight: 700;
+    color: #172E55;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.rb-mname:hover {
+    color: #D9242A;
+}
+
+.rb-msection {
+    font-size: .78rem;
+    color: #5B6475;
+}
+
+.rb-mcol-done {
+    font-size: .88rem;
+    font-weight: 600;
+    color: #27324A;
+}
+
+.rb-mcol-actions {
+    display: flex;
+    gap: .25rem;
+    justify-content: flex-end;
+}
+
+.rb-typetag {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .25rem .7rem;
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.rb-typetag-video { background: #FDECEC; color: #B51D22; }
+.rb-typetag-ebook { background: #E6ECF6; color: #24427A; }
+.rb-typetag-link  { background: #E3F4EA; color: #1E7A47; }
+.rb-typetag-kuis  { background: #EFE7FA; color: #5B2FA0; }
+.rb-typetag-tugas { background: #FDEFE2; color: #A4510F; }
+
+.rb-iconbtn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 0;
+    background: transparent;
+    color: #5B6475;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.rb-iconbtn:hover,
+.rb-iconbtn:focus {
+    background: #F3EDE3;
+    color: #172E55;
+    text-decoration: none;
+}
+
+.rb-iconbtn-danger:hover,
+.rb-iconbtn-danger:focus {
+    background: #FDECEC;
+    color: #B51D22;
+}
+
+.rb-iconbtn.is-disabled {
+    opacity: .3;
+    pointer-events: none;
+}
+
+/* Show/hide switch */
+.rb-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    color: #5B6475;
+    font-size: .85rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.rb-toggle:hover {
+    text-decoration: none;
+    color: #172E55;
+}
+
+.rb-toggle-track {
+    position: relative;
+    width: 40px;
+    height: 22px;
+    border-radius: 999px;
+    background: #D5D8DF;
+    transition: background-color .15s ease;
+    flex-shrink: 0;
+}
+
+.rb-toggle-knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+    transition: left .15s ease;
+}
+
+.rb-toggle.is-on {
+    color: #1E7A47;
+}
+
+.rb-toggle.is-on .rb-toggle-track {
+    background: #1E9E5A;
+}
+
+.rb-toggle.is-on .rb-toggle-knob {
+    left: 21px;
+}
+
+.rb-manage-foot {
+    margin-top: 1rem;
+    font-size: .85rem;
+}
+
+.rb-manage-foot a {
+    color: #5B6475;
+}
+
+/* Floating add button (phones only) */
+.rb-fab {
+    display: none;
+}
+
+/* "Tambah Materi" dialog */
+.rb-dialog {
+    width: min(640px, calc(100vw - 2rem));
+    border: 0;
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 20px 60px rgba(23, 46, 85, .3);
+}
+
+.rb-dialog::backdrop {
+    background: rgba(23, 46, 85, .45);
+}
+
+.rb-dialog-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rb-dialog-head h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #172E55;
+    margin: 0;
+}
+
+.rb-typegrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .75rem;
+    margin-top: 1rem;
+}
+
+.rb-typetile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .35rem;
+    padding: 1rem;
+    border: 2px solid #E8E1D6;
+    border-radius: 16px;
+    color: #27324A;
+    text-decoration: none;
+    transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+
+.rb-typetile:hover,
+.rb-typetile:focus {
+    border-color: #D9242A;
+    box-shadow: 0 8px 20px rgba(217, 36, 42, .12);
+    transform: translateY(-2px);
+    color: #27324A;
+    text-decoration: none;
+}
+
+.rb-typetile {
+    min-width: 0;
+}
+
+.rb-typetile strong,
+.rb-typetile span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.rb-typetile strong {
+    color: #172E55;
+}
+
+.rb-dialog {
+    overflow-x: hidden;
+}
+
+.rb-typetile span:last-child {
+    font-size: .8rem;
+    color: #5B6475;
+}
+
+.rb-typetile-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+/* Edit form as a card */
+.rb-editpage {
+    max-width: 860px;
+}
+
+.rb-editcard {
+    position: relative;
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 20px;
+    padding: 1.75rem 2rem 1rem;
+    box-shadow: 0 8px 24px rgba(23, 46, 85, .08);
+}
+
+.rb-edit-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: .6rem;
+}
+
+.rb-edit-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #172E55;
+    margin: 0;
+}
+
+.rb-editcard .rb-subtitle {
+    margin-bottom: 1.25rem;
+}
+
+.rb-edit-full {
+    position: absolute;
+    top: 1.75rem;
+    right: 2rem;
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.rb-editcard .mform .fitem .col-form-label {
+    font-weight: 700;
+    color: #172E55;
+}
+
+.rb-editcard #fgroup_id_buttonar .btn {
+    border-radius: 999px;
+    font-weight: 700;
+    min-height: 46px;
+    padding: .55rem 1.6rem;
+}
+
+/* Kelola Materi: tablet */
+@media (max-width: 991.98px) {
+    .rb-mrow {
+        grid-template-columns: 6.75rem minmax(0, 1fr) 3rem 9.75rem;
+        gap: .75rem;
+    }
+    /* Switch only; the word stays for screen readers. */
+    .rb-mrow .rb-toggle-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+    .rb-managepage.is-ordering .rb-mrow {
+        grid-template-columns: 4.6rem 6.75rem minmax(0, 1fr) 3rem 9.75rem;
+    }
+    .rb-mcol-done {
+        display: none;
+    }
+    .rb-typegrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .rb-edit-full {
+        position: static;
+        display: inline-block;
+        margin-bottom: 1rem;
+    }
+}
+
+/* Kelola Materi: phone - rows become stacked cards */
+@media (max-width: 767.98px) {
+    .rb-manage-tools .rb-manage-add {
+        display: none;
+    }
+    .rb-mtable {
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        overflow: visible;
+    }
+    .rb-mhead {
+        display: none;
+    }
+    .rb-mrow,
+    .rb-managepage.is-ordering .rb-mrow {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "type status"
+            "name name"
+            "done actions";
+        gap: .5rem;
+        background: #fff;
+        border: 1px solid #E8E1D6;
+        border-radius: 16px;
+        padding: .9rem 1rem;
+        margin-bottom: .75rem;
+    }
+    .rb-managepage.is-ordering .rb-mrow {
+        grid-template-areas:
+            "type status"
+            "name name"
+            "order actions";
+    }
+    .rb-mcol-type { grid-area: type; }
+    .rb-mcol-status { grid-area: status; justify-self: end; }
+    .rb-mcol-name { grid-area: name; }
+    .rb-mcol-done { grid-area: done; display: block; align-self: center; font-size: .8rem; color: #5B6475; }
+    .rb-mcol-actions { grid-area: actions; }
+    .rb-mcol-order { grid-area: order; }
+    .rb-managepage.is-ordering .rb-mcol-done { display: none; }
+    .rb-fab {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        right: 1rem;
+        bottom: calc(1.25rem + env(safe-area-inset-bottom));
+        z-index: 1030;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        border: 0;
+        background: #D9242A;
+        color: #fff;
+        font-size: 1.4rem;
+        box-shadow: 0 10px 24px rgba(217, 36, 42, .4);
+    }
+    /* The dialog becomes a full-screen sheet. */
+    .rb-dialog {
+        width: 100vw;
+        max-width: 100vw;
+        height: 100%;
+        max-height: 100%;
+        margin: 0;
+        border-radius: 0;
+        padding: 1.25rem 1rem;
+    }
+    .rb-typegrid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .rb-typetile {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        column-gap: .75rem;
+    }
+    .rb-typetile span:last-child {
+        flex-basis: 100%;
+        padding-left: calc(44px + .75rem);
+        margin-top: -.6rem;
+    }
+    .rb-editcard {
+        padding: 1.25rem 1rem .5rem;
+        border-radius: 16px;
+    }
+}
+.rb-typetag-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ================= Gabung Kelas, Panel Trainer, Laporan, Cek Sertifikat ================= */
+
+/* Home: program headings and the "Gabung Kelas" button. */
+.rb-section-head-join {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: .75rem 1rem;
+}
+
+.rb-program-title {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin: 1.75rem 0 .85rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #172E55;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.rb-program-title::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, #E8E1D6, transparent);
+}
+
+.rb-section-head + .rb-program-title {
+    margin-top: .5rem;
+}
+
+.rb-empty .btn {
+    margin-top: .75rem;
+}
+
+/* Gabung Kelas. */
+.rb-joinpage,
+.rb-verifypage {
+    max-width: 880px;
+}
+
+.rb-join-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.rb-join-hero img {
+    flex: none;
+}
+
+.rb-joinform fieldset {
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 18px;
+    padding: 1.25rem 1.25rem 1.1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .06);
+}
+
+.rb-step {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    float: left;
+    width: 100%;
+    margin-bottom: .9rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #172E55;
+}
+
+.rb-step + * {
+    clear: both;
+}
+
+.rb-step-num {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #D9242A;
+    color: #fff;
+    font-size: .9rem;
+}
+
+.rb-programs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+}
+
+.rb-program {
+    position: relative;
+    display: flex;
+    gap: .75rem;
+    padding: .9rem 1rem;
+    border: 2px solid #E8E1D6;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+}
+
+.rb-program:hover {
+    border-color: #C9BBA5;
+}
+
+.rb-program:has(input:checked) {
+    border-color: #D9242A;
+    background: #FFF6F6;
+}
+
+.rb-program:has(input:focus-visible) {
+    outline: 2px solid #172E55;
+    outline-offset: 2px;
+}
+
+.rb-program input {
+    flex: none;
+    align-self: flex-start;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin: .2rem 0 0;
+    accent-color: #D9242A;
+    cursor: pointer;
+}
+
+/* The card shows the choice (red border) and the keyboard focus (navy outline): no ring around the box itself. */
+.rb-program input:focus,
+.rb-program input:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+.rb-program.is-joined {
+    background: #F7FBF8;
+}
+
+.rb-program-pick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem 1rem;
+    margin: -.25rem 0 .75rem;
+}
+
+.rb-program-pick p {
+    margin: 0;
+    color: #5B6475;
+    font-size: .88rem;
+}
+
+.rb-program-pick .btn {
+    border-radius: 10px;
+}
+
+.rb-program-body {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    min-width: 0;
+}
+
+.rb-program-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem .6rem;
+    color: #172E55;
+}
+
+.rb-program-desc {
+    color: #5B6475;
+    font-size: .88rem;
+}
+
+.rb-program-courses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+}
+
+.rb-program-courses span {
+    background: #FAF6EF;
+    border-radius: 8px;
+    padding: .1rem .5rem;
+    font-size: .76rem;
+    color: #5B6475;
+}
+
+.rb-joinrow {
+    display: flex;
+    gap: .6rem;
+}
+
+.rb-joinrow .form-control {
+    flex: 1;
+    min-height: 46px;
+    border-radius: 12px;
+    font-size: 1.05rem;
+}
+
+.rb-joinrow .btn {
+    border-radius: 12px;
+    padding-inline: 1.25rem;
+    white-space: nowrap;
+}
+
+.rb-joinerror {
+    margin: .6rem 0 0;
+    color: #B51D22;
+    font-weight: 600;
+}
+
+.rb-joinhelp {
+    margin: .6rem 0 0;
+    color: #5B6475;
+    font-size: .88rem;
+}
+
+/* Gabung Kelas: check the outlet of the code before joining. */
+.rb-joinconfirm {
+    max-width: 640px;
+    margin: 1.2rem 0;
+    padding: 1.2rem 1.25rem;
+    border: 2px solid #172E55;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.rb-joinconfirm h2 {
+    margin: 0 0 .5rem;
+    font-size: 1.15rem;
+    color: #172E55;
+}
+
+.rb-joinconfirm-text {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.rb-joinconfirm-text strong {
+    color: #B51D22;
+}
+
+.rb-joinconfirm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-top: 1rem;
+}
+
+.rb-joinconfirm-actions .btn {
+    min-height: 44px;
+}
+
+/* Panel Trainer: check before giving Pantau Progres access. */
+.rb-accessconfirm {
+    margin: 0 0 1rem;
+    padding: 1rem 1.1rem;
+    border: 2px solid #172E55;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.rb-accessconfirm h3 {
+    margin: 0 0 .6rem;
+    font-size: 1.05rem;
+    color: #172E55;
+}
+
+.rb-accessconfirm dl {
+    display: grid;
+    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+    gap: .3rem 1rem;
+    margin: 0;
+}
+
+.rb-accessconfirm dt {
+    color: #4A5363;
+    font-weight: 600;
+}
+
+.rb-accessconfirm dd {
+    margin: 0;
+}
+
+.rb-accessconfirm-warn {
+    margin: .7rem 0 0;
+    color: #B51D22;
+    font-weight: 600;
+}
+
+@media (max-width: 575.98px) {
+    .rb-accessconfirm dl {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rb-accessconfirm dd {
+        margin-bottom: .4rem;
+    }
+}
+
+/* Gabung Kelas: position for crew who signed up as "Crew". */
+.rb-joinposition {
+    max-width: 360px;
+    margin-bottom: 1rem;
+}
+
+.rb-joinposition .form-label {
+    font-weight: 600;
+    color: #172E55;
+}
+
+.rb-joinposition .form-select {
+    min-height: 44px;
+}
+
+/* Panel Trainer: outlets of an SPV, each removable. */
+.rb-outletchips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+}
+
+.rb-outletchip {
+    display: inline-flex;
+    align-items: center;
+    gap: .15rem;
+    margin: 0;
+    padding: 0 0 0 .6rem;
+    border: 1px solid #C9CEDB;
+    border-radius: 999px;
+    background: #fff;
+    font-size: .88rem;
+}
+
+.rb-outletchip-x {
+    display: inline-grid;
+    place-items: center;
+    min-width: 36px;
+    min-height: 36px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #B51D22;
+    cursor: pointer;
+}
+
+.rb-outletchip-x:hover,
+.rb-outletchip-x:focus-visible {
+    background: #FBE3E4;
+}
+
+@media (max-width: 767.98px) {
+    .rb-outletchip-x {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
+
+.rb-samename {
+    display: inline-block;
+    margin-top: .2rem;
+    padding: .05rem .5rem;
+    border-radius: 999px;
+    background: #FBE3E4;
+    color: #B51D22;
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+/* Daftar Akun and Lupa Password (inside the login card). */
+.rb-signup .rb-login-form-title {
+    margin-bottom: .35rem;
+}
+
+.rb-signupform .form-label {
+    font-weight: 600;
+    color: #172E55;
+    margin-bottom: .3rem;
+}
+
+.rb-signupform .form-control,
+.rb-signupform .form-select {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 12px;
+    font-size: 1rem;
+}
+
+.rb-signupform .form-text {
+    color: #5B6475;
+    font-size: .84rem;
+}
+
+/* Username suggestions on Daftar Akun (tap to fill in). */
+.rb-namechips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem;
+    margin-top: .5rem;
+}
+
+.rb-namechips > span {
+    color: #4A5363;
+    font-size: .84rem;
+}
+
+.rb-namechip {
+    min-height: 36px;
+    padding: .3rem .8rem;
+    border: 1.5px solid #172E55;
+    border-radius: 999px;
+    background: #fff;
+    color: #172E55;
+    font-weight: 600;
+    font-size: .9rem;
+    cursor: pointer;
+}
+
+.rb-namechip:hover {
+    background: #172E55;
+    color: #fff;
+}
+
+.rb-namechip:focus-visible {
+    outline: 3px solid #172E55;
+    outline-offset: 2px;
+}
+
+@media (max-width: 767.98px) {
+    .rb-namechip {
+        min-height: 44px;
+    }
+}
+
+.rb-optional {
+    font-weight: 400;
+    color: #5B6475;
+    font-size: .85rem;
+}
+
+.rb-hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.rb-pledge {
+    display: flex;
+    gap: .65rem;
+    align-items: flex-start;
+    padding: .85rem .9rem;
+    background: #FAF6EF;
+    border: 1px solid #E8E1D6;
+    border-radius: 12px;
+    font-size: .86rem;
+    line-height: 1.45;
+    color: #27324A;
+}
+
+.rb-pledge.is-invalid {
+    border-color: #B51D22;
+    background: #FFF6F6;
+}
+
+.rb-pledge .form-check-input {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: .1rem;
+    accent-color: #D9242A;
+}
+
+.rb-pledge strong {
+    color: #172E55;
+}
+
+.rb-signupform #rb-signupbtn {
+    min-height: 48px;
+    font-size: 1rem;
+}
+
+.rb-signup-login {
+    margin: 1.1rem 0 0;
+    text-align: center;
+    font-size: .9rem;
+    color: #5B6475;
+}
+
+.rb-signup-login a,
+.rb-forgot a:not(.btn) {
+    color: #D9242A;
+    font-weight: 600;
+}
+
+.rb-forgot-mascot {
+    display: block;
+    margin-bottom: .75rem;
+}
+
+.rb-forgot-steps {
+    margin: .5rem 0 1.25rem;
+    padding-left: 1.2rem;
+    color: #27324A;
+}
+
+.rb-forgot-steps li {
+    margin-bottom: .45rem;
+}
+
+/* Panel Trainer: employee accounts. */
+.rb-accounts {
+    margin-bottom: 1rem;
+}
+
+.rb-resetform {
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0 0 1rem;
+}
+
+.rb-resetlabel {
+    flex: 0 0 auto;
+    margin: 0;
+    font-weight: 600;
+    color: #172E55;
+}
+
+.rb-resetlabel .fa {
+    color: #D9242A;
+}
+
+.rb-accounttable td,
+.rb-accounttable th {
+    vertical-align: middle;
+}
+
+.rb-accounttable tr.is-suspended th,
+.rb-accounttable tr.is-suspended td {
+    color: #5B6475;
+}
+
+.rb-nowrap {
+    white-space: nowrap;
+}
+
+.rb-inlineform {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .5rem;
+    margin: 0;
+}
+
+.btn.rb-linkbtn {
+    padding: 0;
+    color: #B51D22;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.rb-rotate {
+    margin: 0;
+}
+
+.rb-accessform {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: .6rem;
+    margin-bottom: 1rem;
+}
+
+.rb-accounttable td.rb-wrap {
+    white-space: normal;
+    min-width: 12rem;
+}
+
+.rb-rotate .btn {
+    white-space: nowrap;
+}
+
+/* Panel Trainer. */
+.rb-tgroup {
+    margin-bottom: 1.5rem;
+}
+
+.rb-tgroup-title {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #172E55;
+    margin: 0 0 .7rem;
+}
+
+.rb-tgroup-title .fa {
+    color: #D9242A;
+}
+
+.rb-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .75rem;
+}
+
+.rb-tile {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    padding: .95rem 1rem;
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 16px;
+    color: #27324A;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .06);
+    transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+
+.rb-tile:hover,
+.rb-tile:focus {
+    color: #27324A;
+    text-decoration: none;
+    border-color: #172E55;
+    box-shadow: 0 8px 20px rgba(23, 46, 85, .10);
+    transform: translateY(-1px);
+}
+
+.rb-tile-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 12px;
+    background: #E8EDF5;
+    color: #172E55;
+    font-size: 1.15rem;
+}
+
+.rb-tile-red .rb-tile-icon {
+    background: #FAD9DA;
+    color: #B51D22;
+}
+
+.rb-tile-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.rb-tile-text strong {
+    color: #172E55;
+}
+
+.rb-tile-text span {
+    color: #5B6475;
+    font-size: .84rem;
+}
+
+.rb-tile-go {
+    color: #A3AAB8;
+}
+
+.rb-tcols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+}
+
+.rb-tpanel {
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 18px;
+    padding: 1.15rem 1.25rem;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .06);
+}
+
+.rb-tpanel > .rb-subtitle {
+    font-size: .88rem;
+    margin-bottom: .75rem;
+}
+
+.rb-tlist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.rb-tlist li {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .65rem 0;
+    border-top: 1px solid #F1ECE3;
+}
+
+.rb-tlist li:first-child {
+    border-top: 0;
+}
+
+.rb-tlist-name {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.rb-tlist-name strong {
+    color: #172E55;
+}
+
+.rb-tlist-name span {
+    color: #5B6475;
+    font-size: .82rem;
+}
+
+.rb-joinname {
+    background: #FAF6EF;
+    color: #B51D22;
+    border-radius: 6px;
+    padding: .1rem .45rem;
+    font-size: .88rem;
+}
+
+.rb-addbranch {
+    display: flex;
+    gap: .5rem;
+    margin-top: .9rem;
+}
+
+.rb-addbranch .form-control {
+    flex: 2;
+    border-radius: 10px;
+}
+
+.rb-addbranch .rb-newkey {
+    flex: 1.2;
+}
+
+.rb-tnote {
+    margin: .8rem 0 0;
+    font-size: .84rem;
+    color: #5B6475;
+}
+
+.rb-tnote .fa {
+    color: #172E55;
+}
+
+/* Laporan Pelatihan. */
+.rb-reportpage {
+    max-width: 1320px;
+}
+
+.rb-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: .75rem;
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 18px;
+    padding: 1rem 1.15rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .06);
+}
+
+.rb-filter {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    margin: 0;
+    min-width: 150px;
+    flex: 1 1 150px;
+}
+
+.rb-filter[hidden] {
+    display: none;
+}
+
+.rb-filter > span {
+    font-size: .8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: #5B6475;
+}
+
+.rb-filter .form-select,
+.rb-filter .form-control {
+    border-radius: 10px;
+}
+
+.rb-filter-apply {
+    border-radius: 10px;
+    min-height: 38px;
+}
+
+.rb-rstats {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: .75rem;
+    margin-bottom: 1.25rem;
+}
+
+.rb-rstat {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    column-gap: .65rem;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 16px;
+    padding: .8rem .9rem;
+}
+
+.rb-rstat-icon {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #FAD9DA;
+    color: #B51D22;
+}
+
+.rb-rstat strong {
+    font-size: 1.3rem;
+    line-height: 1.1;
+    color: #172E55;
+}
+
+.rb-rstat > span:last-child {
+    font-size: .8rem;
+    color: #5B6475;
+}
+
+.rb-rtabs-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: .5rem;
+}
+
+.rb-rtabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    background: #F3EEE6;
+    padding: .3rem;
+    border-radius: 999px;
+}
+
+.rb-rtab {
+    padding: .4rem 1rem;
+    border-radius: 999px;
+    color: #27324A;
+    font-weight: 600;
+    font-size: .9rem;
+}
+
+.rb-rtab:hover {
+    color: #172E55;
+    text-decoration: none;
+    background: #fff;
+}
+
+.rb-rtab.active {
+    background: #172E55;
+    color: #fff;
+}
+
+.rb-rdownload {
+    display: flex;
+    gap: .5rem;
+}
+
+.rb-rdownload .btn {
+    border-radius: 10px;
+}
+
+.rb-rhelp {
+    color: #5B6475;
+    font-size: .86rem;
+    margin: 0 0 .75rem;
+}
+
+.rb-rtable-wrap {
+    /* Positioned, so visually hidden labels inside the table stay in the scroll box and do not widen the page. */
+    position: relative;
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 16px;
+}
+
+.rb-rtable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .9rem;
+}
+
+.rb-rtable th,
+.rb-rtable td {
+    padding: .65rem .85rem;
+    border-top: 1px solid #F1ECE3;
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.rb-rtable-assessments td:nth-child(5),
+.rb-rtable-assessments td:nth-child(6),
+.rb-rtable-certificates td:nth-child(6) {
+    white-space: normal;
+    min-width: 13rem;
+}
+
+.rb-rtable thead th {
+    border-top: 0;
+    background: #FAF6EF;
+    color: #4A5363;
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+
+.rb-rtable tbody tr:hover {
+    background: #FFFBF4;
+}
+
+.rb-rtable tbody th {
+    color: #172E55;
+}
+
+.rb-status {
+    display: inline-block;
+    padding: .25rem .65rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.rb-status a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.rb-status-pass,
+.rb-status-done {
+    background: #E3F4EA;
+    color: #1E7A47;
+}
+
+.rb-status-fail {
+    background: #FAD9DA;
+    color: #8F161A;
+}
+
+.rb-status-pending {
+    background: #FDF3D3;
+    color: #7A5600;
+}
+
+/* Pantau Progres (same 1200px width as the other pages, so the top card lines up). */
+.rb-boardpage .rb-rhelp .fa {
+    color: #172E55;
+}
+
+.rb-pb-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem 1rem;
+    margin-bottom: .75rem;
+}
+
+.rb-pb-toolbar .rb-rhelp {
+    flex: 1 1 320px;
+    margin: 0;
+}
+
+.rb-pb-toolbar .btn {
+    border-radius: 10px;
+}
+
+.rb-rstat.rb-pb-alert {
+    border-color: #F3C2C4;
+    background: #FFF6F6;
+}
+
+.rb-pb-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: .65rem;
+}
+
+.rb-pb-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 1rem;
+    padding: .9rem 1.1rem;
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 16px;
+    color: #27324A;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .06);
+    transition: border-color .15s, box-shadow .15s;
+}
+
+a.rb-pb-row:hover,
+a.rb-pb-row:focus {
+    color: #27324A;
+    text-decoration: none;
+    border-color: #172E55;
+    box-shadow: 0 8px 20px rgba(23, 46, 85, .10);
+}
+
+.rb-pb-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.rb-pb-name {
+    color: #172E55;
+    font-weight: 700;
+}
+
+a.rb-pb-name:hover {
+    color: #D9242A;
+}
+
+.rb-pb-meta {
+    color: #5B6475;
+    font-size: .84rem;
+}
+
+.rb-pb-lag {
+    color: #B51D22;
+    font-weight: 700;
+}
+
+.rb-pb-barcell {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    min-width: 0;
+}
+
+.rb-pb-bar {
+    position: relative;
+    flex: 1;
+    height: 12px;
+    min-width: 60px;
+    background: #F1ECE3;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.rb-pb-bar > span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: #172E55;
+}
+
+.rb-pb-bar-sm {
+    height: 8px;
+}
+
+.rb-pb-green > span {
+    background: #2E9E5E;
+}
+
+.rb-pb-navy > span {
+    background: #172E55;
+}
+
+.rb-pb-amber > span {
+    background: #E0A21B;
+}
+
+.rb-pb-red > span {
+    background: #D9242A;
+}
+
+.rb-pb-pct {
+    flex: none;
+    min-width: 3.2rem;
+    text-align: right;
+    font-weight: 700;
+    color: #172E55;
+}
+
+.rb-pb-grade {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-size: .8rem;
+    color: #5B6475;
+}
+
+.rb-pb-grade strong {
+    font-size: 1rem;
+    color: #172E55;
+}
+
+.rb-pb-person {
+    display: grid;
+    gap: .45rem;
+    padding: .95rem 1.1rem;
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .06);
+}
+
+.rb-pb-person.is-lagging {
+    border-left: 4px solid #D9242A;
+}
+
+.rb-pb-phead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .4rem .75rem;
+}
+
+.rb-pb-badge {
+    display: inline-block;
+    padding: .15rem .6rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 700;
+    background: #E8EDF5;
+    color: #172E55;
+}
+
+.rb-pb-badge-complete {
+    background: #E3F4EA;
+    color: #1E7A47;
+}
+
+.rb-pb-badge-notstarted {
+    background: #F1ECE3;
+    color: #4A5363;
+}
+
+.rb-pb-badge-lagging {
+    background: #FAD9DA;
+    color: #8F161A;
+}
+
+.rb-pb-courses {
+    list-style: none;
+    margin: .2rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: .35rem 1.25rem;
+}
+
+.rb-pb-courses li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 70px auto;
+    align-items: center;
+    gap: .5rem;
+    font-size: .82rem;
+    color: #27324A;
+}
+
+.rb-pb-cname {
+    min-width: 0;
+    line-height: 1.25;
+}
+
+.rb-pb-cert {
+    color: #E0A21B;
+}
+
+.rb-pb-count {
+    font-weight: 700;
+    color: #172E55;
+    min-width: 2.6rem;
+    text-align: right;
+}
+
+.rb-pb-nomat {
+    grid-column: span 2;
+    color: #5B6475;
+    font-style: italic;
+}
+
+.rb-pb-detail {
+    justify-self: end;
+    font-size: .86rem;
+    font-weight: 600;
+    color: #B51D22;
+}
+
+.rb-pb-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem 2rem;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 18px;
+}
+
+.rb-pb-summary-bar {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    align-items: flex-start;
+}
+
+.rb-pb-summary-bar .rb-pb-barcell {
+    width: 100%;
+}
+
+.rb-pb-facts {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    gap: .25rem 1.5rem;
+    margin: 0;
+}
+
+.rb-pb-facts dt {
+    font-size: .8rem;
+    font-weight: 600;
+    color: #5B6475;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+
+.rb-pb-facts dd {
+    margin: 0;
+    font-weight: 700;
+    color: #172E55;
+}
+
+.rb-pb-course {
+    margin-bottom: 1rem;
+}
+
+.rb-pb-chead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    margin-bottom: .5rem;
+}
+
+.rb-pb-chead .rb-tgroup-title {
+    margin: 0;
+}
+
+.rb-pb-ccols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1rem;
+}
+
+.rb-pb-subhead {
+    font-size: .8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: #5B6475;
+    margin: 0 0 .4rem;
+}
+
+.rb-pb-materials {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.rb-pb-materials li {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .4rem 0;
+    border-top: 1px solid #F1ECE3;
+    font-size: .88rem;
+    color: #5B6475;
+}
+
+.rb-pb-materials li:first-child {
+    border-top: 0;
+}
+
+.rb-pb-materials li > span:not(.rb-pb-date):not(.rb-status):not(.visually-hidden) {
+    flex: 1;
+    min-width: 0;
+}
+
+.rb-pb-materials li.is-done {
+    color: #27324A;
+}
+
+.rb-pb-materials li.is-done .fa {
+    color: #2E9E5E;
+}
+
+.rb-pb-materials li .fa-circle {
+    color: #C9BBA5;
+}
+
+.rb-pb-date {
+    font-size: .8rem;
+    color: #5B6475;
+    white-space: nowrap;
+}
+
+.rb-pb-rname small {
+    display: block;
+    color: #5B6475;
+}
+
+.rb-pb-rgrade {
+    color: #172E55;
+    min-width: 2.5rem;
+    text-align: right;
+}
+
+.rb-pb-left {
+    margin: .5rem 0 0;
+    font-size: .84rem;
+    color: #7A5600;
+}
+
+@media (max-width: 767.98px) {
+    .rb-pb-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: .5rem .75rem;
+    }
+
+    .rb-pb-row .rb-pb-barcell {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .rb-pb-row .rb-tile-go {
+        display: none;
+    }
+
+    .rb-pb-summary,
+    .rb-pb-ccols {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rb-pb-facts {
+        grid-template-columns: repeat(2, auto);
+    }
+
+    .rb-pb-courses {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Mode ujian: guard on the quiz attempt pages. */
+html.rb-examguard-on body {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+html.rb-examguard-on textarea,
+html.rb-examguard-on input,
+html.rb-examguard-on [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+.rb-examguard-bar {
+    position: fixed;
+    left: 50%;
+    top: 4.4rem;
+    transform: translateX(-50%);
+    z-index: 1040;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .4rem .9rem;
+    border-radius: 999px;
+    background: #172E55;
+    color: #fff;
+    font-size: .82rem;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(23, 46, 85, .25);
+    max-width: calc(100% - 1.5rem);
+}
+
+.rb-examguard-bar.is-warn {
+    background: #B51D22;
+}
+
+.rb-examguard-fs {
+    border: 1px solid rgba(255, 255, 255, .6);
+    border-radius: 999px;
+    background: transparent;
+    color: #fff;
+    font-size: .78rem;
+    padding: .1rem .6rem;
+}
+
+.rb-examguard-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1060;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: rgba(23, 46, 85, .55);
+}
+
+.rb-examguard-box {
+    width: 100%;
+    max-width: 420px;
+    padding: 1.4rem 1.3rem;
+    border-radius: 18px;
+    background: #fff;
+    border-top: 6px solid #D9242A;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(23, 46, 85, .3);
+}
+
+.rb-examguard-box h2 {
+    font-size: 1.2rem;
+    color: #B51D22;
+    margin: 0 0 .5rem;
+}
+
+.rb-examguard-box p {
+    color: #27324A;
+    margin: 0 0 1rem;
+}
+
+.rb-examguard-box .btn {
+    min-width: 8rem;
+    min-height: 44px;
+}
+
+/* One question per screen (all questions are on one page, so full screen is kept). */
+.rb-exam-hidden {
+    display: none !important;
+}
+
+.rb-exam-pager {
+    display: flex;
+    justify-content: flex-end;
+    gap: .75rem;
+    margin: 1rem 0 1.5rem;
+}
+
+.rb-exam-pager .btn {
+    min-height: 44px;
+    min-width: 9rem;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.rb-exam-pager .rb-exam-prev {
+    margin-right: auto;
+}
+
+html.rb-examguard-on .qnbutton.is-locked {
+    cursor: default;
+}
+
+/* Printing the exam gives a blank page. */
+@media print {
+    html.rb-examguard-on body {
+        display: none !important;
+    }
+}
+
+/* Exam table and cheating report. */
+.rb-maxexits {
+    width: 4.5rem;
+    display: inline-block;
+}
+
+.rb-accounttable tr.is-flagged th,
+.rb-accounttable tr.is-flagged td {
+    background: #FFF8F8;
+}
+
+.rb-accounttable th.rb-wrap {
+    white-space: normal;
+    min-width: 14rem;
+}
+
+/* Memo & Pengumuman. */
+.rb-memopage {
+    max-width: 960px;
+}
+
+.rb-pill-red {
+    background: #FAD9DA;
+    color: #8F161A;
+}
+
+.rb-pb-row.rb-memo-row {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+}
+
+.rb-memo-row.is-unread {
+    border-left: 4px solid #D9242A;
+}
+
+.rb-memo-row.is-unread .rb-pb-name {
+    color: #B51D22;
+}
+
+.rb-memo-state {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: .35rem;
+}
+
+.rb-memo .rb-title {
+    margin: .35rem 0 .2rem;
+}
+
+.rb-memo-body {
+    margin-top: 1rem;
+    line-height: 1.6;
+    color: #27324A;
+}
+
+.rb-memo-body img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+.rb-memo-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-top: 1rem;
+    border-radius: 12px;
+    border: 1px solid #E8E1D6;
+}
+
+.rb-memo-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid #F1ECE3;
+}
+
+.rb-memo-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem .6rem;
+}
+
+.rb-memoform .mform {
+    margin: 0;
+}
+
+.rb-memo-banner {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .85rem 1.1rem;
+    margin-bottom: 1rem;
+    background: #FFF6F6;
+    border: 1px solid #F3C2C4;
+    border-left: 4px solid #D9242A;
+    border-radius: 14px;
+    color: #27324A;
+}
+
+.rb-memo-banner:hover,
+.rb-memo-banner:focus {
+    color: #27324A;
+    text-decoration: none;
+    border-color: #D9242A;
+}
+
+.rb-memo-banner .fa-bullhorn {
+    color: #D9242A;
+    font-size: 1.2rem;
+}
+
+.rb-memo-banner strong {
+    color: #172E55;
+}
+
+.rb-memo-banner .rb-tile-go {
+    margin-left: auto;
+}
+
+@media (max-width: 767.98px) {
+    .rb-pb-row.rb-memo-row {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .rb-memo-row .rb-memo-state {
+        grid-column: 2;
+        justify-content: flex-start;
+    }
+}
+
+/* Cek keaslian sertifikat. */
+.rb-verify-card {
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 22px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(23, 46, 85, .08);
+}
+
+.rb-verify-logo {
+    margin-bottom: .5rem;
+}
+
+.rb-verify-card .rb-joinrow {
+    max-width: 520px;
+    margin: 1.25rem auto 0;
+}
+
+.rb-verify-result {
+    margin: 1.5rem auto 0;
+    max-width: 560px;
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+    text-align: left;
+}
+
+.rb-verify-result.is-valid {
+    background: #F1FAF4;
+    border: 1px solid #BFE4CC;
+}
+
+.rb-verify-result.is-invalid {
+    background: #FFF4F4;
+    border: 1px solid #F3C2C4;
+}
+
+.rb-verify-head {
+    font-weight: 700;
+    margin: 0 0 .5rem;
+}
+
+.is-valid .rb-verify-head {
+    color: #1E7A47;
+}
+
+.is-invalid .rb-verify-head {
+    color: #8F161A;
+    margin: 0;
+}
+
+.rb-verify-result dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: .35rem 1rem;
+    margin: 0;
+}
+
+.rb-verify-result dt {
+    color: #5B6475;
+    font-weight: 600;
+}
+
+.rb-verify-result dd {
+    margin: 0;
+    color: #172E55;
+    font-weight: 600;
+}
+
+@media (max-width: 991.98px) {
+    .rb-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rb-tcols {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rb-rstats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    .rb-programs,
+    .rb-tiles {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rb-rstats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rb-join-hero img {
+        width: 64px;
+        height: auto;
+    }
+
+    .rb-joinrow,
+    .rb-addbranch {
+        flex-direction: column;
+    }
+
+    .rb-rdownload {
+        width: 100%;
+    }
+
+    .rb-rdownload .btn {
+        flex: 1;
+    }
+
+    .rb-verify-card {
+        padding: 1.25rem;
+    }
+}
+
+/* Action buttons in tables and lists: bordered, large enough to tap (replaces small text links). */
+.btn.rb-actbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    min-height: 36px;
+    padding: .3rem .8rem;
+    border: 1.5px solid #172E55;
+    border-radius: 10px;
+    background: #fff;
+    color: #172E55;
+    font-size: .86rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.btn.rb-actbtn:hover,
+.btn.rb-actbtn:focus {
+    background: #172E55;
+    border-color: #172E55;
+    color: #fff;
+}
+
+.btn.rb-actbtn-danger {
+    border-color: #B51D22;
+    color: #B51D22;
+}
+
+.btn.rb-actbtn-danger:hover,
+.btn.rb-actbtn-danger:focus {
+    background: #B51D22;
+    border-color: #B51D22;
+    color: #fff;
+}
+
+.btn.rb-actbtn.rb-pb-detail {
+    justify-self: end;
+}
+
+.rb-tlist .btn {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.rb-inlineform {
+    gap: .5rem;
+}
+
+.rb-inlineform .rb-maxexits.form-control {
+    width: 4.5rem;
+    flex: none;
+    min-height: 36px;
+}
+
+/* Links in table cells (names, certificate numbers) get a taller hit area. */
+.rb-rtable tbody th a,
+.rb-rtable tbody td > a {
+    display: inline-block;
+    padding: .2rem 0;
+}
+
+/* Panel Trainer tabs. */
+.rb-ttabs {
+    display: inline-flex;
+    margin-bottom: 1.25rem;
+}
+
+.rb-ttabs .rb-rtab {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Needs action counters. */
+.rb-todo {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .75rem;
+}
+
+.rb-todo-card {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    height: 100%;
+    padding: .85rem 1rem;
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 16px;
+    color: #27324A;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .06);
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.rb-todo-card:hover,
+.rb-todo-card:focus {
+    color: #27324A;
+    text-decoration: none;
+    border-color: #172E55;
+    box-shadow: 0 8px 20px rgba(23, 46, 85, .10);
+}
+
+.rb-todo-card.is-alert {
+    border-color: #F3C2C4;
+    border-left: 4px solid #D9242A;
+    background: #FFF6F6;
+}
+
+.rb-todo-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 12px;
+    background: #E8EDF5;
+    color: #172E55;
+}
+
+.rb-todo-card.is-alert .rb-todo-icon {
+    background: #FAD9DA;
+    color: #B51D22;
+}
+
+.rb-todo-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.rb-todo-text strong {
+    font-size: 1.35rem;
+    line-height: 1.1;
+    color: #172E55;
+    font-variant-numeric: tabular-nums;
+}
+
+.rb-todo-card.is-alert .rb-todo-text strong {
+    color: #B51D22;
+}
+
+.rb-todo-text span {
+    font-size: .84rem;
+    color: #4A5363;
+    line-height: 1.3;
+}
+
+/* Marks a shortcut that opens a standard Moodle page. */
+.rb-tile-text .rb-tile-badge {
+    align-self: flex-start;
+    margin-top: .3rem;
+    padding: .05rem .5rem;
+    border-radius: 999px;
+    background: #F1ECE3;
+    color: #4A5363;
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+/* Report tables: the name column (1st, or 2nd/3rd in assessments/certificates) stays in view when scrolling sideways on phones. */
+@media (max-width: 767.98px) {
+    .rb-rtable-sticky:not(.rb-rtable-assessments):not(.rb-rtable-certificates) tr > :first-child,
+    .rb-rtable-sticky.rb-rtable-assessments tr > :nth-child(2),
+    .rb-rtable-sticky.rb-rtable-certificates tr > :nth-child(3) {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        background: #fff;
+        box-shadow: inset -1px 0 0 #E8E1D6;
+        white-space: normal;
+        min-width: 8.5rem;
+        max-width: 11rem;
+    }
+
+    .rb-rtable-sticky:not(.rb-rtable-assessments):not(.rb-rtable-certificates) thead tr > :first-child,
+    .rb-rtable-sticky.rb-rtable-assessments thead tr > :nth-child(2),
+    .rb-rtable-sticky.rb-rtable-certificates thead tr > :nth-child(3) {
+        z-index: 2;
+        background: #FAF6EF;
+    }
+
+    .rb-accounttable tr.is-flagged > :first-child {
+        background: #FFF8F8;
+    }
+
+    .btn.rb-actbtn,
+    .rb-tlist .btn,
+    .rb-inlineform .rb-maxexits.form-control {
+        min-height: 44px;
+    }
+
+    .rb-todo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Panel Trainer tables become one card per row on phones. */
+@media (max-width: 575.98px) {
+    .rb-cardtable,
+    .rb-cardtable tbody,
+    .rb-cardtable tr,
+    .rb-cardtable th,
+    .rb-cardtable td {
+        display: block;
+        width: 100%;
+    }
+
+    .rb-cardtable thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    /* !important: Moodle's table:not(.table) rule puts a border on every cell. */
+    .rb-cardtable tr {
+        padding: .8rem .95rem;
+        border: 0 !important;
+        border-top: 1px solid #E8E1D6 !important;
+    }
+
+    .rb-cardtable tbody tr:first-child {
+        border-top: 0 !important;
+    }
+
+    .rb-cardtable tbody tr:hover {
+        background: transparent;
+    }
+
+    .rb-cardtable th,
+    .rb-cardtable td {
+        padding: .25rem 0;
+        border: 0 !important;
+        white-space: normal;
+    }
+
+    .rb-cardtable tbody th {
+        font-size: 1rem;
+        padding-bottom: .4rem;
+    }
+
+    .rb-accounttable.rb-cardtable td.rb-wrap,
+    .rb-accounttable.rb-cardtable th.rb-wrap {
+        min-width: 0;
+    }
+
+    .rb-cardtable td[data-label] {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .35rem .75rem;
+    }
+
+    .rb-cardtable td[data-label]::before {
+        content: attr(data-label);
+        flex: none;
+        font-size: .8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .03em;
+        color: #4A5363;
+    }
+
+    .rb-cardtable td[data-label] > .rb-inlineform {
+        justify-content: flex-end;
+    }
+
+    .rb-cardtable .rb-cardtable-actions {
+        padding-top: .5rem;
+    }
+
+    .rb-cardtable .rb-cardtable-actions .btn {
+        width: 100%;
+    }
+
+    .rb-ttabs {
+        display: flex;
+        width: 100%;
+    }
+
+    .rb-ttabs .rb-rtab {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: .4rem .7rem;
+    }
+
+    .rb-todo-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: .45rem;
+        padding: .75rem .8rem;
+    }
+
+    .rb-todo-card .rb-tile-go {
+        display: none;
+    }
+}
+
+/* Watermark: name · NIK · outlet · date time over learning content. Clicks pass through. */
+.rb-wm-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    pointer-events: none;
+    background-repeat: repeat;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.rb-wm-badge {
+    position: absolute;
+    z-index: 3;
+    max-width: 70%;
+    padding: .15rem .5rem;
+    border-radius: 6px;
+    background: rgba(11, 20, 38, .35);
+    color: rgba(255, 255, 255, .85);
+    font-size: .78rem;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: pre-line;
+    pointer-events: none;
+    transition: top 1.2s ease, left 1.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rb-wm-badge {
+        transition: none;
+    }
+}
+
+/* Full screen on the player box (video + watermark), not on the video alone. */
+.rb-video-fs {
+    position: absolute;
+    top: .5rem;
+    right: .5rem;
+    z-index: 4;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: rgba(11, 20, 38, .6);
+    color: #fff;
+    font-size: 1.05rem;
+}
+
+.rb-video-fs:hover,
+.rb-video-fs:focus {
+    background: #D9242A;
+}
+
+.rb-video:fullscreen {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+    background: #000;
+}
+
+/* Google Drive: covers its "open in a new window" button (top right of the preview). */
+.rb-drive-cover {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 2;
+    width: 72px;
+    height: 64px;
+    background: transparent;
+}
+
+/* Secret material markers. */
+.rb-player-type.rb-player-secret {
+    background: #FAD9DA;
+    color: #8F161A;
+    margin-left: .35rem;
+}
+
+.rb-secret-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: 0 .6rem;
+    color: #8F161A;
+    font-weight: 700;
+    font-size: .86rem;
+}
+
+.rb-secret-badge {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    width: fit-content;
+    gap: .3rem;
+    margin-left: .35rem;
+    padding: .05rem .5rem;
+    border-radius: 999px;
+    background: #FAD9DA;
+    color: #8F161A;
+    font-size: .78rem;
+    font-weight: 700;
+    vertical-align: middle;
+}
+
+/* Moodle's own File page: the embedded PDF frame is wider than a phone. */
+#page-mod-resource-view [role="main"] iframe,
+#page-mod-resource-view [role="main"] object {
+    max-width: 100%;
+}
+
+/* Shield on secret materials: curtain while the page is left, no text selection / long-press save. */
+.rb-shield-on .rb-player-main,
+.rb-shield-on .rb-player-main * {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.rb-shield-curtain {
+    position: fixed;
+    inset: 0;
+    /* Above the watermark: nothing of the material is left to see behind it. */
+    z-index: 2147483100;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+    background: #0B1426;
+}
+
+.rb-shield-curtain[hidden] {
+    display: none;
+}
+
+.rb-shield-box {
+    max-width: 420px;
+    text-align: center;
+    color: #fff;
+}
+
+.rb-shield-box .fa-lock {
+    font-size: 2rem;
+    color: #F2C230;
+}
+
+.rb-shield-box h2 {
+    margin: .75rem 0 .5rem;
+    font-size: 1.25rem;
+    color: #fff;
+}
+
+.rb-shield-box p {
+    margin: 0 0 1.25rem;
+    color: rgba(255, 255, 255, .85);
+}
+
+.rb-shield-box .btn {
+    min-height: 44px;
+    min-width: 12rem;
+}
+
+.rb-secret-note {
+    display: flex;
+    gap: .5rem;
+    align-items: flex-start;
+    margin: .6rem 0 0;
+    padding: .55rem .8rem;
+    border-radius: 10px;
+    background: #FFF6F6;
+    border: 1px solid #F3C2C4;
+    color: #8F161A;
+    font-size: .86rem;
+    font-weight: 600;
+}
+
+.rb-secret-note .fa {
+    margin-top: .2rem;
+}
+
+.rb-tile-icon.rb-tile-red {
+    background: #FAD9DA;
+    color: #B51D22;
+}
+
+/* Printing a secret material gives a blank page. */
+@media print {
+    .rb-shield-on .rb-player-main,
+    .rb-shield-on .rb-player-side {
+        display: none !important;
+    }
+}
+
+/* Loading bar while the next page loads (navspeed.js). */
+.rb-navprogress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2147483200;
+    width: 0;
+    height: 3px;
+    background: #D9242A;
+    box-shadow: 0 0 6px rgba(217, 36, 42, .5);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.rb-navprogress.is-loading {
+    width: 85%;
+    opacity: 1;
+    transition: width 6s cubic-bezier(.1, .8, .2, 1), opacity .1s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rb-navprogress.is-loading {
+        width: 100%;
+        transition: none;
+    }
+}
+/* Pantau Progres: charts (materials per week, progress per program, people per status). */
+.rb-pb-charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    margin-bottom: 1.25rem;
+}
+
+.rb-pb-chart {
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 16px;
+    padding: 1rem 1.1rem;
+    min-width: 0;
+}
+
+.rb-pb-chart-title {
+    margin: 0;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #172E55;
+}
+
+.rb-pb-chart-sub {
+    margin: .1rem 0 0;
+    font-size: .82rem;
+    font-weight: 400;
+    color: #5B6475;
+}
+
+.rb-pb-chart-empty {
+    margin: 1.5rem 0 .5rem;
+    color: #5B6475;
+    font-style: italic;
+}
+
+.rb-pb-plot {
+    position: relative;
+    margin-top: 2.1rem;
+    padding-left: 1.6rem;
+}
+
+.rb-pb-ymax {
+    position: absolute;
+    top: -.55rem;
+    left: 0;
+    font-size: .8rem;
+    color: #5B6475;
+}
+
+.rb-pb-cols {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 140px;
+    border-top: 1px dashed #E8E1D6;
+    border-bottom: 1px solid #C9C1B4;
+}
+
+.rb-pb-col {
+    position: relative;
+    flex: 1 1 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 100%;
+    outline: none;
+}
+
+.rb-pb-colbar {
+    display: block;
+    width: 62%;
+    max-width: 28px;
+    background: #172E55;
+    border-radius: 4px 4px 0 0;
+    transition: background-color .15s;
+}
+
+.rb-pb-col:hover .rb-pb-colbar,
+.rb-pb-col:focus .rb-pb-colbar {
+    background: #D9242A;
+}
+
+.rb-pb-col:focus-visible {
+    box-shadow: inset 0 0 0 2px #172E55;
+    border-radius: 4px;
+}
+
+.rb-pb-tip {
+    position: absolute;
+    top: -2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    padding: .2rem .5rem;
+    border-radius: 6px;
+    background: #172E55;
+    color: #fff;
+    font-size: .8rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .12s;
+}
+
+.rb-pb-col:first-child .rb-pb-tip,
+.rb-pb-col:nth-child(2) .rb-pb-tip {
+    left: 0;
+    transform: none;
+}
+
+.rb-pb-col:last-child .rb-pb-tip,
+.rb-pb-col:nth-last-child(2) .rb-pb-tip {
+    left: auto;
+    right: 0;
+    transform: none;
+}
+
+.rb-pb-col:hover .rb-pb-tip,
+.rb-pb-col:focus .rb-pb-tip {
+    opacity: 1;
+}
+
+.rb-pb-xaxis {
+    display: flex;
+    gap: 4px;
+    padding-left: 1.6rem;
+    margin-top: .3rem;
+}
+
+.rb-pb-xaxis span {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    font-size: .8rem;
+    line-height: 1.2;
+    color: #5B6475;
+}
+
+.rb-pb-xaxis .is-current {
+    font-weight: 700;
+    color: #172E55;
+}
+
+.rb-pb-meters {
+    list-style: none;
+    margin: .75rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: .55rem;
+}
+
+.rb-pb-meters li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(70px, 38%) 2.8rem;
+    align-items: center;
+    gap: .6rem;
+    font-size: .86rem;
+    color: #27324A;
+}
+
+.rb-pb-mname small {
+    display: block;
+    font-size: .8rem;
+    color: #5B6475;
+}
+
+.rb-pb-status-title {
+    margin-top: 1.1rem;
+}
+
+.rb-pb-stack {
+    display: flex;
+    gap: 2px;
+    height: 12px;
+    margin-top: .45rem;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #F1ECE3;
+}
+
+.rb-pb-stack .rb-pb-seg {
+    flex: 1 1 0;
+    min-width: 6px;
+}
+
+.rb-pb-seg-complete {
+    background: #2E9E5E;
+}
+
+.rb-pb-seg-inprogress {
+    background: #172E55;
+}
+
+.rb-pb-seg-notstarted {
+    background: #B9B2A6;
+}
+
+.rb-pb-seg-lagging {
+    background: #D9242A;
+}
+
+.rb-pb-legend {
+    list-style: none;
+    margin: .45rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    font-size: .8rem;
+    color: #5B6475;
+}
+
+.rb-pb-legend li {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+}
+
+.rb-pb-legend .rb-pb-seg {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+}
+
+.rb-pb-legend strong {
+    color: #172E55;
+}
+
+@media (max-width: 991.98px) {
+    .rb-pb-charts {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .rb-pb-xaxis span:nth-child(odd):not(.is-current) {
+        visibility: hidden;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rb-pb-colbar,
+    .rb-pb-tip {
+        transition: none;
+    }
+}
+
+@media print {
+    .rb-pb-tip {
+        display: none;
+    }
+}
+/* Daftar Akun: the automatic username, shown on Gabung Kelas. */
+.rb-username-card {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    margin: 0 0 1.25rem;
+    padding: .9rem 1.1rem;
+    background: #fff;
+    border: 2px dashed #172E55;
+    border-radius: 16px;
+    color: #27324A;
+}
+
+.rb-username-card > .fa {
+    font-size: 1.6rem;
+    color: #B51D22;
+}
+
+.rb-username-card div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.rb-username-card span {
+    font-size: .85rem;
+    color: #5B6475;
+}
+
+.rb-username-card .rb-username {
+    font-size: 1.6rem;
+    line-height: 1.2;
+    letter-spacing: .04em;
+    color: #172E55;
+    user-select: all;
+}
+
+.rb-username-card small {
+    font-size: .82rem;
+    color: #5B6475;
+}
+/* ---------- Pantau Progres: .rb-pd-* ---------- */
+.rb-pd {
+    --pd-navy: #172E55;
+    --pd-red: #D9242A;
+    --pd-dred: #B3261E;
+    --pd-green: #1E9E5A;
+    --pd-grey: #8A8F9C;
+    --pd-cream: #F1DDBD;
+    --pd-line: #E8E1D6;
+    --pd-ink: #5B6475;
+    padding-top: 1.25rem;
+}
+
+.rb-pd-hero {
+    position: relative;
+    overflow: visible;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 1.5rem;
+    margin: 0 0 1.25rem;
+    padding: 1.75rem 2rem;
+    border-radius: 24px;
+    background: #F1DDBD;
+    box-shadow: 0 8px 24px rgba(23, 46, 85, .08);
+    isolation: isolate;
+    z-index: 30;
+}
+
+/* Same pattern as the Progres Saya card: pattern on the right 62%, fading out to the left. */
+.rb-pd-hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 62%;
+    border-radius: 0 24px 24px 0;
+    background: url([[pix:local_ruangbelajar|pattern]]) right top / 140px auto repeat;
+    opacity: .6;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 65%);
+    mask-image: linear-gradient(to right, transparent, #000 65%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.rb-pd-heromain {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    min-width: 0;
+    flex: 1 1 360px;
+}
+
+.rb-pd-heroicon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    background: #D9242A;
+    color: #fff;
+    font-size: 2rem;
+    box-shadow: 0 6px 16px rgba(23, 46, 85, .18);
+}
+
+.rb-pd-heroicon span {
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.rb-pd-title {
+    margin: .15rem 0 .2rem;
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #172E55;
+}
+
+.rb-pd-lead {
+    margin: 0;
+    color: #3D4660;
+}
+
+.rb-pd-heroactions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem;
+}
+
+.rb-pd-heroactions .rb-pd-reports .btn {
+    min-height: 56px;
+    border-radius: 16px;
+    background: #fff;
+}
+
+/* Branch picker. */
+.rb-pd-branchbtn {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    min-height: 56px;
+    min-width: 250px;
+    max-width: 360px;
+    padding: .45rem 1rem .45rem .65rem;
+    border: 0;
+    border-radius: 16px;
+    background: #fff;
+    color: #172E55;
+    text-align: left;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .08);
+}
+
+.rb-pd-branchbtn:hover,
+.rb-pd-branchbtn:focus-visible {
+    box-shadow: 0 0 0 2px #172E55;
+    outline: none;
+}
+
+.rb-pd-branchbtn .rb-pd-miniring {
+    width: 34px;
+    height: 34px;
+    -webkit-mask: radial-gradient(circle, transparent 10px, #000 11px);
+    mask: radial-gradient(circle, transparent 10px, #000 11px);
+}
+
+.rb-pd-btext {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    line-height: 1.2;
+}
+
+.rb-pd-btext small {
+    font-size: .8rem;
+    font-weight: 600;
+    color: #5B6475;
+}
+
+.rb-pd-btext strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 1rem;
+}
+
+.rb-pd-branchbtn > b {
+    font-size: 1rem;
+}
+
+.rb-pd .rb-pd-branchmenu {
+    width: min(380px, calc(100vw - 2rem));
+    padding: .5rem;
+    border: 1px solid #E8E1D6;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(23, 46, 85, .16);
+}
+
+.rb-pd-bsearch {
+    position: relative;
+    display: block;
+    margin: 0 0 .4rem;
+}
+
+.rb-pd-bsearch .fa {
+    position: absolute;
+    left: .8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #5B6475;
+}
+
+.rb-pd-bsearch .form-control {
+    min-height: 44px;
+    padding-left: 2.2rem;
+    border-radius: 12px;
+    font-size: 1rem;
+}
+
+.rb-pd-blist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: min(60vh, 420px);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.rb-pd .rb-pd-bitem {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    min-height: 52px;
+    padding: .45rem .6rem;
+    border-radius: 12px;
+    white-space: normal;
+    color: #172E55;
+}
+
+.rb-pd .rb-pd-bitem {
+    position: relative;
+    transition: background-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+
+.rb-pd .rb-pd-bitem::after {
+    content: "\203A";
+    flex: none;
+    width: .8rem;
+    margin-left: -.2rem;
+    font-size: 1.3rem;
+    line-height: 1;
+    color: #D9242A;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity .15s ease, transform .15s ease;
+}
+
+.rb-pd .rb-pd-bitem:hover,
+.rb-pd .rb-pd-bitem:focus-visible {
+    background: #FDF1E4;
+    color: #172E55;
+    box-shadow: inset 4px 0 0 #D9242A;
+    transform: translateX(2px);
+    outline: none;
+}
+
+.rb-pd .rb-pd-bitem:hover::after,
+.rb-pd .rb-pd-bitem:focus-visible::after {
+    opacity: 1;
+    transform: none;
+}
+
+.rb-pd .rb-pd-bitem:hover .rb-pd-bitemtext strong,
+.rb-pd .rb-pd-bitem:focus-visible .rb-pd-bitemtext strong {
+    color: #B3261E;
+}
+
+.rb-pd .rb-pd-bitem.active::after {
+    content: none;
+}
+
+.rb-pd .rb-pd-bitem.active,
+.rb-pd .rb-pd-bitem.active:hover,
+.rb-pd .rb-pd-bitem.active:focus-visible {
+    background: #172E55;
+    color: #fff;
+}
+
+.rb-pd .rb-pd-bitem.active .rb-pd-miniring {
+    background: conic-gradient(#F2A225 calc(var(--p) * 1%), rgba(255, 255, 255, .25) 0);
+}
+
+.rb-pd .rb-pd-bitemtext {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    line-height: 1.25;
+}
+
+.rb-pd .rb-pd-bitemtext small {
+    font-size: .8rem;
+    color: #5B6475;
+}
+
+.rb-pd .rb-pd-bitem.active .rb-pd-bitemtext small {
+    color: #D5DBE8;
+}
+
+.rb-pd-blag {
+    font-weight: 700;
+    color: #B3261E;
+}
+
+.rb-pd .rb-pd-bitem.active .rb-pd-blag {
+    color: #FFC9C9;
+}
+
+.rb-pd-bnone {
+    margin: .5rem .6rem;
+    color: #5B6475;
+}
+
+@media (max-width: 767.98px) {
+    .rb-pd-hero {
+        padding: 1.25rem;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .rb-pd-hero::before {
+        width: 100%;
+        border-radius: 24px;
+        opacity: .35;
+    }
+
+    .rb-pd-heroicon {
+        width: 64px;
+        height: 64px;
+        font-size: 1.5rem;
+    }
+
+    .rb-pd-title {
+        font-size: 1.5rem;
+    }
+
+    .rb-pd-heroactions,
+    .rb-pd-branchpick,
+    .rb-pd-reports {
+        width: 100%;
+    }
+
+    .rb-pd-branchbtn {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+    }
+
+    .rb-pd-heroactions .rb-pd-reports .btn {
+        width: 100%;
+        min-height: 48px;
+    }
+}
+
+.rb-pd-herotext {
+    min-width: 0;
+    flex: 1 1 320px;
+}
+
+.rb-pd-hero .rb-title {
+    margin: .2rem 0 .25rem;
+}
+
+.rb-pd-hero .rb-subtitle {
+    margin: 0;
+    color: #3D4660;
+}
+
+.rb-pd-hero .rb-back {
+    margin-bottom: .35rem;
+}
+
+.rb-pd-personhead {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+}
+
+.rb-pd-reports .btn {
+    min-height: 44px;
+    background: #fff;
+}
+
+/* The white background above outranked the navy hover/open state of the outline button, so hovering or opening
+   the "Laporan" menu showed white text on white. */
+.rb-pd-reports .btn.rb-btn-outline-navy:hover,
+.rb-pd-reports .btn.rb-btn-outline-navy:focus,
+.rb-pd-reports .btn.rb-btn-outline-navy:active,
+.rb-pd-reports .btn.rb-btn-outline-navy.show {
+    background: #172E55;
+    border-color: #172E55;
+    color: #fff;
+}
+
+.rb-pd-reports .dropdown-item {
+    padding: .6rem 1rem;
+}
+
+/* Branch chips and the two filters, sticky under the top bar. */
+.rb-pd-bar {
+    position: relative;
+    top: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem 1rem;
+    margin: 0 -.25rem 1.25rem;
+    padding: .6rem .25rem;
+}
+
+.rb-pd-branches {
+    display: flex;
+    gap: .5rem;
+    flex: 1 1 520px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 2px;
+}
+
+.rb-pd-branches::-webkit-scrollbar {
+    display: none;
+}
+
+.rb-pd-chip {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    min-height: 44px;
+    padding: .35rem .9rem .35rem .45rem;
+    border: 1px solid var(--pd-line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--pd-navy);
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.rb-pd-chip:hover,
+.rb-pd-chip:focus-visible {
+    border-color: var(--pd-navy);
+    color: var(--pd-navy);
+}
+
+.rb-pd-chip b {
+    font-weight: 700;
+    color: var(--pd-ink);
+}
+
+.rb-pd-chip.is-active {
+    background: var(--pd-navy);
+    border-color: var(--pd-navy);
+    color: #fff;
+}
+
+.rb-pd-chip.is-active b {
+    color: #fff;
+}
+
+.rb-pd-miniring {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: conic-gradient(var(--pd-red) calc(var(--p) * 1%), #EDE6DA 0);
+    -webkit-mask: radial-gradient(circle, transparent 7px, #000 8px);
+    mask: radial-gradient(circle, transparent 7px, #000 8px);
+}
+
+.rb-pd-chip.is-active .rb-pd-miniring {
+    background: conic-gradient(#F2A225 calc(var(--p) * 1%), rgba(255, 255, 255, .25) 0);
+}
+
+.rb-pd-filters {
+    display: flex;
+    gap: .5rem;
+    flex: 0 1 auto;
+}
+
+.rb-pd-select .form-select,
+.rb-pd-sort .form-select {
+    min-height: 44px;
+    border-radius: 12px;
+    font-size: .95rem;
+    max-width: 230px;
+}
+
+/* Sections and cards. */
+.rb-pd-section {
+    margin: 0 0 1.5rem;
+}
+
+.rb-pd-shead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: .6rem 1rem;
+    margin-bottom: .75rem;
+}
+
+.rb-pd-h2 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--pd-navy);
+}
+
+.rb-pd-h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--pd-navy);
+}
+
+.rb-pd-sub {
+    margin: .15rem 0 0;
+    color: var(--pd-ink);
+    font-size: .9rem;
+}
+
+.rb-pd-note {
+    margin: .6rem 0 0;
+    color: var(--pd-ink);
+    font-size: .85rem;
+}
+
+.rb-pd-note .fa {
+    color: var(--pd-navy);
+}
+
+.rb-pd-card {
+    background: #fff;
+    border: 1px solid var(--pd-line);
+    border-radius: 16px;
+    padding: 1.1rem 1.2rem;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .06);
+}
+
+/* "Perlu perhatian". */
+.rb-pd-attgrid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: .9rem;
+}
+
+.rb-pd-att {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: .85rem;
+    height: 100%;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--pd-line);
+    border-left: 6px solid var(--pd-red);
+    border-radius: 16px;
+    background: #fff;
+    color: var(--pd-navy);
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .06);
+    transition: box-shadow .15s ease, transform .15s ease;
+}
+
+.rb-pd-att:hover,
+.rb-pd-att:focus-visible {
+    color: var(--pd-navy);
+    box-shadow: 0 8px 24px rgba(23, 46, 85, .12);
+    transform: translateY(-1px);
+}
+
+.rb-pd-att-notstarted {
+    border-left-color: var(--pd-grey);
+}
+
+.rb-pd-att-exam {
+    border-left-color: #E0A21B;
+}
+
+.rb-pd-att.is-safe {
+    border-left-color: var(--pd-green);
+}
+
+.rb-pd-atticon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #FDECEC;
+    color: var(--pd-red);
+    font-size: 1.1rem;
+}
+
+.rb-pd-att-notstarted .rb-pd-atticon {
+    background: #EEF0F4;
+    color: #4A5163;
+}
+
+.rb-pd-att-exam .rb-pd-atticon {
+    background: #FDF3DC;
+    color: #A86F00;
+}
+
+.rb-pd-att.is-safe .rb-pd-atticon {
+    background: #E5F5EC;
+    color: var(--pd-green);
+}
+
+.rb-pd-attbody {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.rb-pd-attnum {
+    font-family: var(--rb-font-display, inherit);
+    font-size: 2.1rem;
+    line-height: 1;
+}
+
+.rb-pd-attlabel {
+    margin-top: .2rem;
+    font-size: 1rem;
+}
+
+.rb-pd-atthelp {
+    color: var(--pd-ink);
+    font-size: .85rem;
+    line-height: 1.35;
+}
+
+.rb-pd-see,
+.rb-pd-safe {
+    position: absolute;
+    top: .85rem;
+    right: .9rem;
+    font-size: .85rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.rb-pd-see {
+    color: var(--pd-red);
+}
+
+.rb-pd-safe {
+    padding: .15rem .55rem;
+    border-radius: 999px;
+    background: #E5F5EC;
+    color: #17804A;
+}
+
+.rb-pd-allgood {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    border-radius: 16px;
+    background: #E5F5EC;
+    color: #14532D;
+}
+
+.rb-pd-allgood img {
+    flex: none;
+    width: 84px;
+    height: auto;
+}
+
+.rb-pd-allgood strong {
+    display: block;
+    font-family: var(--rb-font-display, inherit);
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--pd-navy);
+}
+
+/* Summary with the progress ring. */
+.rb-pd-summary {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "ring text figs" "ring status status";
+    align-items: center;
+    gap: .6rem 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.rb-pd-ring {
+    grid-area: ring;
+    --size: 112px;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(var(--pd-red) calc(var(--p) * 1%), #EDE6DA 0);
+}
+
+.rb-pd-ring > span {
+    display: grid;
+    place-items: center;
+    width: calc(var(--size) - 24px);
+    height: calc(var(--size) - 24px);
+    border-radius: 50%;
+    background: #fff;
+}
+
+.rb-pd-ring b {
+    font-family: var(--rb-font-display, inherit);
+    font-weight: 700;
+    font-size: 1.9rem;
+    color: var(--pd-navy);
+}
+
+.rb-pd-ring-sm {
+    --size: 64px;
+    flex: none;
+}
+
+.rb-pd-ring-sm > span {
+    width: calc(var(--size) - 14px);
+    height: calc(var(--size) - 14px);
+}
+
+.rb-pd-ring-sm b {
+    font-family: inherit;
+    font-weight: 700;
+    font-size: .95rem;
+}
+
+.rb-pd-sumtext {
+    grid-area: text;
+    display: flex;
+    flex-direction: column;
+}
+
+.rb-pd-sumtext strong {
+    font-size: 1.1rem;
+    color: var(--pd-navy);
+}
+
+.rb-pd-sumtext span {
+    color: var(--pd-ink);
+}
+
+.rb-pd-figures {
+    grid-area: figs;
+    display: flex;
+    gap: .6rem;
+    margin: 0;
+}
+
+.rb-pd-figures div {
+    min-width: 108px;
+    padding: .5rem .8rem;
+    border-radius: 12px;
+    background: #FAF6EF;
+}
+
+.rb-pd-figures dt {
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--pd-ink);
+}
+
+.rb-pd-figures dd {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--pd-navy);
+}
+
+.rb-pd-status {
+    grid-area: status;
+    min-width: 0;
+}
+
+/* Charts. */
+.rb-pd-charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.rb-pd-cols {
+    list-style: none;
+    margin: .9rem 0 0;
+    padding: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: .4rem;
+    height: 160px;
+}
+
+.rb-pd-cols li {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    min-width: 0;
+}
+
+.rb-pd-colbar {
+    width: 100%;
+    max-width: 34px;
+    border-radius: 8px 8px 3px 3px;
+    background: #C9D2E3;
+}
+
+.rb-pd-cols li.is-current .rb-pd-colbar {
+    background: var(--pd-navy);
+}
+
+.rb-pd-colval {
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--pd-ink);
+    margin-bottom: .2rem;
+}
+
+.rb-pd-cols li.is-current .rb-pd-colval {
+    color: var(--pd-navy);
+}
+
+.rb-pd-collabel {
+    margin-top: .35rem;
+    font-size: .8rem;
+    color: var(--pd-ink);
+    white-space: nowrap;
+}
+
+.rb-pd-cols li.is-current .rb-pd-collabel {
+    font-weight: 700;
+    color: var(--pd-navy);
+}
+
+.rb-pd-cols li:focus-visible {
+    outline: 2px solid var(--pd-navy);
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+.rb-pd-empty {
+    margin: 1rem 0 0;
+    color: var(--pd-ink);
+}
+
+.rb-pd-meters {
+    list-style: none;
+    margin: .8rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: .7rem;
+}
+
+.rb-pd-meters li {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 3rem;
+    align-items: center;
+    gap: .75rem;
+}
+
+.rb-pd-mname {
+    font-weight: 600;
+    color: var(--pd-navy);
+    line-height: 1.3;
+}
+
+.rb-pd-mname small {
+    display: block;
+    font-weight: 400;
+    font-size: .8rem;
+    color: var(--pd-ink);
+}
+
+.rb-pd-mval {
+    text-align: right;
+    color: var(--pd-navy);
+}
+
+.rb-pd-mnote {
+    grid-column: 2 / 4;
+    color: var(--pd-ink);
+    font-size: .85rem;
+}
+
+/* Branch comparison. */
+.rb-pd-sort label {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin: 0;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--pd-ink);
+}
+
+.rb-pd-branchgrid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: .9rem;
+}
+
+.rb-pd-branch {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    height: 100%;
+    padding: 1rem;
+    border: 1px solid var(--pd-line);
+    border-radius: 16px;
+    background: #fff;
+    color: var(--pd-navy);
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .06);
+}
+
+a.rb-pd-branch:hover,
+a.rb-pd-branch:focus-visible {
+    color: var(--pd-navy);
+    border-color: var(--pd-navy);
+    box-shadow: 0 8px 24px rgba(23, 46, 85, .12);
+}
+
+.rb-pd-branch.is-lagging {
+    border-left: 6px solid var(--pd-red);
+}
+
+.rb-pd-bmain {
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.rb-pd-bname {
+    font-size: 1.02rem;
+}
+
+.rb-pd-meta {
+    color: var(--pd-ink);
+    font-size: .85rem;
+}
+
+.rb-pd-stack-sm {
+    height: 8px;
+    margin-top: .3rem;
+}
+
+.rb-pd-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin-top: .3rem;
+}
+
+.rb-pd-tag {
+    padding: .1rem .55rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.rb-pd-tag.is-red {
+    background: #FDECEC;
+    color: var(--pd-dred);
+}
+
+.rb-pd-tag.is-grey {
+    background: #EEF0F4;
+    color: #4A5163;
+}
+
+.rb-pd-tag.is-green {
+    background: #E5F5EC;
+    color: #17804A;
+}
+
+.rb-pd-go {
+    flex: none;
+    color: var(--pd-ink);
+}
+
+/* Employees of one branch. */
+.rb-pd-search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.rb-pd-searchbox {
+    position: relative;
+    margin: 0;
+}
+
+.rb-pd-searchbox .fa {
+    position: absolute;
+    left: .8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--pd-ink);
+}
+
+.rb-pd-searchbox .form-control {
+    min-height: 44px;
+    min-width: 240px;
+    padding-left: 2.2rem;
+    border-radius: 12px;
+    font-size: 1rem;
+}
+
+.rb-pd-search .btn {
+    min-height: 44px;
+}
+
+.rb-pd-statuschips {
+    display: flex;
+    gap: .45rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 2px 2px .5rem;
+    margin-bottom: .4rem;
+}
+
+.rb-pd-schip {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 40px;
+    padding: .3rem .85rem;
+    border: 1px solid var(--pd-line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--pd-navy);
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.rb-pd-schip b {
+    color: var(--pd-ink);
+}
+
+.rb-pd-schip.is-active {
+    background: var(--pd-navy);
+    border-color: var(--pd-navy);
+    color: #fff;
+}
+
+.rb-pd-schip.is-active b {
+    color: #fff;
+}
+
+.rb-pd-people {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: .75rem;
+}
+
+.rb-pd-person {
+    display: flex;
+    align-items: flex-start;
+    gap: .9rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--pd-line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .06);
+}
+
+.rb-pd-person.is-lagging {
+    border-left: 6px solid var(--pd-red);
+}
+
+.rb-pd-avatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #E7ECF5;
+    color: var(--pd-navy);
+    font-weight: 700;
+    font-size: .95rem;
+}
+
+.rb-pd-avatar-lg {
+    width: 64px;
+    height: 64px;
+    font-size: 1.3rem;
+    background: #fff;
+}
+
+.rb-pd-pmain {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+}
+
+.rb-pd-pname {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem .5rem;
+}
+
+.rb-pd-pname a {
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: var(--pd-navy);
+    text-decoration: none;
+}
+
+.rb-pd-pname a:hover {
+    text-decoration: underline;
+}
+
+.rb-pd-pos {
+    padding: .05rem .5rem;
+    border-radius: 999px;
+    background: #F4EFE6;
+    color: #5A4A2E;
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.rb-pd-st {
+    padding: .05rem .5rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 700;
+    background: #EEF0F4;
+    color: #4A5163;
+}
+
+.rb-pd-st-lagging {
+    background: #FDECEC;
+    color: var(--pd-dred);
+}
+
+.rb-pd-st-complete {
+    background: #E5F5EC;
+    color: #17804A;
+}
+
+.rb-pd-st-inprogress {
+    background: #E7ECF5;
+    color: var(--pd-navy);
+}
+
+.rb-pd-classes {
+    list-style: none;
+    margin: .1rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+}
+
+.rb-pd-classes li {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    max-width: 100%;
+    padding: .15rem .55rem;
+    border-radius: 8px;
+    background: #FAF6EF;
+    border: 1px solid var(--pd-line);
+    font-size: .8rem;
+    color: var(--pd-navy);
+}
+
+.rb-pd-cname {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 18ch;
+}
+
+.rb-pd-classes li.is-empty {
+    color: var(--pd-ink);
+}
+
+.rb-pd-classes li.rb-pd-tone-green {
+    background: #E5F5EC;
+    border-color: #BFE3CD;
+}
+
+.rb-pd-classes .fa-award {
+    color: #C9961A;
+}
+
+.rb-pd-detail {
+    flex: none;
+    align-self: center;
+}
+
+@media (max-width: 991.98px) {
+    .rb-pd-summary {
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas: "ring text" "figs figs" "status status";
+    }
+
+    .rb-pd-figures div {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .rb-pd-charts {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .rb-pd-bar {
+        margin-bottom: 1rem;
+    }
+
+    .rb-pd-branches {
+        flex-basis: 100%;
+    }
+
+    .rb-pd-filters {
+        flex: 1 1 100%;
+    }
+
+    .rb-pd-filters .rb-pd-select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .rb-pd-select .form-select {
+        max-width: none;
+        width: 100%;
+    }
+
+    .rb-pd-ring {
+        --size: 92px;
+    }
+
+    .rb-pd-ring b {
+        font-size: 1.6rem;
+    }
+
+    .rb-pd-figures {
+        flex-wrap: wrap;
+    }
+
+    .rb-pd-figures dd {
+        font-size: 1.15rem;
+    }
+
+    .rb-pd-search,
+    .rb-pd-searchbox {
+        width: 100%;
+    }
+
+    .rb-pd-searchbox .form-control {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .rb-pd-search .rb-pd-select {
+        flex: 1;
+    }
+
+    .rb-pd-person {
+        flex-wrap: wrap;
+    }
+
+    .rb-pd-detail {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .rb-pd-meters li {
+        grid-template-columns: minmax(0, 1fr) 3rem;
+    }
+
+    .rb-pd-meters .rb-pb-bar {
+        grid-column: 1 / 3;
+        grid-row: 2;
+    }
+
+    .rb-pd-mval {
+        grid-row: 1;
+        grid-column: 2;
+    }
+
+    .rb-pd-mnote {
+        grid-column: 1 / 3;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rb-pd-att {
+        transition: none;
+    }
+
+    .rb-pd-att:hover {
+        transform: none;
+    }
+}
+
+/* The branch row stays under the top bar while scrolling, on tablets and larger (on phones it would take too much height). */
+
+
+/* Phones: every second week label (and always this week), so the labels do not run into each other. */
+@media (max-width: 767.98px) {
+    .rb-pd-cols {
+        gap: .3rem;
+    }
+
+    .rb-pd-cols li:not(.is-current):nth-child(odd) .rb-pd-collabel {
+        visibility: hidden;
+    }
+
+    .rb-pd-cols li.is-current .rb-pd-collabel {
+        white-space: normal;
+        text-align: center;
+        line-height: 1.15;
+    }
+}
+
+.rb-pd-herotext .rb-eyebrow {
+    display: block;
+}
+
+/* Phones: the branch list opens in the middle of the screen, with the page dimmed behind it. */
+@media (max-width: 767.98px) {
+    .rb-pd .rb-pd-branchmenu.show {
+        position: fixed !important;
+        inset: auto !important;
+        top: 50% !important;
+        left: 50% !important;
+        margin: 0 !important;
+        transform: translate(-50%, -50%) !important;
+        width: calc(100vw - 2rem);
+        max-width: 420px;
+        box-shadow: 0 0 0 100vmax rgba(23, 46, 85, .45), 0 16px 40px rgba(23, 46, 85, .3);
+    }
+
+    .rb-pd .rb-pd-blist {
+        max-height: 60vh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rb-pd .rb-pd-bitem,
+    .rb-pd .rb-pd-bitem::after {
+        transition: none;
+    }
+
+    .rb-pd .rb-pd-bitem:hover,
+    .rb-pd .rb-pd-bitem:focus-visible {
+        transform: none;
+    }
+}
+
+/* ---------- Panel Trainer, phones first: .rb-tt-* ---------- */
+.rb-tt {
+    --tt-navy: #172E55;
+    --tt-red: #D9242A;
+    --tt-dred: #B3261E;
+    --tt-green: #1E9E5A;
+    --tt-ink: #5B6475;
+    --tt-line: #E8E1D6;
+    padding-top: 1.25rem;
+}
+
+.rb-tt-tabs {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: .35rem;
+    margin: 0 0 1.25rem;
+    padding: .35rem;
+    border: 1px solid var(--tt-line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .06);
+}
+
+.rb-tt-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .25rem;
+    min-height: 56px;
+    padding: .4rem .25rem;
+    border-radius: 12px;
+    color: var(--tt-navy);
+    font-size: .85rem;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+}
+
+.rb-tt-tab:hover,
+.rb-tt-tab:focus-visible {
+    background: #FAF6EF;
+    color: var(--tt-navy);
+}
+
+.rb-tt-tab.is-active,
+.rb-tt-tab.is-active:hover {
+    background: var(--tt-navy);
+    color: #fff;
+}
+
+.rb-tt-tabicon {
+    position: relative;
+    font-size: 1.05rem;
+    line-height: 1;
+}
+
+.rb-tt-dot {
+    position: absolute;
+    top: -3px;
+    right: -8px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    background: var(--tt-red);
+}
+
+.rb-tt-tab.is-active .rb-tt-dot {
+    border-color: var(--tt-navy);
+}
+
+.rb-tt-cols {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.rb-tt-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
+}
+
+.rb-tt-h2 {
+    margin: 0 0 .6rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--tt-navy);
+}
+
+.rb-tt-h3 {
+    margin: 0 0 .25rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--tt-navy);
+}
+
+.rb-tt-help,
+.rb-tt-intro {
+    margin: 0 0 .85rem;
+    font-size: .92rem;
+    color: var(--tt-ink);
+}
+
+.rb-tt-note {
+    margin: 0;
+    font-size: .85rem;
+    color: var(--tt-ink);
+}
+
+.rb-tt-note .fa {
+    color: var(--tt-navy);
+}
+
+.rb-tt-empty {
+    margin: 0;
+    padding: 1rem;
+    border: 1px dashed var(--tt-line);
+    border-radius: 16px;
+    background: #fff;
+    color: var(--tt-ink);
+}
+
+.rb-tt-empty .fa {
+    color: var(--tt-green);
+}
+
+.rb-tt-card {
+    padding: 1.1rem 1.15rem;
+    border: 1px solid var(--tt-line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .06);
+}
+
+.rb-tt > .rb-tt-card {
+    margin-bottom: 1.25rem;
+}
+
+/* Needs action. */
+.rb-tt-todo {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+}
+
+.rb-tt-todocard {
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+    height: 100%;
+    padding: .9rem 1rem;
+    border: 1px solid var(--tt-line);
+    border-radius: 16px;
+    background: #fff;
+    color: var(--tt-navy);
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .06);
+}
+
+.rb-tt-todocard:hover,
+.rb-tt-todocard:focus-visible {
+    color: var(--tt-navy);
+    box-shadow: 0 8px 24px rgba(23, 46, 85, .12);
+}
+
+.rb-tt-todocard.is-alert {
+    border-left: 4px solid var(--tt-red);
+}
+
+.rb-tt-todotop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+}
+
+.rb-tt-todotop .fa {
+    color: var(--tt-ink);
+}
+
+.rb-tt-todocard.is-alert .rb-tt-todotop .fa {
+    color: var(--tt-red);
+}
+
+.rb-tt-todonum {
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--tt-navy);
+}
+
+.rb-tt-todocard.is-alert .rb-tt-todonum {
+    color: var(--tt-red);
+}
+
+.rb-tt-todolabel {
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.rb-tt-safe {
+    align-self: flex-start;
+    padding: .1rem .55rem;
+    border-radius: 999px;
+    background: #E5F5EC;
+    color: #17804A;
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+/* Lists of rows (waiting for grading, shortcuts, other quizzes). */
+.rb-tt-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--tt-line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(23, 46, 85, .06);
+}
+
+.rb-tt-list > li + li {
+    border-top: 1px solid var(--tt-line);
+}
+
+.rb-tt-row {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-height: 60px;
+    padding: .85rem 1rem;
+    color: var(--tt-navy);
+    text-decoration: none;
+}
+
+a.rb-tt-row:hover,
+a.rb-tt-row:focus-visible {
+    background: #FDF8F0;
+    color: var(--tt-navy);
+}
+
+.rb-tt-rowmain {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .2rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.rb-tt-rowtitle {
+    font-size: 1rem;
+    line-height: 1.3;
+}
+
+.rb-tt-rowmeta {
+    font-size: .85rem;
+    line-height: 1.35;
+    color: var(--tt-ink);
+}
+
+.rb-tt-count {
+    flex: none;
+    display: grid;
+    place-items: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 .45rem;
+    border-radius: 999px;
+    background: var(--tt-red);
+    color: #fff;
+    font-size: .9rem;
+    font-weight: 700;
+}
+
+.rb-tt-go {
+    flex: none;
+    color: var(--tt-ink);
+}
+
+.rb-tt-linkicon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #EEF1F7;
+    color: var(--tt-navy);
+}
+
+.rb-tt-tone-red .rb-tt-linkicon {
+    background: #FDECEC;
+    color: var(--tt-red);
+}
+
+.rb-tt-moodle {
+    padding: .05rem .5rem;
+    border-radius: 999px;
+    background: #EEF0F4;
+    color: #4A5163;
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+/* Forms. */
+.rb-tt-form {
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+}
+
+.rb-tt-form .form-control,
+.rb-tt-form .form-select {
+    min-height: 44px;
+    border-radius: 12px;
+    font-size: 1rem;
+}
+
+.rb-tt-search {
+    position: relative;
+    margin: 0;
+}
+
+.rb-tt-search .fa {
+    position: absolute;
+    left: .85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--tt-ink);
+}
+
+.rb-tt-search .form-control {
+    padding-left: 2.3rem;
+}
+
+.rb-tt-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem;
+}
+
+.rb-tt .btn.rb-tt-wide {
+    width: 100%;
+    min-height: 44px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.rb-tt .btn.rb-tt-navy {
+    border: 0;
+    background: var(--tt-navy);
+    color: #fff;
+}
+
+.rb-tt .btn.rb-tt-navy:hover,
+.rb-tt .btn.rb-tt-navy:focus-visible {
+    background: #0F2040;
+    color: #fff;
+}
+
+.rb-tt-form .btn-primary {
+    min-height: 44px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.rb-tt .btn.rb-tt-textbtn {
+    min-height: 44px;
+    padding: 0 .5rem;
+    border: 0;
+    background: none;
+    color: var(--tt-navy);
+    font-weight: 700;
+}
+
+.rb-tt .btn.rb-tt-textbtn:hover,
+.rb-tt .btn.rb-tt-textbtn:focus-visible {
+    background: #FAF6EF;
+    color: var(--tt-navy);
+}
+
+.rb-tt .btn.rb-tt-textbtn.rb-tt-danger,
+.rb-tt .btn.rb-tt-textbtn.rb-tt-danger:hover {
+    color: var(--tt-dred);
+}
+
+.rb-tt .btn.rb-tt-icobtn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 12px;
+    color: var(--tt-navy);
+}
+
+.rb-tt .btn.rb-tt-icobtn:hover,
+.rb-tt .btn.rb-tt-icobtn:focus-visible {
+    background: #FAF6EF;
+}
+
+.rb-tt .btn.rb-tt-icobtn.is-done {
+    color: var(--tt-green);
+}
+
+.rb-tt-push {
+    margin-left: auto;
+}
+
+/* Codes, pills and chips. */
+.rb-tt-code {
+    padding: .05rem .45rem;
+    border-radius: 6px;
+    background: #F4EFE6;
+    color: #5A4A2E;
+    font-size: .85rem;
+    word-break: break-all;
+}
+
+.rb-tt-codebig {
+    padding: .35rem .7rem;
+    border-radius: 10px;
+    color: var(--tt-navy);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.rb-tt-pills,
+.rb-tt-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin-top: .35rem;
+}
+
+.rb-tt-pill {
+    padding: .1rem .55rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 700;
+    background: #EEF0F4;
+    color: #4A5163;
+}
+
+.rb-tt-pill.is-amber {
+    background: #FDF3DC;
+    color: #8A5A00;
+}
+
+.rb-tt-pill.is-green {
+    background: #E5F5EC;
+    color: #17804A;
+}
+
+.rb-tt-pill.is-navy {
+    background: #E7ECF5;
+    color: var(--tt-navy);
+}
+
+.rb-tt-pill.is-red {
+    background: #FDECEC;
+    color: var(--tt-dred);
+}
+
+.rb-tt-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .2rem;
+    min-height: 32px;
+    padding: .1rem .65rem;
+    border-radius: 999px;
+    background: #F4EFE6;
+    color: var(--tt-navy);
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.rb-tt-chipx {
+    padding-right: .15rem;
+}
+
+.rb-tt-chipx button {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--tt-ink);
+}
+
+.rb-tt-chipx button:hover,
+.rb-tt-chipx button:focus-visible {
+    background: #FDECEC;
+    color: var(--tt-dred);
+}
+
+/* People (new accounts, access). */
+.rb-tt-people {
+    list-style: none;
+    margin: .25rem -1.15rem 0;
+    padding: 0;
+}
+
+.rb-tt-person {
+    display: flex;
+    align-items: flex-start;
+    gap: .5rem;
+    padding: .85rem 1.15rem;
+    border-top: 1px solid var(--tt-line);
+}
+
+.rb-tt-person.is-suspended {
+    background: #FAFAFA;
+}
+
+.rb-tt-person.is-suspended strong {
+    color: var(--tt-ink);
+}
+
+.rb-tt-personmain {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+}
+
+.rb-tt-personname {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .3rem .5rem;
+    color: var(--tt-navy);
+}
+
+.rb-tt .btn.rb-tt-kebab {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    color: var(--tt-ink);
+}
+
+.rb-tt .btn.rb-tt-kebab:hover,
+.rb-tt .btn.rb-tt-kebab:focus-visible {
+    background: #FAF6EF;
+    color: var(--tt-navy);
+}
+
+.rb-tt-more .dropdown-menu {
+    border: 1px solid var(--tt-line);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(23, 46, 85, .16);
+}
+
+.rb-tt-more .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+}
+
+.rb-tt-more .dropdown-item.rb-tt-danger {
+    color: var(--tt-dred);
+}
+
+.rb-tt-card .rb-tt-note {
+    margin-top: .85rem;
+}
+
+.rb-tt-card .rb-tt-empty {
+    margin-top: .5rem;
+}
+
+/* Exams. */
+.rb-tt-exam {
+    padding: 0;
+    overflow: hidden;
+}
+
+.rb-tt-examhead {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.15rem;
+}
+
+.rb-tt-examrow {
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+    padding: .85rem 1.15rem;
+    border-top: 1px solid var(--tt-line);
+}
+
+.rb-tt-examlabel {
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--tt-ink);
+}
+
+.rb-tt-examval {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+}
+
+.rb-tt-examfoot {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    min-height: 56px;
+    padding: .85rem 1.15rem;
+    border-top: 1px solid var(--tt-line);
+    color: var(--tt-navy);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.rb-tt-examfoot > span:first-child {
+    flex: 1;
+}
+
+.rb-tt-examfoot:hover,
+.rb-tt-examfoot:focus-visible {
+    background: #FDF8F0;
+    color: var(--tt-navy);
+}
+
+.rb-tt-switchform {
+    flex: none;
+    margin: 0;
+}
+
+.rb-tt-switch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .2rem;
+    min-width: 56px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.rb-tt-switchtrack {
+    position: relative;
+    display: block;
+    width: 48px;
+    height: 28px;
+    border-radius: 999px;
+    background: #C9CFDA;
+    transition: background-color .15s ease;
+}
+
+.rb-tt-switchtrack span {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+    transition: transform .15s ease;
+}
+
+.rb-tt-switch.is-on .rb-tt-switchtrack {
+    background: var(--tt-green);
+}
+
+.rb-tt-switch.is-on .rb-tt-switchtrack span {
+    transform: translateX(20px);
+}
+
+.rb-tt-switch:hover .rb-tt-switchtrack {
+    box-shadow: 0 0 0 3px rgba(23, 46, 85, .12);
+}
+
+.rb-tt-switch:focus-visible {
+    outline: 2px solid var(--tt-navy);
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+.rb-tt-switchlabel {
+    font-size: .8rem;
+    font-weight: 700;
+    color: #17804A;
+}
+
+.rb-tt-stepper {
+    display: inline-flex;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid var(--tt-line);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.rb-tt-stepper .btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 0;
+    color: var(--tt-navy);
+}
+
+.rb-tt-stepper .btn:hover {
+    background: #FAF6EF;
+}
+
+.rb-tt-stepper .form-control {
+    width: 56px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-left: 1px solid var(--tt-line);
+    border-right: 1px solid var(--tt-line);
+    border-radius: 0;
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 700;
+    -moz-appearance: textfield;
+}
+
+.rb-tt-stepper .form-control::-webkit-outer-spin-button,
+.rb-tt-stepper .form-control::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.rb-tt-static {
+    min-height: 64px;
+}
+
+/* Branches. */
+.rb-tt-branches {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 1rem;
+}
+
+.rb-tt-branchcode {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .3rem;
+    margin: .5rem 0 .8rem;
+}
+
+.rb-tt-counts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+    margin: 0;
+}
+
+.rb-tt-counts div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: .5rem .7rem;
+    border-radius: 10px;
+    background: #FAF6EF;
+}
+
+.rb-tt-counts dt {
+    font-size: .8rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--tt-ink);
+}
+
+.rb-tt-counts dd {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--tt-navy);
+}
+
+@media (min-width: 768px) {
+    .rb-tt-tab {
+        flex-direction: row;
+        gap: .55rem;
+        font-size: .95rem;
+    }
+
+    .rb-tt-formrow {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+        align-items: center;
+    }
+
+    .rb-tt-todo {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .rb-tt-examrow {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .rb-tt-examrow .rb-tt-examval {
+        flex: 1;
+        justify-content: flex-end;
+    }
+}
+
+@media (min-width: 992px) {
+    .rb-tt-cols {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .rb-tt-todo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    .rb-tt-card {
+        padding: 1rem;
+    }
+
+    .rb-tt-people {
+        margin-left: -1rem;
+        margin-right: -1rem;
+    }
+
+    .rb-tt-person {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rb-tt-switchtrack,
+    .rb-tt-switchtrack span {
+        transition: none;
+    }
+}
+/* ---------- actions without reloading (local_ruangbelajar/quick) ---------- */
+.rb-toggle.is-busy,
+.rb-iconbtn.is-busy {
+    opacity: .55;
+    pointer-events: none;
+}
+
+.rb-mrow.is-moved {
+    animation: rb-moved 1.2s ease-out;
+}
+
+@keyframes rb-moved {
+    from {
+        background: #FDF3D3;
+    }
+    to {
+        background: transparent;
+    }
+}
+
+.rb-pd-person[hidden],
+.rb-pd-people[hidden],
+[data-rb-nomatch][hidden] {
+    display: none !important;
+}
+
+form.is-busy {
+    opacity: .6;
+}
+
+html.rb-loading .rb-trainerpage {
+    opacity: .6;
+    transition: opacity .15s;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rb-mrow.is-moved {
+        animation: none;
+    }
+}
+/* ---------- employee account list with filters, search and "Tampilkan lebih banyak" ---------- */
+.rb-tt-accfilter {
+    margin: .5rem 0 .25rem;
+}
+
+.rb-tt-accfilter form {
+    display: flex;
+    gap: .5rem;
+}
+
+.rb-tt-accfilter .rb-tt-search {
+    flex: 1;
+    margin: 0;
+}
+
+.rb-tt-accchips {
+    display: flex;
+    gap: .45rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: .6rem 2px .4rem;
+}
+
+.rb-tt-accchip {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 40px;
+    padding: .3rem .85rem;
+    border: 1px solid var(--tt-line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--tt-navy);
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.rb-tt-accchip b {
+    color: var(--tt-ink);
+}
+
+.rb-tt-accchip:hover,
+.rb-tt-accchip:focus-visible {
+    border-color: var(--tt-navy);
+    color: var(--tt-navy);
+}
+
+.rb-tt-accchip.is-active {
+    background: var(--tt-navy);
+    border-color: var(--tt-navy);
+    color: #fff;
+}
+
+.rb-tt-accchip.is-active b {
+    color: #fff;
+}
+
+.rb-tt-person[hidden],
+.rb-tt-people[hidden],
+.rb-tt-empty[hidden],
+.rb-tt-accmore[hidden] {
+    display: none !important;
+}
+
+.rb-tt-accmore {
+    margin-top: .75rem;
+}
+
+.rb-tt-accmore span {
+    color: var(--tt-ink);
+    font-weight: 500;
+}
+/* ---------- long lists of the Panel Trainer (grading, other quizzes, branches) ---------- */
+.rb-tt [hidden] {
+    display: none !important;
+}
+
+.rb-tt-listsearch {
+    margin: 0 0 .75rem;
+}
+
+.rb-tt-branchsearch {
+    max-width: 420px;
+}
+
+.rb-tt-listmore {
+    margin-top: .75rem;
+}
+/* ---------- small layout refinements ---------- */
+/* #14 Numbers keep the same width, so columns and counters do not jump when values change. */
+.rb-rtable td,
+.rb-rtable th,
+.rb-rstat strong,
+.rb-stat strong,
+.rb-prog-count,
+.rb-prog-percent,
+.rb-pd-attnum,
+.rb-pd-ring b,
+.rb-pd-btext ~ b,
+.rb-pd-bitem b,
+.rb-pd-schip b,
+.rb-pd-status strong,
+.rb-pd-person b,
+.rb-tt-todonum,
+.rb-tt-count,
+.rb-tt-counts dd,
+.rb-tt-accchip b,
+.rb-tt-code {
+    font-variant-numeric: tabular-nums;
+}
+
+/* #17 Kelola Materi: the show/hide switch and the order buttons get a 44px touch area (the look stays the same). */
+.rb-toggle {
+    min-height: 44px;
+    padding: 0 .25rem;
+    margin: 0 -.25rem;
+}
+
+@media (max-width: 767.98px) {
+    .rb-mrow .rb-iconbtn {
+        width: 44px;
+        height: 44px;
+    }
+}
+/* #12 Copy button inside a dialog (temporary password). */
+.rb-copyrow {
+    margin: .75rem 0 0;
+}
+
+.rb-copybtn {
+    min-height: 44px;
+}
+/* #10 Laporan vs Pantau Progres: one line saying what each page is for, with a link to the other. */
+.rb-crosslink,
+.rb-pd-cross {
+    margin: .35rem 0 0;
+    color: #5B6475;
+    font-size: .88rem;
+    line-height: 1.45;
+}
+
+.rb-crosslink a,
+.rb-pd-cross a {
+    color: #B3261E;
+    font-weight: 700;
+}
+
+/* #11 Pantau Progres, one employee: Semua cabang › branch. */
+.rb-pd-crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .15rem;
+    list-style: none;
+    margin: 0 0 .35rem;
+    padding: 0;
+    font-size: .88rem;
+    font-weight: 700;
+}
+
+.rb-pd-crumbs li + li::before {
+    content: "\203A";
+    margin: 0 .4rem;
+    color: #5B6475;
+    font-weight: 400;
+}
+
+.rb-pd-crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    color: #B3261E;
+    text-decoration: none;
+}
+
+.rb-pd-crumbs a:hover,
+.rb-pd-crumbs a:focus-visible {
+    text-decoration: underline;
+}
+/* #16 Empty pages offer the next step. */
+.rb-empty .btn.rb-emptyaction {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    min-height: 44px;
+    margin-top: .75rem;
+}
+/* #9 Laporan on phones: the filters fold behind one button. */
+.rb-filters[hidden] {
+    display: none !important;
+}
+
+.rb-reportpage .btn.rb-filtertoggle {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    width: 100%;
+    min-height: 48px;
+    margin-bottom: 1rem;
+    padding: .5rem 1rem;
+    border: 1px solid #E8E1D6;
+    border-radius: 14px;
+    background: #fff;
+    color: #172E55;
+    font-weight: 700;
+}
+
+.rb-reportpage .btn.rb-filtertoggle[hidden] {
+    display: none;
+}
+
+.rb-filtercount {
+    padding: .1rem .55rem;
+    border-radius: 999px;
+    background: #FDE8E7;
+    color: #B3261E;
+    font-size: .8rem;
+}
+
+.rb-reportpage .rb-filtertoggle .rb-filterchev {
+    margin-left: auto;
+    transition: transform .15s ease;
+}
+
+.rb-reportpage .rb-filtertoggle.is-open .rb-filterchev {
+    transform: rotate(180deg);
+}
+
+.rb-reportpage .btn.rb-filtertoggle.is-open {
+    margin-bottom: .5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rb-filterchev {
+        transition: none;
+    }
+}
+/* ---------- brands of branches and the Tambah cabang form ---------- */
+.rb-tt-brandpick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.rb-tt-brandpick legend {
+    width: 100%;
+    margin: 0 0 .35rem;
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--tt-navy);
+}
+
+.rb-tt-brandpick .rb-tt-help {
+    flex-basis: 100%;
+    margin: .15rem 0 0;
+}
+
+/* Brand choices as pills (same look as the status chips): the whole pill is the touch area. */
+.rb-tt-brandcheck {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    padding: .35rem .95rem .35rem .7rem;
+    border: 1px solid var(--tt-line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--tt-navy);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease;
+}
+
+.rb-tt-brandcheck:hover {
+    border-color: var(--tt-navy);
+}
+
+.rb-tt-brandcheck:has(input:checked) {
+    border-color: var(--tt-navy);
+    background: #EEF1F7;
+}
+
+.rb-tt-brandcheck input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--tt-navy);
+}
+
+.rb-tt-brandline {
+    margin: -.25rem 0 .5rem;
+    color: var(--tt-ink);
+    font-size: .88rem;
+    font-weight: 600;
+}
+
+.rb-tt-brandnone {
+    color: #B3261E;
+}
+
+.rb-tt-branddetails {
+    margin-top: .75rem;
+    border-top: 1px solid var(--tt-line);
+    padding-top: .5rem;
+}
+
+.rb-tt-branddetails summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--tt-navy);
+}
+
+.rb-tt-branddetails form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .6rem;
+}
+
+.rb-tt-branddetails .rb-tt-brandpick {
+    align-self: stretch;
+    gap: .4rem;
+}
+
+/* In a branch card the pills are a bit tighter, so two fit side by side (still 44px tall). */
+.rb-tt-branddetails .rb-tt-brandcheck {
+    gap: .4rem;
+    padding: .3rem .75rem .3rem .55rem;
+    font-size: .92rem;
+}
+
+/* Wider screens: name and code side by side, the brand choices on their own row, then the button. */
+@media (min-width: 768px) {
+    .rb-tt-formrow {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .rb-tt-formrow .rb-tt-brandpick,
+    .rb-tt-formrow > .btn {
+        grid-column: 1 / -1;
+    }
+
+    .rb-tt-formrow > .btn {
+        justify-self: start;
+        min-width: 220px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rb-tt-brandcheck {
+        transition: none;
+    }
+}
+/* participants from a branch of another brand (Kelola Materi). */
+.rb-wrongbrand {
+    margin: 0 0 1.25rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid #F2C9C6;
+    border-left: 4px solid #B3261E;
+    border-radius: 14px;
+    background: #FFF6F5;
+}
+
+.rb-wrongbrand h2 {
+    margin: 0 0 .5rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #B3261E;
+}
+
+.rb-wrongbrand ul {
+    margin: 0 0 .5rem;
+    padding-left: 1.2rem;
+}
+
+.rb-wrongbrand p {
+    margin: 0 0 .75rem;
+    color: #5B6475;
+    font-size: .92rem;
+}
+
+.rb-wrongbrand .btn {
+    min-height: 44px;
+}
+/* "Buat kelas" (newclass.php). */
+.rb-newclass {
+    max-width: 720px;
+}
+
+.rb-newclass-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    margin-top: 1.25rem;
+    padding: 1.25rem;
+    border: 1px solid #E8E1D6;
+    border-radius: 18px;
+    background: #fff;
+}
+
+.rb-newclass-field {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.rb-newclass-field .form-label {
+    margin-bottom: .35rem;
+    font-weight: 700;
+    color: #172E55;
+}
+
+/* Same as the other field labels (Bootstrap sizes legends larger). */
+.rb-newclass-field legend.form-label {
+    float: none;
+    width: auto;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.rb-newclass-field .form-control,
+.rb-newclass-field .form-select {
+    width: 100%;
+    min-height: 44px;
+    border-radius: 12px;
+    font-size: 1rem;
+}
+
+.rb-newclass-help {
+    margin: .35rem 0 0;
+    color: #5B6475;
+    font-size: .88rem;
+}
+
+.rb-newclass-err {
+    margin: .35rem 0 0;
+    color: #B3261E;
+    font-size: .88rem;
+    font-weight: 600;
+}
+
+.rb-newclass .btn.rb-newclass-submit {
+    align-self: flex-start;
+    min-width: 220px;
+    min-height: 48px;
+}
+
+@media (max-width: 575.98px) {
+    .rb-newclass .btn.rb-newclass-submit {
+        align-self: stretch;
+    }
+}
+
+/* brand pills. */
+.rb-brandpill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: .1rem .6rem;
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.rb-brandpill-kd { background: #FFF1C7; color: #5A4300; }
+.rb-brandpill-kp { background: #FDE3E1; color: #9E1C21; }
+.rb-brandpill-bk { background: #ECEAE6; color: #2F2A24; }
+.rb-brandpill-all { background: #E6EBF4; color: #172E55; }
+
+/* Gabung Kelas, code first. */
+.rb-joinpage {
+    max-width: 640px;
+}
+
+.rb-joincode,
+.rb-joinlist,
+.rb-joinpos,
+.rb-joindone-card,
+.rb-joindone-list {
+    background: #fff;
+    border: 1px solid #E8E1D6;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(23, 46, 85, .05);
+}
+
+.rb-joincode {
+    padding: 1.1rem 1.15rem;
+}
+
+.rb-joincode .form-label {
+    font-weight: 700;
+    color: #172E55;
+}
+
+.rb-joincode .form-control {
+    min-height: 56px;
+    border-radius: 12px;
+    font-family: SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1.05rem;
+}
+
+.rb-page .btn.rb-joinmain {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    margin-top: .85rem;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+.rb-joincode .rb-joinhelp {
+    text-align: center;
+}
+
+.rb-joinnote {
+    display: flex;
+    gap: .5rem;
+    margin: 1rem .25rem 0;
+    color: #5B6475;
+    font-size: .92rem;
+}
+
+.rb-joinnote .fa {
+    margin-top: .2rem;
+}
+
+.rb-joinoutlet {
+    display: flex;
+    gap: .85rem;
+    padding: 1.1rem 1.15rem;
+    border-radius: 20px;
+    background: #F1DDBD;
+    color: #172E55;
+}
+
+.rb-joinoutlet-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #fff;
+    color: #172E55;
+}
+
+.rb-joinoutlet h2 {
+    margin: .1rem 0 .4rem;
+    font-size: 1.2rem;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.rb-joinoutlet-brands {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin: 0 0 .5rem;
+}
+
+.rb-joinoutlet-ask {
+    margin: 0;
+    font-weight: 600;
+}
+
+.rb-joinpos {
+    margin: 1rem 0 0;
+    padding: 1rem 1.15rem;
+}
+
+.rb-joinpos legend {
+    float: none;
+    width: auto;
+    margin-bottom: .5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #172E55;
+}
+
+.rb-segment {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+}
+
+.rb-segment-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin: 0;
+    border: 1px solid #E8E1D6;
+    border-radius: 12px;
+    background: #F6F1E8;
+    color: #172E55;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.rb-segment-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.rb-segment-option:has(input:checked) {
+    border-color: #172E55;
+    background: #172E55;
+    color: #fff;
+}
+
+.rb-segment-option:has(input:focus-visible) {
+    outline: 3px solid #F2A900;
+    outline-offset: 2px;
+}
+
+.rb-joinposfixed {
+    margin: 1rem .25rem 0;
+    color: #27324A;
+    font-weight: 600;
+}
+
+.rb-joinlist {
+    margin-top: 1.1rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.rb-joinlist > h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #172E55;
+}
+
+.rb-joinlist > .rb-joinhelp {
+    margin: .15rem 0 .65rem;
+}
+
+.rb-joingroup {
+    margin-bottom: .65rem;
+    border: 1px solid #E8E1D6;
+    border-radius: 16px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.rb-joingroup > summary {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-height: 64px;
+    padding: .75rem 1rem;
+    cursor: pointer;
+    list-style: none;
+}
+
+.rb-joingroup > summary::-webkit-details-marker {
+    display: none;
+}
+
+.rb-joingroup-head {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .2rem;
+    min-width: 0;
+}
+
+.rb-joingroup-head strong {
+    color: #172E55;
+}
+
+.rb-joingroup-head small {
+    color: #5B6475;
+    font-size: .8rem;
+}
+
+.rb-joingroup-count {
+    color: #27324A;
+    font-size: .9rem;
+    white-space: nowrap;
+}
+
+.rb-joingroup > summary .fa-chevron-down {
+    color: #5B6475;
+    transition: transform .15s ease;
+}
+
+.rb-joingroup[open] > summary .fa-chevron-down {
+    transform: rotate(180deg);
+}
+
+.rb-joingroup ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid #F0EAE0;
+}
+
+.rb-joingroup li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem .6rem;
+    padding: .6rem 1rem;
+    border-bottom: 1px solid #F0EAE0;
+    color: #27324A;
+}
+
+.rb-joingroup li:last-child {
+    border-bottom: 0;
+}
+
+.rb-joingroup li[hidden] {
+    display: none;
+}
+
+.rb-joingroup li code {
+    padding: .1rem .45rem;
+    border-radius: 6px;
+    background: #F6F1E8;
+    color: #172E55;
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.rb-joingroup li > span:not(.rb-pill) {
+    flex: 1;
+    min-width: 10rem;
+}
+
+.rb-joingroup .rb-pill {
+    font-size: .72rem;
+}
+
+.rb-joinbar {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: grid;
+    gap: .5rem;
+    margin: 1rem -.25rem 0;
+    padding: .75rem .25rem calc(.75rem + env(safe-area-inset-bottom));
+    border-top: 1px solid #E8E1D6;
+    background: #FAF6EF;
+}
+
+.rb-joinbar .btn {
+    min-height: 48px;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+.rb-joindone-card {
+    padding: 1.5rem 1.15rem;
+    text-align: center;
+}
+
+.rb-joindone-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: .6rem;
+    border-radius: 50%;
+    background: #E3F4EA;
+    color: #1E9E5A;
+    font-size: 1.4rem;
+}
+
+.rb-joindone-card h2 {
+    margin: 0 0 .35rem;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #172E55;
+}
+
+.rb-joindone-card p {
+    margin: 0;
+    color: #5B6475;
+}
+
+.rb-joindone-list {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rb-joindone-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .8rem 1rem;
+    border-bottom: 1px solid #F0EAE0;
+}
+
+.rb-joindone-list li:last-child {
+    border-bottom: 0;
+}
+
+.rb-joindone-list li > span:first-child {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .2rem;
+}
+
+.rb-joindone-list strong {
+    color: #172E55;
+}
+
+.rb-joindone-count {
+    color: #27324A;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.rb-joinlink {
+    display: block;
+    margin-top: .85rem;
+    text-align: center;
+    font-weight: 700;
+    color: #172E55;
+}
+/* Ruang Belajar, one folded card per program. */
+.rb-progcard {
+    margin-bottom: .85rem;
+    border: 1px solid #E8E1D6;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(23, 46, 85, .05);
+}
+
+.rb-progcard > summary {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    padding: 1rem 1.15rem;
+    cursor: pointer;
+    list-style: none;
+}
+
+.rb-progcard > summary::-webkit-details-marker {
+    display: none;
+}
+
+.rb-progcard-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .3rem;
+    min-width: 0;
+}
+
+.rb-progcard-name {
+    font-size: 1.05rem;
+    color: #172E55;
+}
+
+.rb-progcard-desc {
+    color: #5B6475;
+    font-size: .9rem;
+}
+
+.rb-progcard-body .rb-progress {
+    align-self: stretch;
+    margin-top: .25rem;
+}
+
+.rb-progcard-body .rb-progress span {
+    background: #172E55;
+}
+
+.rb-progcard-count {
+    color: #27324A;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.rb-progcard > summary .fa-chevron-down {
+    color: #5B6475;
+    transition: transform .15s ease;
+}
+
+.rb-progcard[open] > summary .fa-chevron-down {
+    transform: rotate(180deg);
+}
+
+.rb-progcard > .rb-grid {
+    padding: 0 1rem 1rem;
+}
+
+.rb-catcode {
+    padding: .05rem .4rem;
+    border-radius: 6px;
+    background: #F6F1E8;
+    color: #172E55;
+    font-size: .72rem;
+    font-weight: 700;
+    vertical-align: middle;
+}
+
+/* Buat kelas, program brand and position. */
+.rb-newclass-labelrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+}
+
+.rb-newclass-code {
+    font-family: SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.rb-segment-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.rb-segment-3 .rb-segment-option {
+    padding: .25rem .4rem;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.rb-newclass-summary {
+    display: flex;
+    gap: .55rem;
+    margin: 0;
+    padding: .85rem 1rem;
+    border-radius: 12px;
+    background: #E6EBF4;
+    color: #172E55;
+    font-size: .92rem;
+}
+
+.rb-newclass-summary[hidden] {
+    display: none;
+}
+
+.rb-newclass-summary .fa {
+    margin-top: .2rem;
+}
+/* The floating help button sits above the sticky "Ya, gabung" bar instead of covering it. */
+body.rb-join-page:has(.rb-joinbar) .btn-footer-popover {
+    bottom: 140px;
+}
+
+/* ---------- Page rails that stay under the floating navigation ----------
+   The theme sets --rb-navtop (bar, or capsule once scrolled) and body.rb-navhide (phone bar hidden while scrolling
+   down). While a rail is stuck it turns into a small centred capsule: @container scroll-state(stuck), no JavaScript.
+   Browsers without it keep the normal look (Panel Trainer tabs still stick; the Pantau Progres filters do not). */
+.rb-tt-tabwrap {
+    position: sticky;
+    top: calc(var(--rb-navtop, 60px) + .5rem);
+    z-index: 20;
+    margin: 0 0 1.25rem;
+    container-type: scroll-state;
+    transition: transform .2s ease;
+}
+
+.rb-tt-tabwrap .rb-tt-tabs {
+    margin: 0;
+}
+
+@container scroll-state(stuck: top) {
+    .rb-tt .rb-tt-tabs {
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: .3rem;
+        border-radius: 999px;
+        grid-auto-columns: auto;
+        box-shadow: 0 10px 26px rgba(23, 46, 85, .14);
+    }
+
+    .rb-tt .rb-tt-tab {
+        flex-direction: row;
+        gap: .45rem;
+        min-height: 40px;
+        padding: 0 1rem;
+        border-radius: 999px;
+        font-size: .9rem;
+    }
+}
+
+@supports (container-type: scroll-state) {
+    .rb-pd-bar {
+        position: sticky;
+        top: calc(var(--rb-navtop, 60px) + .5rem);
+        z-index: 20;
+        container-type: scroll-state;
+        transition: transform .2s ease;
+    }
+}
+
+.rb-pd-barbranch {
+    display: none;
+}
+
+@container scroll-state(stuck: top) {
+    .rb-pd-filters {
+        flex-wrap: nowrap;
+        align-items: center;
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: .3rem;
+        gap: .3rem;
+        border: 1px solid var(--pd-line, #E8E1D6);
+        border-radius: 999px;
+        background: #fff;
+        box-shadow: 0 10px 26px rgba(23, 46, 85, .14);
+    }
+
+    .rb-pd-filters .rb-pd-select {
+        flex: 0 1 auto;
+        min-width: 0;
+    }
+
+    .rb-pd-filters .rb-pd-select .form-select {
+        min-height: 38px;
+        max-width: 13rem;
+        padding-top: .3rem;
+        padding-bottom: .3rem;
+        border-color: transparent;
+        border-radius: 999px;
+        background-color: #FAF6EF;
+        font-size: .88rem;
+        font-weight: 600;
+        color: #172E55;
+    }
+
+    .rb-pd-barbranch {
+        display: inline-flex;
+        flex: 0 1 auto;
+        align-items: center;
+        gap: .45rem;
+        min-width: 0;
+        min-height: 38px;
+        padding: 0 .9rem;
+        border: 0;
+        border-radius: 999px;
+        background: #172E55;
+        color: #fff;
+        font-size: .88rem;
+        white-space: nowrap;
+    }
+
+    .rb-pd-barbranch span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .rb-pd-barbranch:hover,
+    .rb-pd-barbranch:focus-visible {
+        background: #0F2040;
+    }
+}
+
+/* Phones: the bar slides away while scrolling down, the rail moves up with it. */
+@media (max-width: 991.98px) {
+    body.rb-navhide .rb-tt-tabwrap,
+    body.rb-navhide .rb-pd-bar {
+        transform: translateY(calc(-1 * var(--rb-navtop, 60px)));
+    }
+}
+
+@media (max-width: 575.98px) {
+    @container scroll-state(stuck: top) {
+        .rb-tt .rb-tt-tabs {
+            width: 100%;
+            grid-auto-columns: minmax(0, 1fr);
+        }
+
+        .rb-tt .rb-tt-tab {
+            flex-direction: column;
+            gap: .15rem;
+            min-height: 48px;
+            padding: .2rem;
+            border-radius: 14px;
+            font-size: .8rem;
+        }
+
+        .rb-tt .rb-tt-tabs {
+            border-radius: 18px;
+        }
+
+        .rb-pd-filters {
+            width: 100%;
+        }
+
+        .rb-pd-filters .rb-pd-select {
+            flex: 1 1 0;
+        }
+
+        .rb-pd-filters .rb-pd-select .form-select {
+            max-width: none;
+        }
+
+        .rb-pd-barbranch {
+            display: none;
+        }
+    }
+}
+
+/* Rails sit about 6px under the bar/capsule. The capsule ends at 68px,
+   16px above --rb-navtop; the filter rail has .6rem padding of its own. */
+@media (min-width: 992px) {
+    body.rb-scrolled .rb-tt-tabwrap {
+        top: calc(var(--rb-navtop, 60px) - .1rem);
+    }
+
+    @supports (container-type: scroll-state) {
+        body.rb-scrolled .rb-pd-bar {
+            top: calc(var(--rb-navtop, 60px) - .7rem);
+        }
+    }
+}
+
+@media (max-width: 991.98px) {
+    @supports (container-type: scroll-state) {
+        .rb-pd-bar {
+            top: calc(var(--rb-navtop, 60px) - .1rem);
+        }
+    }
+}
+/* Anchors and "scroll to" land below the bar and the rail: per target (scroll-margin), not as scroll-padding on the
+   page. With scroll-padding the browser counted the floating rails as hidden behind it, so focusing a select or tab
+   on a rail scrolled the page back up. Elements on a rail are never "hidden" (the negative
+   margin also cancels the theme's scroll-padding), so a click or Tab on them never moves the page. */
+html:has(.rb-tt-tabwrap) [id],
+html:has(.rb-pd-bar) [id],
+html:has(.rb-filterbar) [id] {
+    scroll-margin-top: calc(var(--rb-navtop, 60px) + 5rem);
+}
+
+.rb-tt-tabwrap,
+.rb-tt-tabwrap *,
+.rb-pd-bar,
+.rb-pd-bar *,
+.rb-filterbar,
+.rb-filterbar * {
+    scroll-margin-top: calc(-1 * var(--rb-navtop, 60px) - 3rem) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rb-tt-tabwrap,
+    .rb-pd-bar {
+        transition: none;
+    }
+}
+
+/* Branch whose members stayed in classes of a brand it no longer has. */
+.rb-tt-branchwarn {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .75rem;
+    margin-top: .75rem;
+    padding: .6rem .85rem;
+    border-radius: 12px;
+    background: #FDF3DC;
+    color: #6B4600;
+    font-size: .88rem;
+}
+
+.rb-tt-branchwarn p {
+    flex: 1 1 14rem;
+    margin: 0;
+}
+/* The profile position stays as it is after granting access. */
+.rb-accessconfirm-note {
+    margin: .5rem 0 0;
+    color: #27324A;
+    font-size: .9rem;
+}
+
+/* Quiz in exam mode, next to the "Materi rahasia" badge in Kelola Materi. */
+.rb-exam-badge {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    gap: .3rem;
+    margin-left: .35rem;
+    padding: .05rem .5rem;
+    border-radius: 999px;
+    background: #E6EBF4;
+    color: #172E55;
+    font-size: .78rem;
+    font-weight: 700;
+    vertical-align: middle;
+}
+/* The branch list opened from the Cabang chip of the floating filter rail: right under the rail, page stays put. */
+.rb-pd-branchmenu.is-floating {
+    position: fixed !important;
+    inset: var(--rb-float-top, 120px) auto auto 50% !important;
+    z-index: 1040;
+    width: min(26rem, calc(100vw - 2rem));
+    max-height: min(60vh, 28rem);
+    margin: 0 !important;
+    overflow-y: auto;
+    transform: translateX(-50%) !important;
+}
+/* Class page: the "Filter jenis" chips float under the navigation like the other rails. Stuck: a small
+   centred capsule, one row (scrolls sideways when it does not fit). */
+.rb-filterbar {
+    position: sticky;
+    top: calc(var(--rb-navtop, 60px) + .5rem);
+    z-index: 20;
+    margin-bottom: 1.5rem;
+    container-type: scroll-state;
+    transition: transform .2s ease;
+}
+
+.rb-filterbar .rb-filters {
+    margin-bottom: 0;
+}
+
+@container scroll-state(stuck: top) {
+    .rb-filterbar .rb-filters {
+        flex-wrap: nowrap;
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: .3rem;
+        gap: .3rem;
+        overflow-x: auto;
+        border: 1px solid #E8E1D6;
+        border-radius: 999px;
+        background: #fff;
+        box-shadow: 0 10px 26px rgba(23, 46, 85, .14);
+        scrollbar-width: none;
+    }
+
+    .rb-filterbar .rb-filters-label {
+        display: none;
+    }
+
+    .rb-filterbar .rb-chip {
+        min-height: 36px;
+        padding: .3rem .85rem;
+        font-size: .84rem;
+    }
+}
+
+@media (min-width: 992px) {
+    body.rb-scrolled .rb-filterbar {
+        top: calc(var(--rb-navtop, 60px) - .1rem);
+    }
+}
+
+@media (max-width: 991.98px) {
+    .rb-filterbar {
+        top: calc(var(--rb-navtop, 60px) - .1rem);
+    }
+
+    body.rb-navhide .rb-filterbar {
+        transform: translateY(calc(-1 * var(--rb-navtop, 60px)));
+    }
+}
+
+@media (max-width: 575.98px) {
+    @container scroll-state(stuck: top) {
+        .rb-filterbar .rb-filters {
+            width: 100%;
+            margin: 0;
+            padding: .3rem;
+            border-radius: 18px;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rb-filterbar {
+        transition: none;
+    }
+}
+
+/* =====================================================================
+   Top cards of Progres Saya, Pantau Progres and Panel Trainer: one size and position.
+   Same width (page 1200px), same height on desktop (the tallest content, Pantau Progres, fits),
+   same avatar, title, padding and space below. Phones: same layout, height follows the content.
+   ===================================================================== */
+.rb-profile,
+.rb-pd-hero {
+    padding: 1.75rem 2rem;
+    margin: 0 0 1.5rem;
+    border-radius: 24px;
+}
+
+@media (min-width: 992px) {
+    .rb-profile,
+    .rb-pd-hero {
+        min-height: 13.5rem;
+    }
+    .rb-profile {
+        flex-wrap: nowrap;
+    }
+    .rb-profile-main {
+        flex: 1 1 auto;
+    }
+    .rb-profile .rb-stats {
+        flex: 0 1 25rem;
+    }
+}
+
+.rb-profile-main,
+.rb-pd-heromain {
+    gap: 1.25rem;
+}
+
+.rb-profile-avatar {
+    flex: none;
+    line-height: 0;
+}
+
+.rb-profile .rb-profile-avatar img,
+.rb-profile .rb-profile-avatar .rb-avatar,
+.rb-profile .rb-profile-avatar .userinitials,
+.rb-pd-heroicon {
+    box-sizing: border-box;
+    width: 96px;
+    height: 96px;
+    margin: 0;
+    border-width: 4px;
+}
+
+.rb-profile .rb-profile-avatar .userinitials,
+.rb-pd-heroicon span {
+    font-size: 1.9rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.rb-pd-heroicon .fa {
+    font-size: 2rem;
+}
+
+.rb-profile-name,
+.rb-pd-title {
+    margin: .15rem 0 .2rem;
+    font-family: inherit;
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #172E55;
+}
+
+@media (max-width: 767.98px) {
+    .rb-profile,
+    .rb-pd-hero {
+        padding: 1.25rem;
+        border-radius: 20px;
+    }
+    .rb-pd-hero::before {
+        border-radius: 20px;
+    }
+    .rb-profile-main,
+    .rb-pd-heromain {
+        flex-direction: row;
+        align-items: flex-start;
+        text-align: left;
+        gap: 1rem;
+    }
+    .rb-profile .rb-profile-avatar img,
+    .rb-profile .rb-profile-avatar .rb-avatar,
+    .rb-profile .rb-profile-avatar .userinitials,
+    .rb-pd-heroicon {
+        width: 64px;
+        height: 64px;
+        border-width: 3px;
+    }
+    .rb-profile .rb-profile-avatar .userinitials,
+    .rb-pd-heroicon span,
+    .rb-pd-heroicon .fa {
+        font-size: 1.4rem;
+    }
+    .rb-profile-name,
+    .rb-pd-title {
+        font-size: 1.5rem;
+    }
+}
+
+/* Branch card: rename or delete (site-level PIC/Trainer). */
+.rb-tt-branchmanage .rb-tt-renameform {
+    align-items: stretch;
+}
+
+.rb-tt-branchmanage .rb-tt-label {
+    margin: 0;
+    font-weight: 600;
+    font-size: .9rem;
+    color: var(--tt-navy);
+}
+
+.rb-tt-renamerow {
+    display: flex;
+    gap: .5rem;
+}
+
+.rb-tt-renamerow .form-control {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 44px;
+}
+
+.rb-tt-renamerow .btn {
+    flex: none;
+    min-height: 44px;
+}
+
+.rb-tt-branchmanage .rb-tt-help {
+    margin: 0;
+}
+
+.rb-tt-deletebox {
+    margin-top: .75rem;
+    padding-top: .6rem;
+    border-top: 1px dashed var(--tt-line);
+}
+
+.rb-tt-deletebox form {
+    margin-bottom: .25rem;
+}
+
+.rb-tt-deletebox .rb-tt-danger {
+    min-height: 44px;
+}
+
+@media (max-width: 575.98px) {
+    .rb-tt-renamerow {
+        flex-direction: column;
+    }
+}
+
+/* =====================================================================
+   Ebook reader, phone full screen: a reading app. Navy background, every page fits the screen and is
+   centred (one page per swipe), landscape documents turn the phone sideways (reader.js), zoom buttons are back,
+   and "Tandai selesai" floats over the last page instead of the card under the pages. Applies in both orientations
+   (.is-fullphone is set by reader.js, not by a media query, because a phone held sideways is wider than 767px).
+   ===================================================================== */
+.rb-reader.is-fullphone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #172E55;
+}
+
+.rb-reader.is-fullphone .rb-reader-body {
+    order: 1;
+    flex: 1 1 auto;
+    display: flex;
+    height: auto;
+    min-height: 0;
+    background: #172E55;
+}
+
+.rb-reader.is-fullphone .rb-reader-thumbs,
+.rb-reader.is-fullphone .rb-tool-thumbs,
+.rb-reader.is-fullphone .rb-reader-end,
+.rb-reader.is-fullphone .rb-reader-zoom,
+.rb-reader.is-fullphone .rb-reader-toolbar .rb-tool-sep,
+.rb-reader.is-fullphone .rb-tool-label {
+    display: none !important;
+}
+
+.rb-reader.is-fullphone .rb-reader-pages {
+    flex: 1 1 auto;
+    height: auto !important;
+    min-height: 0;
+    overflow: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: safe center;
+    gap: 12px;
+    scroll-snap-type: y mandatory;
+    overscroll-behavior: contain;
+}
+
+.rb-reader.is-fullphone.is-zoomed .rb-reader-pages {
+    scroll-snap-type: none;
+}
+
+.rb-reader.is-fullphone .rb-pdf-page {
+    flex: none;
+    margin: 0;
+    scroll-snap-align: center;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .35);
+}
+
+.rb-reader.is-fullphone .rb-reader-toolbar {
+    order: 2;
+    position: static;
+    flex: none;
+    justify-content: space-between;
+    padding: .4rem .6rem calc(.4rem + env(safe-area-inset-bottom));
+    box-shadow: 0 -1px 0 rgba(255, 255, 255, .12);
+}
+
+/* Only the - and + buttons come back (no "100%" label, no separator): the bar must fit a 360px phone. */
+.rb-reader.is-fullphone .rb-reader-toolbar .rb-tool.rb-tool-zoom {
+    display: inline-flex !important;
+}
+
+.rb-reader.is-fullphone .rb-reader-toolbar {
+    gap: .15rem;
+}
+
+/* "Tandai selesai" over the last page (only in phone full screen; beats .btn / .rb-mark display). */
+.rb-reader .btn.rb-reader-fsdone {
+    display: none;
+}
+
+.rb-reader.is-fullphone.is-lastpage .btn.rb-reader-fsdone {
+    position: absolute;
+    left: 50%;
+    bottom: calc(68px + env(safe-area-inset-bottom));
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 48px;
+    padding: 0 1.25rem;
+    border-radius: 999px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .35);
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+.rb-reader-rotatehint {
+    position: absolute;
+    top: calc(12px + env(safe-area-inset-top));
+    left: 50%;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    padding: .5rem 1rem;
+    border-radius: 999px;
+    background: #fff;
+    color: #172E55;
+    font-size: .88rem;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .3);
+    transform: translateX(-50%);
+}
+
+/* Phone held sideways: the page fills the height, so "Tandai selesai" goes to the corner, over the margin. */
+@media (orientation: landscape) {
+    .rb-reader.is-fullphone.is-lastpage .btn.rb-reader-fsdone {
+        left: auto;
+        right: calc(16px + env(safe-area-inset-right));
+        bottom: calc(64px + env(safe-area-inset-bottom));
+        transform: none;
+    }
+}

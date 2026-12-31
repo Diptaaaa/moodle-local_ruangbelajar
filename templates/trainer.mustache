@@ -1,0 +1,588 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ruangbelajar/trainer
+
+    "Panel Trainer" in tabs: header card like Progres Saya,
+    one row of icon tabs, then overview (needs action, waiting for grading, shortcuts), accounts and Pantau Progres
+    access, exam mode, branches and their join codes. Only the active tab is rendered.
+
+    Example context (json):
+    {
+        "firstname": "Trainer", "initials": "TC", "action": "#", "sesskey": "x", "canaccounts": true,
+        "tabs": [{"label": "Ringkasan", "short": "Ringkasan", "icon": "fa-gauge-high", "dot": false, "url": "#", "active": true}],
+        "tab_summary": true,
+        "todo": [{"key": "tograde", "icon": "fa-hourglass-half", "value": 3, "url": "#", "label": "Menunggu dinilai",
+            "alert": true, "clear": "Aman"}],
+        "groups": [{"title": "Laporan", "tiles": [{"title": "Pantau Progres", "desc": "Per outlet", "icon": "fa-bars-progress",
+            "url": "#", "tone": "red", "moodle": false}]}],
+        "hastograde": true,
+        "tograde": [{"name": "Ujian Akhir", "coursename": "Keamanan Pangan", "kind": "kuis", "kindlabel": "Kuis", "count": 3, "url": "#"}]
+    }
+}}
+<div class="rb-page rb-trainerpage rb-tt" data-confirm-title="{{#str}}confirm_title, local_ruangbelajar{{/str}}">
+    <header class="rb-pd-hero rb-tt-hero">
+        <div class="rb-pd-heromain">
+            <span class="rb-pd-heroicon" aria-hidden="true"><span>{{initials}}</span></span>
+            <div class="rb-pd-herotext">
+                <span class="rb-eyebrow">{{#str}}trainer_eyebrow, local_ruangbelajar{{/str}}</span>
+                <h1 class="rb-pd-title">{{#str}}trainer_title, local_ruangbelajar{{/str}}</h1>
+                <p class="rb-pd-lead">{{#str}}trainer_intro, local_ruangbelajar, {{firstname}}{{/str}}</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="rb-tt-tabwrap">
+    <nav class="rb-tt-tabs" aria-label="{{#str}}trainer_tabs, local_ruangbelajar{{/str}}">
+        {{#tabs}}
+        <a href="{{url}}" class="rb-tt-tab {{#active}}is-active{{/active}}" {{#active}}aria-current="page"{{/active}} title="{{label}}">
+            <span class="rb-tt-tabicon" aria-hidden="true"><i class="fa {{icon}}"></i>{{#dot}}<span class="rb-tt-dot"></span>{{/dot}}</span>
+            <span class="rb-tt-tablabel">{{short}}</span>
+            {{#dot}}<span class="visually-hidden">{{#str}}trainer_tab_dot, local_ruangbelajar{{/str}}</span>{{/dot}}
+        </a>
+        {{/tabs}}
+    </nav>
+    </div>
+
+    {{#tab_summary}}
+    <div class="rb-tt-cols">
+        <div class="rb-tt-col">
+            <section class="rb-tt-section" aria-labelledby="rb-todo-title">
+                <h2 class="rb-tt-h2" id="rb-todo-title">{{#str}}todo_title, local_ruangbelajar{{/str}}</h2>
+                <ul class="rb-tt-todo">
+                    {{#todo}}
+                    <li>
+                        <a class="rb-tt-todocard {{#alert}}is-alert{{/alert}}" href="{{url}}">
+                            <span class="rb-tt-todotop">
+                                <i class="fa {{icon}}" aria-hidden="true"></i>
+                                <b class="rb-tt-todonum">{{value}}</b>
+                            </span>
+                            <span class="rb-tt-todolabel">{{label}}</span>
+                            {{^alert}}<span class="rb-tt-safe"><i class="fa fa-check" aria-hidden="true"></i> {{clear}}</span>{{/alert}}
+                        </a>
+                    </li>
+                    {{/todo}}
+                </ul>
+            </section>
+
+            <section class="rb-tt-section" id="rb-tograde" aria-labelledby="rb-tograde-title">
+                <h2 class="rb-tt-h2" id="rb-tograde-title">{{#str}}tograde_title, local_ruangbelajar{{/str}}</h2>
+                {{#hastograde}}
+                <ul class="rb-tt-list" data-rb-list="tograde" data-step="5" data-mode="all">
+                    {{#tograde}}
+                    <li>
+                        <a class="rb-tt-row" href="{{url}}" aria-label="{{name}}: {{#str}}tograde_count, local_ruangbelajar, {{count}}{{/str}}">
+                            <span class="rb-tt-rowmain">
+                                <span class="rb-typetag rb-typetag-{{kind}}">{{kindlabel}}</span>
+                                <strong class="rb-tt-rowtitle">{{name}}</strong>
+                                <span class="rb-tt-rowmeta">{{coursename}}</span>
+                            </span>
+                            <span class="rb-tt-count" aria-hidden="true">{{count}}</span>
+                            <i class="fa fa-chevron-right rb-tt-go" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                    {{/tograde}}
+                </ul>
+                <button type="button" class="btn rb-btn-outline-navy rb-tt-wide rb-tt-listmore" data-rb-listmore="tograde" hidden
+                        data-label="{{#str}}list_showall, local_ruangbelajar, __N__{{/str}}"></button>
+                {{/hastograde}}
+                {{^hastograde}}<p class="rb-tt-empty"><i class="fa fa-circle-check" aria-hidden="true"></i> {{#str}}tograde_none, local_ruangbelajar{{/str}}</p>{{/hastograde}}
+            </section>
+        </div>
+
+        <div class="rb-tt-col">
+            {{#groups}}
+            <section class="rb-tt-section">
+                <h2 class="rb-tt-h2">{{title}}</h2>
+                <ul class="rb-tt-list">
+                    {{#tiles}}
+                    <li>
+                        <a class="rb-tt-row rb-tt-link {{#tone}}rb-tt-tone-{{tone}}{{/tone}}" href="{{url}}">
+                            <span class="rb-tt-linkicon" aria-hidden="true"><i class="fa {{icon}}"></i></span>
+                            <span class="rb-tt-rowmain">
+                                <strong class="rb-tt-rowtitle">{{title}}</strong>
+                                {{#moodle}}<span class="rb-tt-moodle">{{#str}}tile_moodle, local_ruangbelajar{{/str}}</span>{{/moodle}}
+                                <span class="rb-tt-rowmeta">{{desc}}</span>
+                            </span>
+                            <i class="fa fa-chevron-right rb-tt-go" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                    {{/tiles}}
+                </ul>
+            </section>
+            {{/groups}}
+        </div>
+    </div>
+    {{/tab_summary}}
+
+    {{#tab_accounts}}
+    <div class="rb-tt-cols">
+        <div class="rb-tt-col">
+            <section class="rb-tt-card" id="rb-reset" aria-labelledby="rb-reset-title">
+                <h2 class="rb-tt-h3" id="rb-reset-title">{{#str}}accounts_reset, local_ruangbelajar{{/str}}</h2>
+                <p class="rb-tt-help">{{#str}}accounts_reset_help, local_ruangbelajar{{/str}}</p>
+                {{#resetpreview}}
+                <div class="rb-accessconfirm" role="region" aria-labelledby="rb-resetconfirm-title" id="rb-resetconfirm">
+                    <h3 id="rb-resetconfirm-title"><i class="fa fa-key" aria-hidden="true"></i> {{#str}}reset_confirm_title, local_ruangbelajar{{/str}}</h3>
+                    <dl>
+                        <dt>{{#str}}access_confirm_who, local_ruangbelajar{{/str}}</dt><dd><strong>{{name}}</strong> · <code class="rb-tt-code">{{username}}</code></dd>
+                        <dt>{{#str}}access_confirm_profile, local_ruangbelajar{{/str}}</dt><dd>{{profile}}</dd>
+                        <dt>{{#str}}reset_confirm_last, local_ruangbelajar{{/str}}</dt><dd>{{lastaccess}}</dd>
+                    </dl>
+                    {{#suspended}}<p class="rb-accessconfirm-warn"><i class="fa fa-triangle-exclamation" aria-hidden="true"></i> {{#str}}reset_confirm_suspended, local_ruangbelajar{{/str}}</p>{{/suspended}}
+                    <p class="rb-tt-help">{{#str}}reset_confirm_help, local_ruangbelajar{{/str}}</p>
+                    <form method="post" action="{{action}}" class="rb-joinconfirm-actions" data-rb-ajax data-rb-once>
+                        <input type="hidden" name="sesskey" value="{{sesskey}}">
+                        <input type="hidden" name="resetnik" value="{{resetnik}}">
+                        <button type="submit" name="resetconfirm" value="1" class="btn btn-primary" id="rb-resetyes"><i class="fa fa-check" aria-hidden="true"></i> {{#str}}reset_confirm_yes, local_ruangbelajar{{/str}}</button>
+                        <a class="btn rb-btn-outline-navy" href="{{action}}?tab=accounts#rb-reset">{{#str}}access_confirm_no, local_ruangbelajar{{/str}}</a>
+                    </form>
+                </div>
+                {{/resetpreview}}
+                <form class="rb-tt-form" method="post" action="{{action}}#rb-reset">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <label class="rb-tt-search">
+                        <span class="visually-hidden">{{#str}}accounts_reset_ph, local_ruangbelajar{{/str}}</span>
+                        <i class="fa fa-magnifying-glass" aria-hidden="true"></i>
+                        <input type="text" id="rb-resetnik" name="resetnik" class="form-control" maxlength="40" required autocomplete="off"
+                               autocapitalize="none" placeholder="{{#str}}accounts_reset_ph, local_ruangbelajar{{/str}}">
+                    </label>
+                    <button type="submit" class="btn rb-btn-outline-navy rb-tt-wide">{{#str}}accounts_reset_btn, local_ruangbelajar{{/str}}</button>
+                </form>
+            </section>
+
+            <section class="rb-tt-card" id="rb-accounts" aria-labelledby="rb-accounts-title">
+                <h2 class="rb-tt-h3" id="rb-accounts-title">{{#str}}accounts_title, local_ruangbelajar{{/str}}</h2>
+                <p class="rb-tt-help">{{accountsummary}}</p>
+                {{#hasnewaccounts}}
+                <div class="rb-tt-accfilter" data-rb-accfilter>
+                    <form method="get" action="{{acctabsurl}}#rb-accounts" role="search">
+                        <input type="hidden" name="tab" value="accounts">
+                        {{#acc}}<input type="hidden" name="acc" value="{{acc}}">{{/acc}}
+                        <label class="rb-tt-search">
+                            <span class="visually-hidden">{{#str}}accounts_search, local_ruangbelajar{{/str}}</span>
+                            <i class="fa fa-magnifying-glass" aria-hidden="true"></i>
+                            <input type="search" name="accq" value="{{accq}}" class="form-control" autocomplete="off" autocapitalize="none"
+                                   placeholder="{{#str}}board_search_ph, local_ruangbelajar{{/str}}">
+                        </label>
+                        <noscript><button type="submit" class="btn rb-btn-outline-navy">{{#str}}board_search, local_ruangbelajar{{/str}}</button></noscript>
+                    </form>
+                    <nav class="rb-tt-accchips" aria-label="{{#str}}accounts_filter, local_ruangbelajar{{/str}}">
+                        {{#accchips}}<a class="rb-tt-accchip {{#active}}is-active{{/active}}" href="{{url}}" data-acc="{{key}}" {{#active}}aria-current="true"{{/active}}>{{label}} <b>{{count}}</b></a>{{/accchips}}
+                    </nav>
+                </div>
+                <ul class="rb-tt-people" data-rb-acclist {{#accnomatch}}hidden{{/accnomatch}}>
+                    {{#newaccounts}}
+                    <li class="rb-tt-person {{#suspended}}is-suspended{{/suspended}}" data-rb-focus="user-{{id}}" data-search="{{searchkey}}"
+                        data-joined="{{#joined}}1{{/joined}}{{^joined}}0{{/joined}}" data-samename="{{#samename}}1{{/samename}}{{^samename}}0{{/samename}}"
+                        data-suspended="{{#suspended}}1{{/suspended}}{{^suspended}}0{{/suspended}}" {{#hidden}}hidden{{/hidden}}>
+                        <div class="rb-tt-personmain">
+                            <div class="rb-tt-personname"><strong>{{name}}</strong> <code class="rb-tt-code">{{nik}}</code></div>
+                            <span class="rb-tt-rowmeta">{{#position}}{{position}} · {{/position}}{{#outlet}}{{outlet}} · {{/outlet}}{{#str}}accounts_registered, local_ruangbelajar, {{created}}{{/str}}</span>
+                            <span class="rb-tt-pills">
+                                {{^joined}}<span class="rb-tt-pill is-amber">{{#str}}accounts_notjoined_long, local_ruangbelajar{{/str}}</span>{{/joined}}
+                                {{#joined}}<span class="rb-tt-pill is-navy">{{#str}}accounts_joined_long, local_ruangbelajar{{/str}}</span>{{/joined}}
+                                {{^suspended}}<span class="rb-tt-pill is-green">{{#str}}accounts_active, local_ruangbelajar{{/str}}</span>{{/suspended}}
+                                {{#suspended}}<span class="rb-tt-pill is-muted">{{#autosuspended}}{{#str}}accounts_autosuspended, local_ruangbelajar{{/str}}{{/autosuspended}}{{^autosuspended}}{{#str}}accounts_inactive, local_ruangbelajar{{/str}}{{/autosuspended}}</span>{{/suspended}}
+                                {{#nobranch}}<span class="rb-tt-pill is-red" title="{{#str}}accounts_nobranch_help, local_ruangbelajar{{/str}}">{{#str}}accounts_nobranch, local_ruangbelajar{{/str}}</span>{{/nobranch}}
+                                {{#samename}}<span class="rb-tt-pill is-red">{{#str}}accounts_samename, local_ruangbelajar{{/str}}</span>{{/samename}}
+                            </span>
+                        </div>
+                        <div class="dropdown rb-tt-more">
+                            <button type="button" class="btn rb-tt-kebab" data-bs-toggle="dropdown" aria-expanded="false"
+                                    aria-label="{{#str}}accounts_more, local_ruangbelajar, {{name}}{{/str}}">
+                                <i class="fa fa-ellipsis-vertical" aria-hidden="true"></i>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu-end">
+                                <a class="dropdown-item" href="{{profileurl}}"><i class="fa fa-user fa-fw" aria-hidden="true"></i> {{#str}}accounts_profile, local_ruangbelajar{{/str}}</a>
+                                <form method="post" action="{{action}}" data-rb-ajax>
+                                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                                    {{^suspended}}
+                                    <button type="submit" name="suspend" value="{{id}}" class="dropdown-item rb-tt-danger"
+                                            data-confirm="{{#str}}confirm_suspend, local_ruangbelajar, {{name}}{{/str}}"
+                                            data-confirm-label="{{#str}}accounts_suspend, local_ruangbelajar{{/str}}"><i class="fa fa-user-slash fa-fw" aria-hidden="true"></i> {{#str}}accounts_suspend, local_ruangbelajar{{/str}}</button>
+                                    {{/suspended}}
+                                    {{#suspended}}
+                                    <button type="submit" name="activate" value="{{id}}" class="dropdown-item"><i class="fa fa-user-check fa-fw" aria-hidden="true"></i> {{#str}}accounts_activate, local_ruangbelajar{{/str}}</button>
+                                    {{/suspended}}
+                                </form>
+                            </div>
+                        </div>
+                    </li>
+                    {{/newaccounts}}
+                </ul>
+                <p class="rb-tt-empty" data-rb-accnomatch {{^accnomatch}}hidden{{/accnomatch}}>{{#str}}accounts_nomatch, local_ruangbelajar{{/str}}</p>
+                <button type="button" class="btn rb-btn-outline-navy rb-tt-wide rb-tt-accmore" data-rb-accmore hidden
+                        data-left="{{#str}}accounts_showmore_left, local_ruangbelajar, __N__{{/str}}">
+                    {{#str}}accounts_showmore, local_ruangbelajar{{/str}} <span data-rb-accleft></span>
+                </button>
+                {{#acclimit}}<p class="rb-tt-note"><i class="fa fa-circle-info" aria-hidden="true"></i> {{{acclimit}}}</p>{{/acclimit}}
+                {{/hasnewaccounts}}
+                {{^hasnewaccounts}}<p class="rb-tt-empty">{{#str}}accounts_none, local_ruangbelajar{{/str}}</p>{{/hasnewaccounts}}
+                <p class="rb-tt-note"><i class="fa fa-circle-info" aria-hidden="true"></i> {{#str}}accounts_how, local_ruangbelajar, {{signupurl}}{{/str}}</p>
+            </section>
+        </div>
+
+        <div class="rb-tt-col">
+            <section class="rb-tt-card" id="rb-access" aria-labelledby="rb-access-title">
+                <h2 class="rb-tt-h3" id="rb-access-title">{{#str}}access_title, local_ruangbelajar{{/str}}</h2>
+                <p class="rb-tt-help">{{#str}}access_intro, local_ruangbelajar{{/str}}</p>
+                {{#grantpreview}}
+                <div class="rb-accessconfirm" role="region" aria-labelledby="rb-accessconfirm-title" id="rb-accessconfirm">
+                    <h3 id="rb-accessconfirm-title"><i class="fa fa-user-check" aria-hidden="true"></i> {{#str}}access_confirm_title, local_ruangbelajar{{/str}}</h3>
+                    <dl>
+                        <dt>{{#str}}access_confirm_who, local_ruangbelajar{{/str}}</dt><dd><strong>{{name}}</strong> · <code class="rb-tt-code">{{username}}</code></dd>
+                        <dt>{{#str}}access_confirm_profile, local_ruangbelajar{{/str}}</dt><dd>{{profile}}</dd>
+                        <dt>{{#str}}access_confirm_now, local_ruangbelajar{{/str}}</dt><dd>{{now}}</dd>
+                        <dt>{{#str}}access_confirm_after, local_ruangbelajar{{/str}}</dt><dd><strong>{{after}}</strong></dd>
+                    </dl>
+                    {{#warn}}<p class="rb-accessconfirm-warn"><i class="fa fa-triangle-exclamation" aria-hidden="true"></i> {{warn}}</p>{{/warn}}
+                    {{#posnote}}<p class="rb-accessconfirm-note"><i class="fa fa-circle-info" aria-hidden="true"></i> {{posnote}}</p>{{/posnote}}
+                    <form method="post" action="{{action}}" class="rb-joinconfirm-actions" data-rb-once>
+                        <input type="hidden" name="sesskey" value="{{sesskey}}">
+                        <input type="hidden" name="grantnik" value="{{grantnik}}">
+                        <input type="hidden" name="grantrole" value="{{grantrole}}">
+                        <input type="hidden" name="grantoutlet" value="{{grantoutlet}}">
+                        <button type="submit" name="grantconfirm" value="1" class="btn btn-primary" id="rb-grantyes"><i class="fa fa-check" aria-hidden="true"></i> {{#str}}access_confirm_yes, local_ruangbelajar{{/str}}</button>
+                        <a class="btn rb-btn-outline-navy" href="{{action}}?tab=accounts#rb-access">{{#str}}access_confirm_no, local_ruangbelajar{{/str}}</a>
+                    </form>
+                </div>
+                {{/grantpreview}}
+                <form class="rb-tt-form" method="post" action="{{action}}#rb-access" data-rb-once>
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <label class="visually-hidden" for="rb-grantnik">{{#str}}col_nik, local_ruangbelajar{{/str}}</label>
+                    <input type="text" id="rb-grantnik" name="grantnik" class="form-control" maxlength="40" required autocomplete="off"
+                           autocapitalize="none" placeholder="{{#str}}accounts_reset_ph, local_ruangbelajar{{/str}}">
+                    <div class="rb-tt-pair">
+                        <label class="visually-hidden" for="rb-grantrole">{{#str}}access_role, local_ruangbelajar{{/str}}</label>
+                        <select id="rb-grantrole" name="grantrole" class="form-select" required>
+                            <option value="" selected disabled>{{#str}}access_pick_role, local_ruangbelajar{{/str}}</option>
+                            <option value="kepala">{{#str}}board_role_kepala, local_ruangbelajar{{/str}}</option>
+                            <option value="spv">{{#str}}board_role_spv, local_ruangbelajar{{/str}}</option>
+                        </select>
+                        <label class="visually-hidden" for="rb-grantoutlet">{{#str}}signup_outlet, local_ruangbelajar{{/str}}</label>
+                        <select id="rb-grantoutlet" name="grantoutlet" class="form-select" required>
+                            <option value="" selected disabled>{{#str}}access_pick_outlet, local_ruangbelajar{{/str}}</option>
+                            {{#grantoutlets}}<option value="{{value}}">{{value}}</option>{{/grantoutlets}}
+                            <option value="*">{{#str}}access_alloutlets_spv, local_ruangbelajar{{/str}}</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn rb-tt-navy rb-tt-wide">{{#str}}access_grant_check, local_ruangbelajar{{/str}}</button>
+                </form>
+                {{#hasgrants}}
+                <ul class="rb-tt-people rb-tt-grants">
+                    {{#grants}}
+                    <li class="rb-tt-person" data-rb-focus="grant-{{userid}}">
+                        <div class="rb-tt-personmain">
+                            <div class="rb-tt-personname"><strong>{{name}}</strong> <span class="rb-tt-pill is-navy">{{role}}</span></div>
+                            <span class="rb-tt-rowmeta"><code class="rb-tt-code">{{nik}}</code></span>
+                            <span class="rb-tt-chips">
+                                {{^hasoutletlist}}<span class="rb-tt-chip">{{outlets}}</span>{{/hasoutletlist}}
+                                {{#hasoutletlist}}
+                                {{#outletlist}}
+                                <form method="post" action="{{action}}#rb-access" class="rb-tt-chip rb-tt-chipx" data-rb-ajax>
+                                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                                    <input type="hidden" name="outlet" value="{{name}}">
+                                    <span>{{name}}</span>
+                                    <button type="submit" name="removeoutlet" value="{{userid}}" aria-label="{{label}}" title="{{label}}"
+                                            data-confirm="{{confirm}}" data-confirm-label="{{label}}"><i class="fa fa-xmark" aria-hidden="true"></i></button>
+                                </form>
+                                {{/outletlist}}
+                                {{/hasoutletlist}}
+                            </span>
+                            {{#hasmissing}}<p class="rb-accessconfirm-warn"><i class="fa fa-triangle-exclamation" aria-hidden="true"></i> {{#str}}access_missing, local_ruangbelajar, {{missing}}{{/str}}</p>{{/hasmissing}}
+                        </div>
+                        <form method="post" action="{{action}}" data-rb-ajax>
+                            <input type="hidden" name="sesskey" value="{{sesskey}}">
+                            <button type="submit" name="revokeaccess" value="{{userid}}" class="btn rb-tt-textbtn rb-tt-danger"
+                                    data-confirm="{{#str}}confirm_revoke, local_ruangbelajar, {{name}}{{/str}}"
+                                    data-confirm-label="{{#str}}access_revoke, local_ruangbelajar{{/str}}">{{#str}}access_revoke, local_ruangbelajar{{/str}}</button>
+                        </form>
+                    </li>
+                    {{/grants}}
+                </ul>
+                {{/hasgrants}}
+                {{^hasgrants}}<p class="rb-tt-empty">{{#str}}access_none, local_ruangbelajar{{/str}}</p>{{/hasgrants}}
+            </section>
+
+            {{#accountgroup}}
+            <section class="rb-tt-section">
+                <h2 class="rb-tt-h2">{{title}}</h2>
+                <ul class="rb-tt-list">
+                    {{#tiles}}
+                    <li>
+                        <a class="rb-tt-row rb-tt-link {{#tone}}rb-tt-tone-{{tone}}{{/tone}}" href="{{url}}">
+                            <span class="rb-tt-linkicon" aria-hidden="true"><i class="fa {{icon}}"></i></span>
+                            <span class="rb-tt-rowmain">
+                                <strong class="rb-tt-rowtitle">{{title}}</strong>
+                                {{#moodle}}<span class="rb-tt-moodle">{{#str}}tile_moodle, local_ruangbelajar{{/str}}</span>{{/moodle}}
+                                <span class="rb-tt-rowmeta">{{desc}}</span>
+                            </span>
+                            <i class="fa fa-chevron-right rb-tt-go" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                    {{/tiles}}
+                </ul>
+            </section>
+            {{/accountgroup}}
+        </div>
+    </div>
+    {{/tab_accounts}}
+
+    {{#tab_exams}}
+    <p class="rb-tt-intro" id="rb-exams">{{#str}}exam_intro, local_ruangbelajar{{/str}}</p>
+    {{#hasexams}}
+    <div class="rb-tt-cols">
+        <div class="rb-tt-col">
+            {{#activeexams}}
+            <section class="rb-tt-card rb-tt-exam" aria-label="{{name}}">
+                <div class="rb-tt-examhead">
+                    <div>
+                        <h2 class="rb-tt-h3">{{name}}</h2>
+                        <span class="rb-tt-rowmeta">{{coursename}}</span>
+                    </div>
+                    <form method="post" action="{{action}}" class="rb-tt-switchform" data-rb-ajax>
+                        <input type="hidden" name="sesskey" value="{{sesskey}}">
+                        <input type="hidden" name="examcmid" value="{{cmid}}">
+                        <button type="submit" name="examaction" value="off" class="rb-tt-switch is-on" role="switch" aria-checked="true"
+                                data-confirm="{{#str}}confirm_examoff, local_ruangbelajar, {{name}}{{/str}}"
+                                data-confirm-label="{{#str}}exam_turnoff, local_ruangbelajar{{/str}}">
+                            <span class="rb-tt-switchtrack" aria-hidden="true"><span></span></span>
+                            <span class="rb-tt-switchlabel">{{#str}}exam_col_mode, local_ruangbelajar{{/str}}</span>
+                        </button>
+                    </form>
+                </div>
+                <div class="rb-tt-examrow">
+                    <span class="rb-tt-examlabel">{{#str}}exam_col_password, local_ruangbelajar{{/str}}</span>
+                    <div class="rb-tt-examval">
+                        {{#password}}
+                        <code class="rb-tt-code rb-tt-codebig" id="rb-pw-{{cmid}}">{{password}}</code>
+                        <button type="button" class="btn rb-tt-icobtn" data-rb-copy="rb-pw-{{cmid}}" aria-label="{{#str}}copy, local_ruangbelajar{{/str}}" title="{{#str}}copy, local_ruangbelajar{{/str}}"><i class="fa fa-copy" aria-hidden="true"></i></button>
+                        {{/password}}
+                        <form method="post" action="{{action}}" class="rb-tt-push" data-rb-ajax>
+                            <input type="hidden" name="sesskey" value="{{sesskey}}">
+                            <input type="hidden" name="examcmid" value="{{cmid}}">
+                            <button type="submit" name="examaction" value="password" class="btn rb-tt-textbtn"
+                                    data-confirm="{{pwconfirm}}" data-confirm-label="{{#str}}exam_change, local_ruangbelajar{{/str}}">{{#str}}exam_change, local_ruangbelajar{{/str}}</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="rb-tt-examrow">
+                    <span class="rb-tt-examlabel" id="rb-maxlabel-{{cmid}}">{{#str}}exam_col_maxexits, local_ruangbelajar{{/str}}</span>
+                    <form method="post" action="{{action}}" class="rb-tt-examval" data-rb-ajax>
+                        <input type="hidden" name="sesskey" value="{{sesskey}}">
+                        <input type="hidden" name="examcmid" value="{{cmid}}">
+                        <input type="hidden" name="examaction" value="max">
+                        <div class="rb-tt-stepper" data-rb-stepper>
+                            <button type="button" class="btn" data-step="-1" aria-label="{{#str}}exam_less, local_ruangbelajar{{/str}}"><i class="fa fa-minus" aria-hidden="true"></i></button>
+                            <input type="number" min="0" max="20" name="maxexits" value="{{maxexits}}" class="form-control" aria-labelledby="rb-maxlabel-{{cmid}}">
+                            <button type="button" class="btn" data-step="1" aria-label="{{#str}}exam_more, local_ruangbelajar{{/str}}"><i class="fa fa-plus" aria-hidden="true"></i></button>
+                        </div>
+                        <button type="submit" class="btn rb-tt-textbtn rb-tt-push">{{#str}}save{{/str}}</button>
+                    </form>
+                </div>
+                <div class="rb-tt-examrow">
+                    <span class="rb-tt-examlabel">{{#str}}exam_col_close, local_ruangbelajar{{/str}}</span>
+                    <div class="rb-tt-examval">
+                        {{#noclose}}<span class="rb-tt-pill is-amber"><i class="fa fa-triangle-exclamation" aria-hidden="true"></i> {{#str}}exam_noclose, local_ruangbelajar{{/str}}</span>{{/noclose}}
+                        {{^noclose}}<span>{{closetext}}</span>{{/noclose}}
+                        <a class="btn rb-tt-textbtn rb-tt-push" href="{{settingsurl}}">{{#str}}exam_setclose, local_ruangbelajar{{/str}}</a>
+                    </div>
+                </div>
+                <div class="rb-tt-examrow">
+                    <span class="rb-tt-examlabel">{{#str}}exam_col_limit, local_ruangbelajar{{/str}}</span>
+                    <div class="rb-tt-examval">
+                        {{#nolimit}}<span class="rb-tt-pill is-amber"><i class="fa fa-triangle-exclamation" aria-hidden="true"></i> {{#str}}exam_nolimit, local_ruangbelajar{{/str}}</span>{{/nolimit}}
+                        {{^nolimit}}<span>{{limittext}}</span>{{/nolimit}}
+                        <a class="btn rb-tt-textbtn rb-tt-push" href="{{settingsurl}}">{{#str}}exam_setclose, local_ruangbelajar{{/str}}</a>
+                    </div>
+                </div>
+                <a class="rb-tt-examfoot" href="{{reporturl}}">
+                    <span>{{#str}}exam_report_title, local_ruangbelajar{{/str}}</span>
+                    {{#hasflagged}}<span class="rb-tt-pill is-red">{{#str}}exam_flaggedcount, local_ruangbelajar, {{flagged}}{{/str}}</span>{{/hasflagged}}
+                    <i class="fa fa-chevron-right rb-tt-go" aria-hidden="true"></i>
+                </a>
+            </section>
+            {{/activeexams}}
+        </div>
+        <div class="rb-tt-col">
+            {{#hasotherexams}}
+            <section class="rb-tt-section">
+                <h2 class="rb-tt-h2">{{#str}}exam_others, local_ruangbelajar{{/str}}</h2>
+                {{#manyotherexams}}
+                <label class="rb-tt-search rb-tt-listsearch" data-rb-listsearchbox hidden>
+                    <span class="visually-hidden">{{#str}}exam_search, local_ruangbelajar{{/str}}</span>
+                    <i class="fa fa-magnifying-glass" aria-hidden="true"></i>
+                    <input type="search" class="form-control" data-rb-listsearch="exams" autocomplete="off"
+                           placeholder="{{#str}}exam_search, local_ruangbelajar{{/str}}">
+                </label>
+                {{/manyotherexams}}
+                <ul class="rb-tt-list" data-rb-list="exams" data-step="10">
+                    {{#otherexams}}
+                    <li class="rb-tt-row rb-tt-static" data-search="{{searchkey}}">
+                        <span class="rb-tt-rowmain">
+                            <strong class="rb-tt-rowtitle">{{name}}</strong>
+                            <span class="rb-tt-rowmeta">{{coursename}}</span>
+                        </span>
+                        <form method="post" action="{{action}}" class="rb-tt-switchform" data-rb-ajax>
+                            <input type="hidden" name="sesskey" value="{{sesskey}}">
+                            <input type="hidden" name="examcmid" value="{{cmid}}">
+                            <button type="submit" name="examaction" value="on" class="rb-tt-switch" role="switch" aria-checked="false"
+                                    aria-label="{{#str}}exam_switchon, local_ruangbelajar, {{name}}{{/str}}"
+                                    {{#onwarn}}data-confirm="{{onwarn}}" data-confirm-label="{{#str}}exam_turnon_anyway, local_ruangbelajar{{/str}}"{{/onwarn}}>
+                                <span class="rb-tt-switchtrack" aria-hidden="true"><span></span></span>
+                            </button>
+                        </form>
+                    </li>
+                    {{/otherexams}}
+                </ul>
+                <p class="rb-tt-empty" data-rb-listnomatch="exams" hidden>{{#str}}list_nomatch, local_ruangbelajar{{/str}}</p>
+                <button type="button" class="btn rb-btn-outline-navy rb-tt-wide rb-tt-listmore" data-rb-listmore="exams" hidden
+                        data-label="{{#str}}list_showmore, local_ruangbelajar, __N__{{/str}}"></button>
+            </section>
+            {{/hasotherexams}}
+            <p class="rb-tt-note"><i class="fa fa-circle-info" aria-hidden="true"></i> {{#str}}exam_how, local_ruangbelajar{{/str}}</p>
+        </div>
+    </div>
+    {{/hasexams}}
+    {{^hasexams}}<p class="rb-tt-empty">{{#str}}exam_noquiz, local_ruangbelajar{{/str}}</p>{{/hasexams}}
+    {{/tab_exams}}
+
+    {{#tab_branches}}
+    {{#canaddbranch}}
+    <section class="rb-tt-card" id="rb-addbranch" aria-labelledby="rb-newbranch-title">
+        <h2 class="rb-tt-h3" id="rb-newbranch-title">{{#str}}branch_new, local_ruangbelajar{{/str}}</h2>
+        <form class="rb-tt-form rb-tt-formrow" method="post" action="{{action}}" data-rb-ajax>
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <label for="rb-newbranch" class="visually-hidden">{{#str}}branch_new, local_ruangbelajar{{/str}}</label>
+            <input type="text" id="rb-newbranch" name="newbranch" class="form-control" maxlength="60" required
+                   placeholder="{{#str}}branch_newplaceholder, local_ruangbelajar{{/str}}">
+            <label for="rb-newkey" class="visually-hidden">{{#str}}col_joinname, local_ruangbelajar{{/str}}</label>
+            <input type="text" id="rb-newkey" name="newkey" class="form-control" maxlength="40" autocapitalize="none"
+                   placeholder="{{#str}}branch_newkeyplaceholder, local_ruangbelajar{{/str}}">
+            <fieldset class="rb-tt-brandpick">
+                <legend>{{#str}}branch_brands, local_ruangbelajar{{/str}}</legend>
+                {{#brandoptions}}<label class="rb-tt-brandcheck"><input type="checkbox" name="newbrands[]" value="{{code}}"> {{label}}</label>{{/brandoptions}}
+                <p class="rb-tt-help">{{#str}}branch_brands_help, local_ruangbelajar{{/str}}</p>
+            </fieldset>
+            <button type="submit" class="btn btn-primary">{{#str}}branch_new, local_ruangbelajar{{/str}}</button>
+        </form>
+    </section>
+    {{/canaddbranch}}
+    <p class="rb-tt-intro" id="rb-branches">{{#str}}branches_short, local_ruangbelajar{{/str}}</p>
+    {{#hasbranches}}
+    {{#manybranches}}
+    <label class="rb-tt-search rb-tt-listsearch rb-tt-branchsearch" data-rb-listsearchbox hidden>
+        <span class="visually-hidden">{{#str}}board_branch_search, local_ruangbelajar{{/str}}</span>
+        <i class="fa fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" class="form-control" data-rb-listsearch="branches" autocomplete="off"
+               placeholder="{{#str}}board_branch_search, local_ruangbelajar{{/str}}">
+    </label>
+    {{/manybranches}}
+    <ul class="rb-tt-branches" data-rb-list="branches">
+        {{#branchrows}}
+        <li class="rb-tt-card rb-tt-branch" data-rb-focus="branch-{{name}}" data-search="{{searchkey}}">
+            <h2 class="rb-tt-h3">{{name}}</h2>
+            <p class="rb-tt-brandline"><i class="fa fa-tag" aria-hidden="true"></i>
+                {{#brandnames}}{{brandnames}}{{/brandnames}}{{^brandnames}}<span class="rb-tt-brandnone">{{#str}}branch_brands_none, local_ruangbelajar{{/str}}</span>{{/brandnames}}</p>
+            <div class="rb-tt-branchcode">
+                <code class="rb-tt-code rb-tt-codebig">{{key}}</code>
+                <button type="button" class="btn rb-tt-icobtn" data-rb-copytext="{{key}}" aria-label="{{#str}}copy, local_ruangbelajar{{/str}} {{key}}" title="{{#str}}copy, local_ruangbelajar{{/str}}"><i class="fa fa-copy" aria-hidden="true"></i></button>
+                {{#canaddbranch}}
+                <form method="post" action="{{action}}" class="rb-tt-push" data-rb-ajax data-confirm="{{#str}}branch_rotateconfirm, local_ruangbelajar, {{name}}{{/str}}"
+                      data-confirm-label="{{#str}}branch_rotate, local_ruangbelajar{{/str}}">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="rotate" value="{{name}}">
+                    <button type="submit" class="btn rb-tt-textbtn" title="{{#str}}branch_rotate_help, local_ruangbelajar{{/str}}">{{#str}}branch_rotate, local_ruangbelajar{{/str}}</button>
+                </form>
+                {{/canaddbranch}}
+            </div>
+            <dl class="rb-tt-counts">
+                {{#cells}}<div><dt>{{program}}</dt><dd>{{#none}}–{{/none}}{{^none}}{{count}}{{/none}}</dd></div>{{/cells}}
+            </dl>
+            {{#canaddbranch}}
+            {{#wrongclasses}}
+            <div class="rb-tt-branchwarn">
+                <p><i class="fa fa-triangle-exclamation" aria-hidden="true"></i> {{#str}}branch_wrongclasses, local_ruangbelajar, {{wrongclasses}}{{/str}}</p>
+                <form method="post" action="{{action}}" data-rb-ajax data-confirm="{{wrongconfirm}}"
+                      data-confirm-label="{{#str}}branch_clean, local_ruangbelajar{{/str}}">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="cleanbranch" value="{{name}}">
+                    <button type="submit" class="btn rb-tt-textbtn rb-tt-danger">{{#str}}branch_clean, local_ruangbelajar{{/str}}</button>
+                </form>
+            </div>
+            {{/wrongclasses}}
+            <details class="rb-tt-branddetails">
+                <summary>{{#str}}branch_brandsedit, local_ruangbelajar{{/str}}</summary>
+                <form method="post" action="{{action}}" data-rb-ajax data-confirm="{{#str}}branch_brandsconfirm, local_ruangbelajar, {{name}}{{/str}}"
+                      data-confirm-label="{{#str}}branch_brands_save, local_ruangbelajar{{/str}}">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="brandbranch" value="{{name}}">
+                    <fieldset class="rb-tt-brandpick">
+                        <legend class="visually-hidden">{{#str}}branch_brands, local_ruangbelajar{{/str}} {{name}}</legend>
+                        {{#brandchecks}}<label class="rb-tt-brandcheck"><input type="checkbox" name="brands[]" value="{{code}}" {{#checked}}checked{{/checked}}> {{label}}</label>{{/brandchecks}}
+                    </fieldset>
+                    <button type="submit" class="btn rb-btn-outline-navy">{{#str}}branch_brands_save, local_ruangbelajar{{/str}}</button>
+                </form>
+            </details>
+            {{/canaddbranch}}
+            {{#canrenamebranch}}
+            <details class="rb-tt-branddetails rb-tt-branchmanage">
+                <summary>{{#str}}branch_manage, local_ruangbelajar{{/str}}</summary>
+                <form method="post" action="{{action}}" class="rb-tt-renameform" data-rb-ajax
+                      data-confirm="{{#str}}branch_renameconfirm, local_ruangbelajar, {{name}}{{/str}}"
+                      data-confirm-label="{{#str}}branch_rename, local_ruangbelajar{{/str}}">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="renamebranch" value="{{name}}">
+                    <label class="rb-tt-label" for="rb-rename-{{key}}">{{#str}}branch_renameto, local_ruangbelajar{{/str}}</label>
+                    <div class="rb-tt-renamerow">
+                        <input type="text" id="rb-rename-{{key}}" name="renameto" class="form-control" value="{{name}}" maxlength="60" required>
+                        <button type="submit" class="btn rb-btn-outline-navy">{{#str}}branch_rename, local_ruangbelajar{{/str}}</button>
+                    </div>
+                    <p class="rb-tt-help">{{#str}}branch_rename_help, local_ruangbelajar{{/str}}</p>
+                </form>
+                <div class="rb-tt-deletebox">
+                    {{#deletable}}
+                    <form method="post" action="{{action}}" data-rb-ajax
+                          data-confirm="{{#str}}branch_deleteconfirm, local_ruangbelajar, {{name}}{{/str}}"
+                          data-confirm-label="{{#str}}branch_delete, local_ruangbelajar{{/str}}">
+                        <input type="hidden" name="sesskey" value="{{sesskey}}">
+                        <input type="hidden" name="deletebranch" value="{{name}}">
+                        <button type="submit" class="btn rb-tt-textbtn rb-tt-danger"><i class="fa fa-trash" aria-hidden="true"></i> {{#str}}branch_delete, local_ruangbelajar{{/str}}</button>
+                    </form>
+                    <p class="rb-tt-help">{{#str}}branch_delete_help, local_ruangbelajar{{/str}}</p>
+                    {{/deletable}}
+                    {{^deletable}}
+                    <p class="rb-tt-help"><i class="fa fa-lock" aria-hidden="true"></i> {{#str}}branch_delete_inuse, local_ruangbelajar, {{uses}}{{/str}}</p>
+                    {{/deletable}}
+                </div>
+            </details>
+            {{/canrenamebranch}}
+        </li>
+        {{/branchrows}}
+    </ul>
+    <p class="rb-tt-empty" data-rb-listnomatch="branches" hidden>{{#str}}board_branch_none, local_ruangbelajar{{/str}}</p>
+    {{/hasbranches}}
+    <p class="rb-tt-note"><i class="fa fa-circle-info" aria-hidden="true"></i> {{#str}}branches_how, local_ruangbelajar, {{joinurl}}{{/str}}</p>
+    {{/tab_branches}}
+</div>
+{{#js}}
+// Tabs, the Ujian forms, confirmations, copy buttons and the stepper (works on panels loaded without reloading).
+require(['local_ruangbelajar/quick'], function(Quick) {
+    Quick.trainer();
+});
+{{/js}}

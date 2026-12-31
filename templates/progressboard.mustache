@@ -1,0 +1,459 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ruangbelajar/progressboard
+
+    "Pantau Progres": branch chips at the top, "Perlu perhatian" cards first,
+    a summary with a progress ring, two compact charts, then the branch comparison (all branches) or the employees
+    of one branch. Level 3 is one employee.
+
+    Example context (json):
+    {
+        "action": "#", "rolelabel": "PIC/Trainer", "lagdays": 7, "isadmin": true, "outlet": "",
+        "downloadurl": "#", "examreporturl": "#", "secretreporturl": "#",
+        "hasbranches": true,
+        "branches": [{"name": "Semua cabang", "percent": 29, "url": "#", "active": true},
+                     {"name": "Kedai Contoh Melati", "percent": 13, "url": "#", "active": false}],
+        "programs": [{"value": 1, "label": "Kitchen Crew", "selected": false}],
+        "positions": [{"value": "Kitchen Crew", "selected": false}],
+        "level1": true,
+        "attention": {"allgood": false, "mascoturl": "#", "cards": [
+            {"key": "lagging", "icon": "fa-triangle-exclamation", "value": 2, "label": "Tertinggal",
+             "help": "Tidak ada materi selesai 7 hari terakhir", "url": "#", "safe": false}]},
+        "summary": {"percent": 29, "people": "12 karyawan", "figures": [{"value": 0, "label": "Selesai semua kelas"}],
+                    "segments": [{"key": "inprogress", "label": "Sedang belajar", "count": 8, "show": true}],
+                    "statusaria": "Sedang belajar 8"},
+        "hasoutlets": true,
+        "outlets": [{"name": "Kedai Contoh Melati", "percent": 13, "people": "2 karyawan", "grade": "–", "lagging": 0,
+                     "haslagging": false, "notstarted": 1, "hasnotstarted": true, "safe": false, "url": "#",
+                     "segments": [], "statusaria": ""}],
+        "sorts": [{"value": "low", "label": "Perlu perhatian dulu", "selected": true}]
+    }
+}}
+<div class="rb-page rb-boardpage rb-pd">
+    <header class="rb-pd-hero">
+        <div class="rb-pd-heromain">
+            <span class="rb-pd-heroicon" aria-hidden="true">
+                {{#level1}}<i class="fa fa-chart-line"></i>{{/level1}}
+                {{#level2}}<i class="fa fa-store"></i>{{/level2}}
+                {{#level3}}{{#person}}<span>{{initials}}</span>{{/person}}{{/level3}}
+            </span>
+            <div class="rb-pd-herotext">
+                {{#level3}}
+                {{#crumbs}}
+                <nav class="rb-pd-crumbs" aria-label="{{#str}}board_crumbs, local_ruangbelajar{{/str}}">
+                    <ol>{{#items}}<li><a href="{{url}}">{{label}}</a></li>{{/items}}</ol>
+                </nav>
+                {{/crumbs}}
+                {{^crumbs}}<a class="rb-back" href="{{backurl}}"><i class="fa fa-arrow-left" aria-hidden="true"></i> {{backlabel}}</a>{{/crumbs}}
+                {{/level3}}
+                <span class="rb-eyebrow">{{#str}}board_title, local_ruangbelajar{{/str}} · {{rolelabel}}</span>
+                {{#level1}}
+                <h1 class="rb-pd-title">{{#str}}board_title, local_ruangbelajar{{/str}}</h1>
+                <p class="rb-pd-lead">{{#str}}board_intro_all, local_ruangbelajar{{/str}}</p>
+                {{#crosslink}}<p class="rb-pd-cross"><i class="fa fa-circle-info" aria-hidden="true"></i> {{{crosslink}}}</p>{{/crosslink}}
+                {{/level1}}
+                {{#level2}}
+                <h1 class="rb-pd-title">{{outlet}}</h1>
+                <p class="rb-pd-lead">{{#str}}board_intro_outlet, local_ruangbelajar{{/str}}</p>
+                {{#crosslink}}<p class="rb-pd-cross"><i class="fa fa-circle-info" aria-hidden="true"></i> {{{crosslink}}}</p>{{/crosslink}}
+                {{/level2}}
+                {{#level3}}{{#person}}
+                <h1 class="rb-pd-title">{{name}}</h1>
+                <p class="rb-pd-lead">{{#str}}idprefix, local_ruangbelajar{{/str}} {{nik}}{{#outlet}} · {{outlet}}{{/outlet}}{{#position}} · {{position}}{{/position}}</p>
+                {{/person}}{{/level3}}
+            </div>
+        </div>
+        {{^level3}}
+        <div class="rb-pd-heroactions">
+            {{#hasbranches}}{{#currentbranch}}
+            <div class="dropdown rb-pd-branchpick">
+                <button type="button" class="rb-pd-branchbtn dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                    <span class="rb-pd-miniring" style="--p: {{percent}}" aria-hidden="true"></span>
+                    <span class="rb-pd-btext">
+                        <small>{{#str}}board_branch_label, local_ruangbelajar{{/str}}</small>
+                        <strong>{{name}}</strong>
+                    </span>
+                    <b>{{percent}}%</b>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end rb-pd-branchmenu">
+                    {{#manybranches}}
+                    <label class="rb-pd-bsearch">
+                        <span class="visually-hidden">{{#str}}board_branch_search, local_ruangbelajar{{/str}}</span>
+                        <i class="fa fa-magnifying-glass" aria-hidden="true"></i>
+                        <input type="search" class="form-control" data-rb-branchsearch autocomplete="off" placeholder="{{#str}}board_branch_search, local_ruangbelajar{{/str}}">
+                    </label>
+                    {{/manybranches}}
+                    <ul class="rb-pd-blist">
+                        {{#branches}}
+                        <li data-key="{{key}}">
+                            <a class="dropdown-item rb-pd-bitem {{#active}}active{{/active}}" href="{{url}}" {{#active}}aria-current="page"{{/active}}>
+                                <span class="rb-pd-miniring" style="--p: {{percent}}" aria-hidden="true"></span>
+                                <span class="rb-pd-bitemtext">
+                                    <strong>{{name}}</strong>
+                                    <small>{{people}}{{#lagging}} · <span class="rb-pd-blag">{{laggingtext}}</span>{{/lagging}}</small>
+                                </span>
+                                <b>{{percent}}%</b>
+                            </a>
+                        </li>
+                        {{/branches}}
+                    </ul>
+                    <p class="rb-pd-bnone" hidden>{{#str}}board_branch_none, local_ruangbelajar{{/str}}</p>
+                </div>
+            </div>
+            {{/currentbranch}}{{/hasbranches}}
+            <div class="dropdown rb-pd-reports">
+                <button type="button" class="btn rb-btn-outline-navy dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fa fa-file-lines" aria-hidden="true"></i> {{#str}}board_reports, local_ruangbelajar{{/str}}
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="{{examreporturl}}"><i class="fa fa-user-shield fa-fw" aria-hidden="true"></i> {{#str}}exam_report_title, local_ruangbelajar{{/str}}</a></li>
+                    <li><a class="dropdown-item" href="{{secretreporturl}}"><i class="fa fa-lock fa-fw" aria-hidden="true"></i> {{#str}}shield_report_title, local_ruangbelajar{{/str}}</a></li>
+                    <li><a class="dropdown-item" href="{{downloadurl}}"><i class="fa fa-file-excel fa-fw" aria-hidden="true"></i> {{#str}}download_excel, local_ruangbelajar{{/str}}</a></li>
+                </ul>
+            </div>
+        </div>
+        {{/level3}}
+    </header>
+
+    {{^level3}}
+    <div class="rb-pd-bar">
+        <form class="rb-pd-filters" method="get" action="{{action}}">
+            {{#level2}}<input type="hidden" name="outlet" value="{{outlet}}">{{/level2}}
+            <label class="rb-pd-select">
+                <span class="visually-hidden">{{#str}}filter_program, local_ruangbelajar{{/str}}</span>
+                <select name="program" class="form-select" data-rb-autosubmit aria-label="{{#str}}filter_program, local_ruangbelajar{{/str}}">
+                    <option value="0">{{#str}}report_allprograms, local_ruangbelajar{{/str}}</option>
+                    {{#programs}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/programs}}
+                </select>
+            </label>
+            <label class="rb-pd-select">
+                <span class="visually-hidden">{{#str}}col_position, local_ruangbelajar{{/str}}</span>
+                <select name="position" class="form-select" data-rb-autosubmit aria-label="{{#str}}col_position, local_ruangbelajar{{/str}}">
+                    <option value="">{{#str}}board_allpositions, local_ruangbelajar{{/str}}</option>
+                    {{#positions}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{value}}</option>{{/positions}}
+                </select>
+            </label>
+            {{#hasbranches}}{{#currentbranch}}
+            <button type="button" class="rb-pd-barbranch" data-rb-openbranch aria-haspopup="true" aria-expanded="false">
+                <i class="fa fa-store" aria-hidden="true"></i>
+                <span>{{#str}}board_branch_label, local_ruangbelajar{{/str}}: <strong>{{name}}</strong></span>
+                <i class="fa fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            {{/currentbranch}}{{/hasbranches}}
+            <noscript><button type="submit" class="btn btn-primary">{{#str}}filter_apply, local_ruangbelajar{{/str}}</button></noscript>
+        </form>
+    </div>
+
+    {{#attention}}
+    <section class="rb-pd-section" aria-labelledby="rb-pd-att">
+        <div class="rb-pd-shead">
+            <h2 class="rb-pd-h2" id="rb-pd-att">{{#str}}board_attention, local_ruangbelajar{{/str}}</h2>
+        </div>
+        {{#allgood}}
+        <div class="rb-pd-allgood">
+            <img src="{{mascoturl}}" alt="" width="96" height="97">
+            <div>
+                <strong>{{#str}}board_allgood, local_ruangbelajar{{/str}}</strong>
+                <span>{{#str}}board_allgood_sub, local_ruangbelajar{{/str}}</span>
+            </div>
+        </div>
+        {{/allgood}}
+        {{^allgood}}
+        <ul class="rb-pd-attgrid">
+            {{#cards}}
+            <li>
+                <a class="rb-pd-att rb-pd-att-{{key}} {{#safe}}is-safe{{/safe}}" href="{{url}}" {{#statuslink}}data-rb-statuslink="{{statuslink}}"{{/statuslink}}>
+                    <span class="rb-pd-atticon" aria-hidden="true"><i class="fa {{icon}}"></i></span>
+                    <span class="rb-pd-attbody">
+                        <span class="rb-pd-attnum">{{value}}</span>
+                        <strong class="rb-pd-attlabel">{{label}}</strong>
+                        <span class="rb-pd-atthelp">{{help}}</span>
+                    </span>
+                    {{#safe}}<span class="rb-pd-safe"><i class="fa fa-circle-check" aria-hidden="true"></i> {{#str}}board_att_safe, local_ruangbelajar{{/str}}</span>{{/safe}}
+                    {{^safe}}<span class="rb-pd-see">{{#str}}board_att_see, local_ruangbelajar{{/str}} <i class="fa fa-chevron-right" aria-hidden="true"></i></span>{{/safe}}
+                </a>
+            </li>
+            {{/cards}}
+        </ul>
+        {{/allgood}}
+        <p class="rb-pd-note"><i class="fa fa-circle-info" aria-hidden="true"></i> {{#str}}board_laghelp, local_ruangbelajar, {{lagdays}}{{/str}}</p>
+    </section>
+    {{/attention}}
+
+    {{#summary}}
+    <section class="rb-pd-card rb-pd-summary" aria-label="{{#str}}board_stat_progress, local_ruangbelajar{{/str}}">
+        <div class="rb-pd-ring" style="--p: {{percent}}" role="img" aria-label="{{percent}}% {{#str}}board_ring, local_ruangbelajar{{/str}}">
+            <span><b>{{percent}}%</b></span>
+        </div>
+        <div class="rb-pd-sumtext">
+            <strong>{{#str}}board_stat_progress, local_ruangbelajar{{/str}}</strong>
+            <span>{{people}}</span>
+        </div>
+        <dl class="rb-pd-figures">
+            {{#figures}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/figures}}
+        </dl>
+        <div class="rb-pd-status">
+            <div class="rb-pb-stack" role="img" aria-label="{{statusaria}}">
+                {{#segments}}{{#show}}<span class="rb-pb-seg rb-pb-seg-{{key}}" style="flex-grow: {{count}}" title="{{label}}: {{count}}"></span>{{/show}}{{/segments}}
+            </div>
+            <ul class="rb-pb-legend" aria-hidden="true">
+                {{#segments}}<li><span class="rb-pb-seg rb-pb-seg-{{key}}"></span>{{label}} <strong>{{count}}</strong></li>{{/segments}}
+            </ul>
+        </div>
+    </section>
+    {{/summary}}
+
+    {{#charts}}{{> local_ruangbelajar/progressboard_charts }}{{/charts}}
+    {{/level3}}
+
+    {{#level1}}
+    <section class="rb-pd-section" id="rb-pd-list" aria-labelledby="rb-pd-compare">
+        <div class="rb-pd-shead">
+            <div>
+                <h2 class="rb-pd-h2" id="rb-pd-compare">{{#str}}board_compare, local_ruangbelajar{{/str}}</h2>
+                <p class="rb-pd-sub">{{#str}}board_compare_sub, local_ruangbelajar{{/str}}</p>
+            </div>
+            <form class="rb-pd-sort" method="get" action="{{action}}#rb-pd-list">
+                {{#programs}}{{#selected}}<input type="hidden" name="program" value="{{value}}">{{/selected}}{{/programs}}
+                {{#positions}}{{#selected}}<input type="hidden" name="position" value="{{value}}">{{/selected}}{{/positions}}
+                <label>
+                    <span>{{#str}}board_sort, local_ruangbelajar{{/str}}</span>
+                    <select name="sort" class="form-select" data-rb-autosubmit>
+                        {{#sorts}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/sorts}}
+                    </select>
+                </label>
+                <noscript><button type="submit" class="btn rb-btn-outline-navy">{{#str}}filter_apply, local_ruangbelajar{{/str}}</button></noscript>
+            </form>
+        </div>
+        {{#hasoutlets}}
+        <ul class="rb-pd-branchgrid">
+            {{#outlets}}
+            <li>
+                {{#url}}<a class="rb-pd-branch {{#haslagging}}is-lagging{{/haslagging}}" href="{{url}}">{{/url}}{{^url}}<div class="rb-pd-branch">{{/url}}
+                    <span class="rb-pd-ring rb-pd-ring-sm" style="--p: {{percent}}" aria-hidden="true"><span><b>{{percent}}%</b></span></span>
+                    <span class="rb-pd-bmain">
+                        <strong class="rb-pd-bname">{{name}}</strong>
+                        <span class="rb-pd-meta">{{people}} · {{#str}}board_stat_grade, local_ruangbelajar{{/str}} {{grade}}</span>
+                        <span class="rb-pb-stack rb-pd-stack-sm" role="img" aria-label="{{statusaria}}">
+                            {{#segments}}{{#show}}<span class="rb-pb-seg rb-pb-seg-{{key}}" style="flex-grow: {{count}}"></span>{{/show}}{{/segments}}
+                        </span>
+                        <span class="rb-pd-tags">
+                            {{#haslagging}}<span class="rb-pd-tag is-red"><i class="fa fa-triangle-exclamation" aria-hidden="true"></i> {{#str}}board_laggingcount, local_ruangbelajar, {{lagging}}{{/str}}</span>{{/haslagging}}
+                            {{#hasnotstarted}}<span class="rb-pd-tag is-grey">{{#str}}board_notstartedcount, local_ruangbelajar, {{notstarted}}{{/str}}</span>{{/hasnotstarted}}
+                            {{#safe}}<span class="rb-pd-tag is-green"><i class="fa fa-circle-check" aria-hidden="true"></i> {{#str}}board_branchsafe, local_ruangbelajar{{/str}}</span>{{/safe}}
+                        </span>
+                    </span>
+                    {{#url}}<i class="fa fa-chevron-right rb-pd-go" aria-hidden="true"></i>{{/url}}
+                {{#url}}</a>{{/url}}{{^url}}</div>{{/url}}
+            </li>
+            {{/outlets}}
+        </ul>
+        {{/hasoutlets}}
+        {{^hasoutlets}}<div class="rb-empty"><p>{{#str}}board_empty, local_ruangbelajar{{/str}}</p>{{#emptyaction}}<a class="btn rb-btn-outline-navy rb-emptyaction" href="{{url}}">{{label}}</a>{{/emptyaction}}</div>{{/hasoutlets}}
+    </section>
+    {{/level1}}
+
+    {{#level2}}
+    <section class="rb-pd-section" id="rb-pd-list" aria-labelledby="rb-pd-people">
+        <div class="rb-pd-shead">
+            <h2 class="rb-pd-h2" id="rb-pd-people">{{listtitle}}</h2>
+            <form class="rb-pd-search" method="get" action="{{action}}#rb-pd-list" role="search">
+                <input type="hidden" name="outlet" value="{{outlet}}">
+                {{#programs}}{{#selected}}<input type="hidden" name="program" value="{{value}}">{{/selected}}{{/programs}}
+                {{#positions}}{{#selected}}<input type="hidden" name="position" value="{{value}}">{{/selected}}{{/positions}}
+                {{#status}}<input type="hidden" name="status" value="{{status}}">{{/status}}
+                <label class="rb-pd-searchbox">
+                    <span class="visually-hidden">{{#str}}board_search, local_ruangbelajar{{/str}}</span>
+                    <i class="fa fa-magnifying-glass" aria-hidden="true"></i>
+                    <input type="search" name="q" value="{{search}}" class="form-control" placeholder="{{#str}}board_search_ph, local_ruangbelajar{{/str}}">
+                </label>
+                <label class="rb-pd-select">
+                    <span class="visually-hidden">{{#str}}board_sort, local_ruangbelajar{{/str}}</span>
+                    <select name="sort" class="form-select" data-rb-autosubmit aria-label="{{#str}}board_sort, local_ruangbelajar{{/str}}">
+                        {{#sorts}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/sorts}}
+                    </select>
+                </label>
+                <button type="submit" class="btn rb-btn-outline-navy">{{#str}}board_search, local_ruangbelajar{{/str}}</button>
+            </form>
+        </div>
+        <nav class="rb-pd-statuschips" aria-label="{{#str}}col_status, local_ruangbelajar{{/str}}">
+            {{#statuschips}}
+            <a class="rb-pd-schip {{#active}}is-active{{/active}}" href="{{url}}" data-status="{{key}}" {{#active}}aria-current="true"{{/active}}>{{label}} <b>{{count}}</b></a>
+            {{/statuschips}}
+        </nav>
+        {{#haspeople}}
+        <ul class="rb-pd-people" {{#nomatch}}hidden{{/nomatch}}>
+            {{#people}}
+            <li class="rb-pd-person {{#lagging}}is-lagging{{/lagging}}" data-status="{{basestatus}}" data-lagging="{{#lagging}}1{{/lagging}}{{^lagging}}0{{/lagging}}" data-search="{{searchkey}}" {{#hidden}}hidden{{/hidden}}>
+                <span class="rb-pd-avatar" aria-hidden="true">{{initials}}</span>
+                <div class="rb-pd-pmain">
+                    <div class="rb-pd-pname">
+                        <a href="{{url}}">{{name}}</a>
+                        {{#position}}<span class="rb-pd-pos">{{position}}</span>{{/position}}
+                        <span class="rb-pd-st rb-pd-st-{{status}}">{{statuslabel}}</span>
+                    </div>
+                    <span class="rb-pd-meta">{{#str}}idprefix, local_ruangbelajar{{/str}} {{nik}} · {{lastseen}}{{#hasquiz}} · {{quiz}}{{/hasquiz}}</span>
+                    <span class="rb-pb-barcell">
+                        <span class="rb-pb-bar rb-pb-{{tone}}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{percent}}" aria-label="{{#str}}board_stat_progress, local_ruangbelajar{{/str}} {{name}}"><span style="width: {{percent}}%"></span></span>
+                        <span class="rb-pb-pct">{{percent}}%</span>
+                    </span>
+                    <ul class="rb-pd-classes">
+                        {{#courses}}
+                        <li class="{{#empty}}is-empty{{/empty}}{{^empty}}rb-pd-tone-{{tone}}{{/empty}}">
+                            <span class="rb-pd-cname" title="{{name}}">{{name}}</span>
+                            {{^empty}}<b>{{done}}/{{total}}</b>{{/empty}}{{#empty}}<i>{{#str}}board_nomaterial, local_ruangbelajar{{/str}}</i>{{/empty}}
+                            {{#cert}}<i class="fa fa-award" title="{{#str}}col_certs, local_ruangbelajar{{/str}}" aria-hidden="true"></i><span class="visually-hidden">{{#str}}col_certs, local_ruangbelajar{{/str}}</span>{{/cert}}
+                        </li>
+                        {{/courses}}
+                    </ul>
+                </div>
+                <a class="btn rb-actbtn rb-pd-detail" href="{{url}}" aria-label="{{#str}}board_detail, local_ruangbelajar{{/str}}: {{name}}">{{#str}}board_detail, local_ruangbelajar{{/str}} <i class="fa fa-chevron-right" aria-hidden="true"></i></a>
+            </li>
+            {{/people}}
+        </ul>
+        <div class="rb-empty" data-rb-nomatch {{^nomatch}}hidden{{/nomatch}}><p>{{#str}}board_nomatch, local_ruangbelajar{{/str}}</p></div>
+        {{/haspeople}}
+        {{^haspeople}}<div class="rb-empty"><p>{{#str}}board_nopeople, local_ruangbelajar{{/str}}</p>{{#emptyaction}}<a class="btn rb-btn-outline-navy rb-emptyaction" href="{{url}}">{{label}}</a>{{/emptyaction}}</div>{{/haspeople}}
+    </section>
+    {{/level2}}
+
+    {{#level3}}
+    {{#person}}
+    <div class="rb-pb-summary">
+        <div class="rb-pb-summary-bar">
+            <span class="rb-pb-badge rb-pb-badge-{{status}}">{{statuslabel}}</span>
+            <span class="rb-pb-barcell">
+                <span class="rb-pb-bar rb-pb-{{tone}}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{percent}}" aria-label="{{#str}}board_stat_progress, local_ruangbelajar{{/str}}"><span style="width: {{percent}}%"></span></span>
+                <span class="rb-pb-pct">{{percent}}%</span>
+            </span>
+        </div>
+        <dl class="rb-pb-facts">
+            <div><dt>{{#str}}board_materials, local_ruangbelajar{{/str}}</dt><dd>{{done}}/{{total}}</dd></div>
+            <div><dt>{{#str}}board_stat_grade, local_ruangbelajar{{/str}}</dt><dd>{{avggrade}}</dd></div>
+            <div><dt>{{#str}}col_certs, local_ruangbelajar{{/str}}</dt><dd>{{certs}}</dd></div>
+            <div><dt>{{#str}}board_lastactive, local_ruangbelajar{{/str}}</dt><dd>{{lastseen}}</dd></div>
+        </dl>
+    </div>
+    {{/person}}
+
+    {{#courses}}
+    <section class="rb-tpanel rb-pb-course">
+        <div class="rb-pb-chead">
+            <h2 class="rb-tgroup-title">{{name}}</h2>
+            {{#cert}}<span class="rb-pill rb-pill-green"><i class="fa fa-award" aria-hidden="true"></i> {{#str}}board_certified, local_ruangbelajar{{/str}}</span>{{/cert}}
+        </div>
+        <span class="rb-pb-barcell">
+            <span class="rb-pb-bar rb-pb-{{tone}}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{percent}}" aria-label="{{name}}"><span style="width: {{percent}}%"></span></span>
+            <span class="rb-pb-pct">{{done}}/{{total}}</span>
+        </span>
+        <div class="rb-pb-ccols">
+            <div>
+                <h3 class="rb-pb-subhead">{{#str}}board_materials, local_ruangbelajar{{/str}}</h3>
+                {{#hasmaterials}}
+                <ul class="rb-pb-materials">
+                    {{#materials}}
+                    <li class="{{#done}}is-done{{/done}}">
+                        {{#done}}<i class="fa fa-circle-check" aria-hidden="true"></i><span class="visually-hidden">{{#str}}status_done, local_ruangbelajar{{/str}}:</span>{{/done}}
+                        {{^done}}<i class="fa-regular fa-circle" aria-hidden="true"></i><span class="visually-hidden">{{#str}}board_notyet, local_ruangbelajar{{/str}}:</span>{{/done}}
+                        <span>{{name}}</span>
+                        {{#date}}<span class="rb-pb-date">{{date}}</span>{{/date}}
+                    </li>
+                    {{/materials}}
+                </ul>
+                {{/hasmaterials}}
+                {{^hasmaterials}}<p class="rb-subtitle">{{#str}}board_nomaterial, local_ruangbelajar{{/str}}</p>{{/hasmaterials}}
+            </div>
+            <div>
+                <h3 class="rb-pb-subhead">{{#str}}board_assessments, local_ruangbelajar{{/str}}</h3>
+                {{#hasassessments}}
+                <ul class="rb-pb-materials rb-pb-results">
+                    {{#assessments}}
+                    <li>
+                        <span class="rb-pb-rname">{{name}} <small>{{kind}} · {{#str}}board_attempts, local_ruangbelajar, {{attempts}}{{/str}}{{#exits}} · <a class="rb-pb-lag" href="{{examurl}}"><i class="fa fa-triangle-exclamation" aria-hidden="true"></i> {{#str}}exam_exitsbadge, local_ruangbelajar, {{exits}}{{/str}}</a>{{/exits}}</small></span>
+                        <strong class="rb-pb-rgrade">{{grade}}</strong>
+                        <span class="rb-status rb-status-{{status}}">{{#reviewurl}}<a href="{{reviewurl}}">{{/reviewurl}}{{statuslabel}}{{#reviewurl}}</a>{{/reviewurl}}</span>
+                    </li>
+                    {{/assessments}}
+                </ul>
+                {{/hasassessments}}
+                {{^hasassessments}}{{^assessleft}}<p class="rb-subtitle">{{#str}}board_noassess, local_ruangbelajar{{/str}}</p>{{/assessleft}}{{/hasassessments}}
+                {{#assessleft}}<p class="rb-pb-left">{{#str}}board_assessleft, local_ruangbelajar, {{assessleft}}{{/str}}</p>{{/assessleft}}
+            </div>
+        </div>
+    </section>
+    {{/courses}}
+    {{/level3}}
+</div>
+{{#js}}
+// Filters, order and the branch picker load in place; chips and the name box filter one branch in the browser.
+// Without JavaScript the Terapkan buttons and normal links are used.
+require(['local_ruangbelajar/quick'], function(Quick) {
+    Quick.board();
+});
+// Cabang chip of the filter rail stuck under the navigation: the branch list opens right under the rail, the page
+// stays where it is. Delegated, so it keeps working after the board
+// is reloaded in place; choosing a branch reloads the board in place too.
+(function() {
+    var floating = function() {
+        return document.querySelector('.rb-pd-branchmenu.is-floating');
+    };
+    var close = function() {
+        var menu = floating();
+        if (menu) {
+            menu.classList.remove('show', 'is-floating');
+            var chip = document.querySelector('[data-rb-openbranch]');
+            if (chip) {
+                chip.setAttribute('aria-expanded', 'false');
+            }
+        }
+    };
+    document.addEventListener('click', function(e) {
+        var chip = e.target.closest('[data-rb-openbranch]');
+        if (!chip) {
+            if (floating() && !e.target.closest('.rb-pd-branchmenu')) {
+                close();
+            }
+            return;
+        }
+        var menu = document.querySelector('.rb-pd-branchmenu');
+        if (!menu) {
+            return;
+        }
+        e.preventDefault();
+        if (floating()) {
+            close();
+            return;
+        }
+        var bar = chip.closest('.rb-pd-bar') || chip;
+        menu.style.setProperty('--rb-float-top', Math.round(bar.getBoundingClientRect().bottom + 6) + 'px');
+        menu.classList.add('show', 'is-floating');
+        chip.setAttribute('aria-expanded', 'true');
+        var search = menu.querySelector('[data-rb-branchsearch]');
+        (search || menu.querySelector('.rb-pd-bitem')).focus({preventScroll: true});
+    });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && floating()) {
+            close();
+            var chip = document.querySelector('[data-rb-openbranch]');
+            if (chip) {
+                chip.focus({preventScroll: true});
+            }
+        }
+    });
+})();
+{{/js}}

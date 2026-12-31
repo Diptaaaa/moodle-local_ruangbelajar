@@ -1,0 +1,108 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ruangbelajar/examreport
+
+    "Laporan kecurangan ujian": list of exams, or one exam with a row per attempt.
+
+    Example context (json):
+    {
+        "single": false, "rolelabel": "PIC/Trainer", "fastpercent": 20, "backurl": "#", "backlabel": "Panel Trainer",
+        "hasexams": true,
+        "exams": [{"name": "Ujian Akhir Keamanan Pangan", "coursename": "Keamanan Pangan", "url": "#", "attempts": 5,
+                   "flaggedrows": 2, "maxexits": 3}]
+    }
+}}
+<div class="rb-page rb-boardpage">
+    <a class="rb-back" href="{{backurl}}"><i class="fa fa-arrow-left" aria-hidden="true"></i> {{#single}}{{#str}}exam_report_title, local_ruangbelajar{{/str}}{{/single}}{{^single}}{{backlabel}}{{/single}}</a>
+    <div class="rb-manage-head">
+        <div>
+            <span class="rb-eyebrow">{{#str}}exam_report_title, local_ruangbelajar{{/str}} · {{rolelabel}}</span>
+            {{#single}}
+            <h1 class="rb-title rb-display">{{title}}</h1>
+            <p class="rb-subtitle">{{coursename}} · {{#str}}exam_flaggedof, local_ruangbelajar, { "flagged": {{flaggedcount}}, "total": {{total}} }{{/str}}</p>
+            {{/single}}
+            {{^single}}
+            <h1 class="rb-title rb-display">{{#str}}exam_report_title, local_ruangbelajar{{/str}}</h1>
+            <p class="rb-subtitle">{{#str}}exam_report_intro, local_ruangbelajar{{/str}}</p>
+            {{/single}}
+        </div>
+        {{#single}}<a class="btn rb-btn-outline-navy" href="{{downloadurl}}"><i class="fa fa-file-excel" aria-hidden="true"></i> {{#str}}download_excel, local_ruangbelajar{{/str}}</a>{{/single}}
+    </div>
+
+    {{^single}}
+    {{#hasexams}}
+    <ul class="rb-pb-list">
+        {{#exams}}
+        <li>
+            <a class="rb-pb-row rb-memo-row" href="{{url}}">
+                <span class="rb-tile-icon"><i class="fa fa-user-shield" aria-hidden="true"></i></span>
+                <span class="rb-pb-main">
+                    <strong class="rb-pb-name">{{name}}</strong>
+                    <span class="rb-pb-meta">{{coursename}} · {{#str}}exam_attemptscount, local_ruangbelajar, {{attempts}}{{/str}}</span>
+                </span>
+                <span class="rb-memo-state">{{#flaggedrows}}<span class="rb-pill rb-pill-red">{{#str}}exam_flaggedcount, local_ruangbelajar, {{flaggedrows}}{{/str}}</span>{{/flaggedrows}}{{^flaggedrows}}<span class="rb-pill rb-pill-green">{{#str}}exam_clean, local_ruangbelajar{{/str}}</span>{{/flaggedrows}}</span>
+                <i class="fa fa-chevron-right rb-tile-go" aria-hidden="true"></i>
+            </a>
+        </li>
+        {{/exams}}
+    </ul>
+    {{/hasexams}}
+    {{^hasexams}}<div class="rb-empty"><p>{{#str}}exam_noexams, local_ruangbelajar{{/str}}</p>{{#emptyaction}}<a class="btn rb-btn-outline-navy rb-emptyaction" href="{{url}}">{{label}}</a>{{/emptyaction}}</div>{{/hasexams}}
+    {{/single}}
+
+    {{#single}}
+    <p class="rb-rhelp"><i class="fa fa-circle-info" aria-hidden="true"></i> {{#str}}exam_report_help, local_ruangbelajar, {{fastpercent}}{{/str}}</p>
+    {{#hasrows}}
+    <div class="rb-rtable-wrap">
+        <table class="rb-rtable rb-accounttable rb-rtable-sticky">
+            <thead><tr>
+                <th scope="col">{{#str}}col_name, local_ruangbelajar{{/str}}</th>
+                <th scope="col">{{#str}}col_branch, local_ruangbelajar{{/str}}</th>
+                <th scope="col">{{#str}}exam_col_start, local_ruangbelajar{{/str}}</th>
+                <th scope="col">{{#str}}exam_col_duration, local_ruangbelajar{{/str}}</th>
+                <th scope="col">{{#str}}col_grade, local_ruangbelajar{{/str}}</th>
+                <th scope="col">{{#str}}exam_col_exits, local_ruangbelajar{{/str}}</th>
+                <th scope="col">{{#str}}exam_col_copies, local_ruangbelajar{{/str}}</th>
+                <th scope="col">{{#str}}exam_col_flags, local_ruangbelajar{{/str}}</th>
+            </tr></thead>
+            <tbody>
+                {{#rows}}
+                <tr {{#flagged}}class="is-flagged"{{/flagged}}>
+                    <th scope="row">{{#reviewurl}}<a href="{{reviewurl}}">{{/reviewurl}}{{name}}{{#reviewurl}}</a>{{/reviewurl}}<br><small class="rb-muted">{{#str}}idprefix, local_ruangbelajar{{/str}} {{nik}} · {{#str}}exam_attemptno, local_ruangbelajar, {{attempt}}{{/str}}</small></th>
+                    <td>{{outlet}}</td>
+                    <td class="rb-nowrap">{{startlabel}}</td>
+                    <td>{{#inprogress}}<span class="rb-pill rb-pill-cream">{{#str}}exam_inprogress, local_ruangbelajar{{/str}}</span>{{/inprogress}}{{^inprogress}}{{durationlabel}}{{/inprogress}}</td>
+                    <td><strong>{{gradelabel}}</strong></td>
+                    <td>{{#exits}}<span class="rb-pill rb-pill-red">{{exits}}×</span>{{/exits}}{{^exits}}0{{/exits}}</td>
+                    <td>{{#copies}}<span class="rb-pill rb-pill-amber">{{copies}}×</span>{{/copies}}{{^copies}}0{{/copies}}</td>
+                    <td class="rb-wrap">
+                        {{#auto}}<span class="rb-pill rb-pill-red">{{#str}}exam_col_auto, local_ruangbelajar{{/str}}</span>{{/auto}}
+                        {{#fast}}<span class="rb-pill rb-pill-amber">{{#str}}exam_col_fast, local_ruangbelajar{{/str}}</span>{{/fast}}
+                        {{#shots}}<span class="rb-pill rb-pill-amber">{{#str}}exam_shots, local_ruangbelajar, {{shots}}{{/str}}</span>{{/shots}}
+                        {{#fullscreen}}<span class="rb-pill rb-pill-muted">{{#str}}exam_fullscreenleft, local_ruangbelajar, {{fullscreen}}{{/str}}</span>{{/fullscreen}}
+                        {{^flagged}}<span class="rb-pill rb-pill-green">{{#str}}exam_clean, local_ruangbelajar{{/str}}</span>{{/flagged}}
+                    </td>
+                </tr>
+                {{/rows}}
+            </tbody>
+        </table>
+    </div>
+    {{/hasrows}}
+    {{^hasrows}}<div class="rb-empty"><p>{{#str}}exam_noattempts, local_ruangbelajar{{/str}}</p></div>{{/hasrows}}
+    {{/single}}
+</div>

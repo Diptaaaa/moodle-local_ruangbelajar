@@ -1,0 +1,159 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ruangbelajar/course
+
+    Materials of one category, grouped by type, with filter chips and search.
+
+    Example context (json):
+    {
+        "title": "Standar Resep dan Penyajian",
+        "backurl": "#",
+        "manageurl": "#",
+        "viewswitch": "",
+        "hasmaterials": true,
+        "filters": [{"key": "all", "label": "Semua", "icon": "", "active": true},
+                    {"key": "video", "label": "Video", "icon": "fa-circle-play", "active": false}],
+        "sections": [{"key": "video", "label": "Video", "icon": "fa-circle-play", "items": [
+            {"name": "Cara merebus mi", "playurl": "#", "thumb": "", "hasthumb": false, "desc": "Topik 1",
+             "done": true, "type": "video", "icon": "fa-circle-play", "search": "cara merebus mi"}
+        ]}]
+    }
+}}
+<div class="rb-page" data-region="rb-course">
+    <div class="rb-topbar">
+        <a class="rb-back" href="{{backurl}}"><i class="fa fa-arrow-left" aria-hidden="true"></i> {{#str}}back, local_ruangbelajar{{/str}}</a>
+        {{{viewswitch}}}
+    </div>
+
+    <div class="rb-head rb-head-row">
+        <div class="rb-head-main">
+            <h1 class="rb-display rb-title">{{title}}</h1>
+            <p class="rb-subtitle">{{#str}}coursesubtitle, local_ruangbelajar{{/str}}</p>
+            <div class="rb-head-progress">
+                <div class="rb-progress"><span style="width: {{percent}}%"></span></div>
+                <span class="rb-head-progress-label">{{#str}}categoryprogress, local_ruangbelajar, { "done": {{done}}, "total": {{total}} }{{/str}}</span>
+            </div>
+        </div>
+        <div class="rb-tools">
+            {{#manageurl}}
+            <a class="btn btn-outline-secondary btn-sm rb-manage" href="{{manageurl}}"><i class="fa fa-gear" aria-hidden="true"></i> {{#str}}managematerials, local_ruangbelajar{{/str}}</a>
+            {{/manageurl}}
+            <label class="visually-hidden" for="rb-search">{{#str}}searchplaceholder, local_ruangbelajar{{/str}}</label>
+            <input type="search" id="rb-search" class="form-control rb-search" placeholder="{{#str}}searchplaceholder, local_ruangbelajar{{/str}}" data-action="rb-search">
+        </div>
+    </div>
+
+    <div class="rb-filterbar">
+    <div class="rb-filters" role="group" aria-label="{{#str}}filterlabel, local_ruangbelajar{{/str}}">
+        <span class="rb-filters-label">{{#str}}filterlabel, local_ruangbelajar{{/str}}</span>
+        {{#filters}}
+        <button type="button" class="rb-chip {{#active}}active{{/active}}" data-filter="{{key}}" aria-pressed="{{#active}}true{{/active}}{{^active}}false{{/active}}">
+            {{#icon}}<i class="fa {{icon}} rb-type-{{key}}" aria-hidden="true"></i>{{/icon}} {{label}}
+        </button>
+        {{/filters}}
+    </div>
+    </div>
+
+    {{#hasmaterials}}
+    {{#sections}}
+    <section class="rb-section" data-type="{{key}}">
+        <h2 class="rb-section-title"><i class="fa {{icon}} rb-type-{{key}}" aria-hidden="true"></i> {{label}}</h2>
+        <div class="rb-grid rb-grid-materials">
+            {{#items}}
+            <a class="rb-card" href="{{playurl}}" data-name="{{search}}">
+                <div class="rb-thumb rb-thumb-{{type}}">
+                    {{#hasthumb}}<img src="{{thumb}}" alt="" loading="lazy">{{/hasthumb}}
+                    {{^hasthumb}}<i class="fa {{icon}}" aria-hidden="true"></i>{{/hasthumb}}
+                    {{#hasthumb}}{{#isvideo}}<span class="rb-play"><i class="fa fa-play" aria-hidden="true"></i></span>{{/isvideo}}{{/hasthumb}}
+                </div>
+                <div class="rb-card-body">
+                    <h3 class="rb-card-title">{{name}}</h3>
+                    <p class="rb-card-desc">{{desc}}</p>
+                    {{#optional}}<span class="rb-pill rb-pill-cream">{{#str}}status_optional, local_ruangbelajar{{/str}}</span>{{/optional}}
+                    {{^optional}}
+                    {{#done}}<span class="rb-pill rb-pill-green"><i class="fa fa-check" aria-hidden="true"></i> {{#str}}status_done, local_ruangbelajar{{/str}}</span>{{/done}}
+                    {{^done}}<span class="rb-pill rb-pill-muted">{{#str}}status_todo, local_ruangbelajar{{/str}}</span>{{/done}}
+                    {{/optional}}
+                </div>
+            </a>
+            {{/items}}
+        </div>
+    </section>
+    {{/sections}}
+    <div class="rb-empty d-none" data-region="rb-noresults">{{#str}}noresults, local_ruangbelajar{{/str}}</div>
+    {{/hasmaterials}}
+    {{^hasmaterials}}
+    <div class="rb-empty">{{#str}}nomaterials, local_ruangbelajar{{/str}}</div>
+    {{/hasmaterials}}
+</div>
+{{#js}}
+(function() {
+    var root = document.querySelector('[data-region="rb-course"]');
+    if (!root) {
+        return;
+    }
+    var type = 'all';
+    var query = '';
+    var apply = function() {
+        var shown = 0;
+        root.querySelectorAll('.rb-section').forEach(function(section) {
+            var visibleInSection = 0;
+            var typeMatch = (type === 'all' || section.dataset.type === type);
+            section.querySelectorAll('.rb-card').forEach(function(card) {
+                var ok = typeMatch && (query === '' || card.dataset.name.indexOf(query) !== -1);
+                card.classList.toggle('d-none', !ok);
+                if (ok) {
+                    visibleInSection++;
+                }
+            });
+            section.classList.toggle('d-none', visibleInSection === 0);
+            shown += visibleInSection;
+        });
+        var none = root.querySelector('[data-region="rb-noresults"]');
+        if (none) {
+            none.classList.toggle('d-none', shown !== 0);
+        }
+    };
+    // The filter rail floats under the navigation; a chip keeps it there and the results start right under it.
+    var rail = null;
+    require(['local_ruangbelajar/quick'], function(Quick) {
+        rail = Quick;
+    });
+    root.querySelectorAll('.rb-chip').forEach(function(chip) {
+        chip.addEventListener('click', function() {
+            var before = rail ? rail.railBefore('.rb-filterbar') : null;
+            type = chip.dataset.filter;
+            root.querySelectorAll('.rb-chip').forEach(function(other) {
+                other.classList.toggle('active', other === chip);
+                other.setAttribute('aria-pressed', other === chip ? 'true' : 'false');
+            });
+            apply();
+            if (before) {
+                rail.railAfter(before, root, 'start');
+            }
+        });
+    });
+    var search = root.querySelector('[data-action="rb-search"]');
+    if (search) {
+        search.addEventListener('input', function() {
+            query = search.value.trim().toLowerCase();
+            apply();
+        });
+    }
+})();
+{{/js}}

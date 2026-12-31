@@ -1,0 +1,184 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ruangbelajar/report
+
+    "Laporan Pelatihan": filters, summary numbers, tabs and one table.
+
+    Example context (json):
+    {
+        "action": "#", "tab": "branches", "iscustom": false, "from": "2026-12-01", "to": "2026-12-31",
+        "presets": [{"value": "thismonth", "label": "Bulan ini", "selected": true}],
+        "programs": [{"value": 1, "label": "Onboarding", "selected": false}],
+        "courses": [{"value": 3, "label": "Keamanan Pangan", "selected": false}],
+        "branches": [{"value": "Melati", "label": "Melati", "selected": false}],
+        "periodlabel": "1 Desember 2026 – 31 Desember 2026", "scope": "Semua program", "branchlabel": "Semua cabang",
+        "stats": [{"value": 9, "label": "Karyawan", "icon": "fa-users"}],
+        "tabs": [{"label": "Ringkasan Cabang", "url": "#", "active": true}], "tabhelp": "Satu baris per cabang.",
+        "headers": [{"label": "Cabang"}], "rows": [{"cells": [{"value": "Melati"}]}], "hasrows": true,
+        "excelurl": "#", "pdfurl": "#", "trainerurl": "#"
+    }
+}}
+<div class="rb-page rb-reportpage">
+    <a class="rb-back" href="{{trainerurl}}"><i class="fa fa-arrow-left" aria-hidden="true"></i> {{#str}}trainer_title, local_ruangbelajar{{/str}}</a>
+
+    <div class="rb-manage-head">
+        <div>
+            <span class="rb-eyebrow">{{#str}}trainer_title, local_ruangbelajar{{/str}}</span>
+            <h1 class="rb-title rb-display">{{#str}}report_title, local_ruangbelajar{{/str}}</h1>
+            <p class="rb-subtitle">{{#str}}report_scope, local_ruangbelajar, { "period": {{#quote}}{{periodlabel}}{{/quote}}, "scope": {{#quote}}{{scope}}{{/quote}}, "branch": {{#quote}}{{branchlabel}}{{/quote}} }{{/str}}</p>
+            {{#crosslink}}<p class="rb-crosslink"><i class="fa fa-circle-info" aria-hidden="true"></i> {{{crosslink}}}</p>{{/crosslink}}
+        </div>
+    </div>
+
+    <button type="button" class="btn rb-filtertoggle" data-action="rb-filtertoggle" aria-expanded="false"
+            aria-controls="rb-report-filters" hidden>
+        <i class="fa fa-filter" aria-hidden="true"></i>
+        <span>{{#str}}report_filter_toggle, local_ruangbelajar{{/str}}</span>
+        {{#filtercount}}<b class="rb-filtercount">{{#str}}report_filter_active, local_ruangbelajar, {{filtercount}}{{/str}}</b>{{/filtercount}}
+        <i class="fa fa-chevron-down rb-filterchev" aria-hidden="true"></i>
+    </button>
+    <form class="rb-filters" id="rb-report-filters" method="get" action="{{action}}" data-region="rb-report-filters">
+        <input type="hidden" name="tab" value="{{tab}}">
+        <label class="rb-filter">
+            <span>{{#str}}filter_period, local_ruangbelajar{{/str}}</span>
+            <select name="preset" class="form-select" data-action="rb-preset">
+                {{#presets}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/presets}}
+            </select>
+        </label>
+        <label class="rb-filter rb-filter-date" {{^iscustom}}hidden{{/iscustom}} data-region="rb-custom">
+            <span>{{#str}}filter_from, local_ruangbelajar{{/str}}</span>
+            <input type="date" name="from" class="form-control" value="{{from}}" {{^iscustom}}disabled{{/iscustom}}>
+        </label>
+        <label class="rb-filter rb-filter-date" {{^iscustom}}hidden{{/iscustom}} data-region="rb-custom">
+            <span>{{#str}}filter_to, local_ruangbelajar{{/str}}</span>
+            <input type="date" name="to" class="form-control" value="{{to}}" {{^iscustom}}disabled{{/iscustom}}>
+        </label>
+        <label class="rb-filter">
+            <span>{{#str}}filter_program, local_ruangbelajar{{/str}}</span>
+            <select name="program" class="form-select">
+                <option value="0">{{#str}}report_allprograms, local_ruangbelajar{{/str}}</option>
+                {{#programs}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/programs}}
+            </select>
+        </label>
+        <label class="rb-filter">
+            <span>{{#str}}filter_course, local_ruangbelajar{{/str}}</span>
+            <select name="course" class="form-select">
+                <option value="0">{{#str}}report_allcourses, local_ruangbelajar{{/str}}</option>
+                {{#courses}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/courses}}
+            </select>
+        </label>
+        <label class="rb-filter">
+            <span>{{#str}}filter_branch, local_ruangbelajar{{/str}}</span>
+            <select name="branch" class="form-select">
+                <option value="">{{#str}}report_allbranches, local_ruangbelajar{{/str}}</option>
+                {{#branches}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/branches}}
+            </select>
+        </label>
+        <label class="rb-filter">
+            <span>{{#str}}col_position, local_ruangbelajar{{/str}}</span>
+            <select name="position" class="form-select">
+                <option value="">{{#str}}board_allpositions, local_ruangbelajar{{/str}}</option>
+                {{#positions}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/positions}}
+            </select>
+        </label>
+        <button type="submit" class="btn btn-primary rb-filter-apply"><i class="fa fa-filter" aria-hidden="true"></i> {{#str}}filter_apply, local_ruangbelajar{{/str}}</button>
+    </form>
+
+    <div class="rb-rstats" role="list">
+        {{#stats}}
+        <div class="rb-rstat" role="listitem">
+            <span class="rb-rstat-icon"><i class="fa {{icon}}" aria-hidden="true"></i></span>
+            <strong>{{value}}</strong>
+            <span>{{label}}</span>
+        </div>
+        {{/stats}}
+    </div>
+
+    <div class="rb-rtabs-row">
+        <nav class="rb-rtabs" aria-label="{{#str}}report_title, local_ruangbelajar{{/str}}">
+            {{#tabs}}<a href="{{url}}" class="rb-rtab {{#active}}active{{/active}}" {{#active}}aria-current="page"{{/active}}>{{label}}</a>{{/tabs}}
+        </nav>
+        <div class="rb-rdownload">
+            <a class="btn rb-btn-outline-navy" href="{{excelurl}}"><i class="fa fa-file-excel" aria-hidden="true"></i> {{#str}}download_excel, local_ruangbelajar{{/str}}</a>
+            <a class="btn rb-btn-outline-navy" href="{{pdfurl}}"><i class="fa fa-file-pdf" aria-hidden="true"></i> {{#str}}download_pdf, local_ruangbelajar{{/str}}</a>
+        </div>
+    </div>
+    <p class="rb-rhelp">{{tabhelp}}</p>
+
+    {{#hasrows}}
+    <div class="rb-rtable-wrap">
+        <table class="rb-rtable rb-rtable-{{tab}} rb-rtable-sticky">
+            <thead><tr>{{#headers}}<th scope="col">{{label}}</th>{{/headers}}</tr></thead>
+            <tbody>
+                {{#rows}}
+                <tr>
+                    {{#cells}}
+                    <td>{{#status}}<span class="rb-status rb-status-{{status}}">{{/status}}{{#url}}<a href="{{url}}">{{/url}}{{#strong}}<strong>{{/strong}}{{value}}{{#strong}}</strong>{{/strong}}{{#url}}</a>{{/url}}{{#status}}</span>{{/status}}</td>
+                    {{/cells}}
+                </tr>
+                {{/rows}}
+            </tbody>
+        </table>
+    </div>
+    {{/hasrows}}
+    {{^hasrows}}
+    <div class="rb-empty"><p>{{#str}}report_empty, local_ruangbelajar{{/str}}</p>{{#filtercount}}<a class="btn rb-btn-outline-navy rb-emptyaction" href="{{reseturl}}">{{#str}}empty_report_action, local_ruangbelajar{{/str}}</a>{{/filtercount}}</div>
+    {{/hasrows}}
+</div>
+{{#js}}
+(function() {
+    var form = document.querySelector('[data-region="rb-report-filters"]');
+    if (!form) {
+        return;
+    }
+    var preset = form.querySelector('[data-action="rb-preset"]');
+    preset.addEventListener('change', function() {
+        var custom = preset.value === 'custom';
+        form.querySelectorAll('[data-region="rb-custom"]').forEach(function(el) {
+            el.hidden = !custom;
+            el.querySelector('input').disabled = !custom;
+        });
+    });
+    // Changing the program resets the course.
+    form.querySelector('select[name="program"]').addEventListener('change', function() {
+        form.querySelector('select[name="course"]').value = '0';
+    });
+    // On phones the filters fold behind one "Filter" button, so the numbers show first (the subtitle says what is
+    // filtered). Without JavaScript, and on wider screens, the filters stay open.
+    var toggle = document.querySelector('[data-action="rb-filtertoggle"]');
+    var phone = window.matchMedia('(max-width: 767.98px)');
+    var open = false;
+    var sync = function() {
+        toggle.hidden = !phone.matches;
+        form.hidden = phone.matches && !open;
+        toggle.setAttribute('aria-expanded', form.hidden ? 'false' : 'true');
+        toggle.classList.toggle('is-open', !form.hidden);
+    };
+    toggle.addEventListener('click', function() {
+        open = !open;
+        sync();
+        if (open) {
+            form.querySelector('select, input:not([type="hidden"])').focus();
+        }
+    });
+    if (phone.addEventListener) {
+        phone.addEventListener('change', sync);
+    }
+    sync();
+})();
+{{/js}}

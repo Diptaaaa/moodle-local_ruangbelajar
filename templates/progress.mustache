@@ -1,0 +1,142 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ruangbelajar/progress
+
+    "Progres Saya": profile card with stats, progress per category, certificates and recent activity.
+
+    Example context (json):
+    {
+        "avatar": "<img src=\"#\" alt=\"\">", "fullname": "Karyawan Contoh", "meta": "Kitchen Crew · Melati",
+        "joined": "Bergabung sejak Desember 2026", "username": "contoh",
+        "stats": [{"value": 9, "label": "materi selesai", "icon": "fa-circle-check"}],
+        "hasrows": true,
+        "rows": [{"name": "Standar Resep", "done": 3, "total": 6, "percent": 50, "complete": false, "url": "#", "courseurl": "#"}],
+        "hascerts": true,
+        "certs": [{"name": "Standar Resep", "earned": true, "date": "9 Desember 2026", "number": "AC-2-ABC",
+                   "viewurl": "#", "downloadurl": "#", "remaining": "Selesaikan 3 materi lagi", "percent": 100}],
+        "hastimeline": true,
+        "timeline": [{"text": "Menyelesaikan Modul Higiene Dapur", "coursename": "Keamanan Pangan", "icon": "fa-file-pdf",
+                      "type": "ebook", "time": "9/12/26, 14.00", "url": "#"}],
+        "logourl": "#", "mascoturl": "#", "indexurl": "#"
+    }
+}}
+<div class="rb-page rb-progresspage">
+    <section class="rb-profile">
+        <div class="rb-profile-main">
+            <div class="rb-profile-avatar">{{{avatar}}}</div>
+            <div class="rb-profile-text">
+                <span class="rb-eyebrow">{{#str}}progress_title, local_ruangbelajar{{/str}}</span>
+                <h1 class="rb-profile-name">{{fullname}}</h1>
+                {{#meta}}<p class="rb-profile-meta">{{meta}}</p>{{/meta}}
+                <p class="rb-profile-joined"><i class="fa fa-id-badge" aria-hidden="true"></i> {{#str}}progress_username, local_ruangbelajar, {{username}}{{/str}}{{#joined}} · <i class="fa fa-calendar" aria-hidden="true"></i> {{joined}}{{/joined}}</p>
+            </div>
+        </div>
+        <ul class="rb-stats">
+            {{#stats}}
+            <li class="rb-stat">
+                <i class="fa {{icon}}" aria-hidden="true"></i>
+                <strong>{{value}}</strong>
+                <span>{{label}}</span>
+            </li>
+            {{/stats}}
+        </ul>
+    </section>
+
+    <section class="rb-block" aria-labelledby="rb-prog-title">
+        <h2 class="rb-block-title" id="rb-prog-title">{{#str}}progress_percategory, local_ruangbelajar{{/str}}</h2>
+        {{#hasrows}}
+        <ul class="rb-prog-list">
+            {{#rows}}
+            <li class="rb-prog-row">
+                <div class="rb-prog-info">
+                    <a class="rb-prog-name" href="{{courseurl}}">{{name}}</a>
+                    <span class="rb-prog-count">{{#str}}categoryprogress, local_ruangbelajar, { "done": {{done}}, "total": {{total}} }{{/str}}</span>
+                </div>
+                <div class="rb-prog-bar">
+                    <div class="rb-progress"><span style="width: {{percent}}%"></span></div>
+                    <span class="rb-prog-percent">{{percent}}%</span>
+                </div>
+                {{#complete}}<span class="rb-pill rb-pill-green rb-prog-action"><i class="fa fa-check" aria-hidden="true"></i> {{#str}}status_done, local_ruangbelajar{{/str}}</span>{{/complete}}
+                {{^complete}}<a class="rb-prog-action rb-prog-continue" href="{{url}}">{{#str}}continuebtn, local_ruangbelajar{{/str}} <i class="fa fa-arrow-right" aria-hidden="true"></i></a>{{/complete}}
+            </li>
+            {{/rows}}
+        </ul>
+        {{/hasrows}}
+        {{^hasrows}}
+        <div class="rb-empty">
+            <img src="{{mascoturl}}" alt="">
+            <p>{{#str}}nocourses, local_ruangbelajar{{/str}}</p>
+            <a class="btn btn-primary" href="{{indexurl}}">{{#str}}back, local_ruangbelajar{{/str}}</a>
+        </div>
+        {{/hasrows}}
+    </section>
+
+    {{#hascerts}}
+    <section class="rb-block" aria-labelledby="rb-cert-title">
+        <h2 class="rb-block-title" id="rb-cert-title">{{#str}}certs_title, local_ruangbelajar{{/str}}</h2>
+        <div class="rb-certs">
+            {{#certs}}
+            {{#earned}}
+            <article class="rb-cert">
+                <span class="rb-cert-ribbon" aria-hidden="true"></span>
+                <img class="rb-cert-logo" src="{{logourl}}" alt="" width="36" height="36">
+                <span class="rb-cert-eyebrow">{{#str}}cert_title, local_ruangbelajar{{/str}}</span>
+                <h3 class="rb-cert-name">{{name}}</h3>
+                <p class="rb-cert-date"><i class="fa fa-calendar-check" aria-hidden="true"></i> {{date}}</p>
+                <p class="rb-cert-number">{{number}}</p>
+                <span class="rb-cert-seal" aria-hidden="true">AC</span>
+                <div class="rb-cert-actions">
+                    <a class="btn btn-primary" href="{{viewurl}}" target="_blank" rel="noopener"><i class="fa fa-eye" aria-hidden="true"></i> {{#str}}cert_view, local_ruangbelajar{{/str}}</a>
+                    <a class="btn rb-btn-outline-navy" href="{{downloadurl}}"><i class="fa fa-download" aria-hidden="true"></i> {{#str}}cert_download, local_ruangbelajar{{/str}}</a>
+                </div>
+            </article>
+            {{/earned}}
+            {{^earned}}
+            <article class="rb-cert is-locked">
+                <i class="fa fa-lock rb-cert-lock" aria-hidden="true"></i>
+                <span class="rb-cert-eyebrow">{{#str}}cert_title, local_ruangbelajar{{/str}}</span>
+                <h3 class="rb-cert-name">{{name}}</h3>
+                <div class="rb-progress"><span style="width: {{percent}}%"></span></div>
+                <p class="rb-cert-remaining">{{remaining}}</p>
+            </article>
+            {{/earned}}
+            {{/certs}}
+        </div>
+    </section>
+    {{/hascerts}}
+
+    <section class="rb-block" aria-labelledby="rb-act-title">
+        <h2 class="rb-block-title" id="rb-act-title">{{#str}}timeline_title, local_ruangbelajar{{/str}}</h2>
+        {{#hastimeline}}
+        <ol class="rb-timeline">
+            {{#timeline}}
+            <li>
+                <span class="rb-timeline-icon rb-thumb-{{type}}"><i class="fa {{icon}}" aria-hidden="true"></i></span>
+                <div class="rb-timeline-body">
+                    <a href="{{url}}">{{text}}</a>
+                    <span>{{coursename}} · {{time}}</span>
+                </div>
+            </li>
+            {{/timeline}}
+        </ol>
+        {{/hastimeline}}
+        {{^hastimeline}}
+        <p class="rb-muted">{{#str}}timeline_empty, local_ruangbelajar{{/str}}</p>
+        {{/hastimeline}}
+    </section>
+</div>

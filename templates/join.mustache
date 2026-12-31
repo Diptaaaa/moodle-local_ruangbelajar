@@ -1,0 +1,206 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ruangbelajar/join
+
+    "Gabung Kelas": 1) type the outlet code, 2) check the outlet, its brands, the position and
+    the classes per program, 3) result per program.
+
+    Example context (json):
+    {
+        "action": "#", "sesskey": "x", "branch": "", "error": "", "haserror": false, "indexurl": "#",
+        "progressurl": "#", "mascoturl": "#", "username": "", "needposition": false,
+        "check": null, "result": null
+    }
+}}
+<div class="rb-page rb-joinpage">
+    <a class="rb-back" href="{{indexurl}}"><i class="fa fa-arrow-left" aria-hidden="true"></i> {{#str}}pluginname, local_ruangbelajar{{/str}}</a>
+
+    <div class="rb-join-hero">
+        <div>
+            <span class="rb-eyebrow">{{#str}}join_eyebrow, local_ruangbelajar{{/str}}</span>
+            <h1 class="rb-title rb-display">{{#str}}join_title, local_ruangbelajar{{/str}}</h1>
+            <p class="rb-subtitle">{{#str}}join_intro, local_ruangbelajar{{/str}}</p>
+        </div>
+        <img src="{{mascoturl}}" alt="" width="96" height="97">
+    </div>
+
+    {{#username}}
+    <div class="rb-username-card" role="note">
+        <i class="fa fa-id-badge" aria-hidden="true"></i>
+        <div>
+            <span>{{#str}}join_username, local_ruangbelajar{{/str}}</span>
+            <strong class="rb-username">{{username}}</strong>
+            <small>{{#str}}join_username_help, local_ruangbelajar{{/str}}</small>
+        </div>
+    </div>
+    {{/username}}
+
+    {{#result}}
+    <section class="rb-joindone" aria-labelledby="rb-joindone-title">
+        <div class="rb-joindone-card">
+            <span class="rb-joindone-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+            <h2 id="rb-joindone-title">{{#str}}join_done_title, local_ruangbelajar{{/str}}</h2>
+            <p>{{text}}</p>
+        </div>
+        <ul class="rb-joindone-list">
+            {{#programs}}
+            <li>
+                <span><span class="rb-brandpill rb-brandpill-{{brand}}">{{brandname}}</span><strong>{{name}}</strong></span>
+                <span class="rb-joindone-count">{{#str}}join_program_progress, local_ruangbelajar, { "done": {{done}}, "total": {{total}} }{{/str}}</span>
+            </li>
+            {{/programs}}
+        </ul>
+        <a class="btn btn-primary rb-joinmain" href="{{indexurl}}">{{#str}}join_done_start, local_ruangbelajar{{/str}}</a>
+        <a class="rb-joinlink" href="{{progressurl}}">{{#str}}join_done_progress, local_ruangbelajar{{/str}}</a>
+    </section>
+    {{/result}}
+
+    {{#check}}
+    <form method="post" action="{{action}}" class="rb-joincheck" data-rb-once data-rb-joincheck>
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="branch" value="{{code}}">
+
+        <section class="rb-joinoutlet" aria-labelledby="rb-joinoutlet-name">
+            <span class="rb-joinoutlet-icon"><i class="fa fa-store" aria-hidden="true"></i></span>
+            <div>
+                <span class="rb-eyebrow">{{#str}}join_confirm_title, local_ruangbelajar{{/str}}</span>
+                <h2 id="rb-joinoutlet-name">{{branch}}</h2>
+                {{#hasbrands}}<p class="rb-joinoutlet-brands">{{#brands}}<span class="rb-brandpill rb-brandpill-{{code}}">{{name}}</span>{{/brands}}</p>{{/hasbrands}}
+                <p class="rb-joinoutlet-ask">{{#str}}join_outlet_question, local_ruangbelajar{{/str}}</p>
+            </div>
+        </section>
+
+        {{#needposition}}
+        <fieldset class="rb-joinpos">
+            <legend>{{#str}}join_position_title, local_ruangbelajar{{/str}}</legend>
+            <div class="rb-segment" role="radiogroup">
+                {{#positions}}<label class="rb-segment-option"><input type="radio" name="position" value="{{value}}" {{#selected}}checked{{/selected}} required> <span>{{value}}</span></label>{{/positions}}
+            </div>
+            <p class="rb-joinhelp">{{#str}}join_position_classes, local_ruangbelajar{{/str}}</p>
+        </fieldset>
+        {{/needposition}}
+        {{#fixedposition}}
+        <p class="rb-joinposfixed"><i class="fa fa-user-tag" aria-hidden="true"></i> {{#str}}join_position_fixed, local_ruangbelajar, {{fixedposition}}{{/str}}</p>
+        {{/fixedposition}}
+
+        <section class="rb-joinlist" aria-labelledby="rb-joinclasses-title">
+            <h2 id="rb-joinclasses-title">{{#str}}join_classes_title, local_ruangbelajar{{/str}}</h2>
+            <p class="rb-joinhelp" data-rb-joinsummary>{{#str}}join_classes_summary, local_ruangbelajar, { "new": {{newcount}}, "already": {{alreadycount}} }{{/str}}</p>
+            {{#groups}}
+            <details class="rb-joingroup" {{#open}}open{{/open}}>
+                <summary>
+                    <span class="rb-joingroup-head">
+                        <span class="rb-brandpill rb-brandpill-{{brand}}">{{brandname}}</span>
+                        <strong>{{name}}</strong>
+                        {{#excluded}}<small>{{excluded}}</small>{{/excluded}}
+                    </span>
+                    <span class="rb-joingroup-count" data-rb-joincount>{{#str}}join_class_count, local_ruangbelajar, {{count}}{{/str}}</span>
+                    <i class="fa fa-chevron-down" aria-hidden="true"></i>
+                </summary>
+                <ul>
+                    {{#classes}}
+                    <li data-pos="{{pos}}" data-new="{{^already}}{{^closed}}1{{/closed}}{{/already}}" data-already="{{#already}}1{{/already}}">
+                        <code>{{code}}</code>
+                        <span>{{name}}</span>
+                        {{#pos}}<span class="rb-pill rb-pill-muted">{{pos}}</span>{{/pos}}
+                        {{#already}}<span class="rb-pill rb-pill-green">{{#str}}join_class_already, local_ruangbelajar{{/str}}</span>{{/already}}
+                        {{#closed}}<span class="rb-pill rb-pill-cream">{{#str}}join_class_closed, local_ruangbelajar{{/str}}</span>{{/closed}}
+                        {{#empty}}<span class="rb-pill rb-pill-muted">{{#str}}join_class_empty, local_ruangbelajar{{/str}}</span>{{/empty}}
+                    </li>
+                    {{/classes}}
+                </ul>
+            </details>
+            {{/groups}}
+        </section>
+
+        {{#haserror}}<p class="rb-joinerror" role="alert"><i class="fa fa-circle-exclamation" aria-hidden="true"></i> {{error}}</p>{{/haserror}}
+
+        <div class="rb-joinbar">
+            <button type="submit" name="confirmjoin" value="1" class="btn btn-primary" data-rb-joinyes
+                    data-label="{{#str}}join_yes_n, local_ruangbelajar, __N__{{/str}}">{{#str}}join_yes_n, local_ruangbelajar, {{newcount}}{{/str}}</button>
+            <button type="submit" name="changecode" value="1" class="btn rb-btn-outline-navy" formnovalidate>{{#str}}join_confirm_no, local_ruangbelajar{{/str}}</button>
+        </div>
+    </form>
+    {{/check}}
+
+    {{^check}}{{^result}}
+    <form class="rb-joincode" method="post" action="{{action}}" data-rb-once>
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <label for="rb-joincode" class="form-label">{{#str}}join_code_label, local_ruangbelajar{{/str}}</label>
+        <input type="text" id="rb-joincode" name="branch" class="form-control {{#haserror}}is-invalid{{/haserror}}" value="{{branch}}"
+               placeholder="{{#str}}join_placeholder, local_ruangbelajar{{/str}}" autocomplete="off" autocapitalize="none"
+               spellcheck="false" maxlength="60" required autofocus aria-describedby="rb-joincode-help{{#haserror}} rb-joincode-err{{/haserror}}">
+        {{#haserror}}<p class="rb-joinerror" id="rb-joincode-err" role="alert"><i class="fa fa-circle-exclamation" aria-hidden="true"></i> {{error}}</p>{{/haserror}}
+        <button type="submit" class="btn btn-primary rb-joinmain">{{#str}}join_check, local_ruangbelajar{{/str}}</button>
+        <p class="rb-joinhelp" id="rb-joincode-help">{{#str}}join_code_help, local_ruangbelajar{{/str}}</p>
+    </form>
+    <p class="rb-joinnote"><i class="fa fa-circle-info" aria-hidden="true"></i> {{#str}}join_change_hint, local_ruangbelajar{{/str}}</p>
+    {{#leadnote}}<p class="rb-joinnote"><i class="fa fa-user-tie" aria-hidden="true"></i> {{#str}}join_leadnote, local_ruangbelajar{{/str}}</p>{{/leadnote}}
+    {{/result}}{{/check}}
+</div>
+{{#js}}
+// Floor/Kitchen: only the classes for the chosen position are listed and counted (no reload).
+(function() {
+    var form = document.querySelector('[data-rb-joincheck]');
+    if (!form) {
+        return;
+    }
+    var yes = form.querySelector('[data-rb-joinyes]');
+    var summary = form.querySelector('[data-rb-joinsummary]');
+    var summaryText = summary ? summary.textContent : '';
+    var update = function() {
+        var picked = form.querySelector('input[name="position"]:checked');
+        var pos = picked ? picked.value : '';
+        var fresh = 0;
+        var already = 0;
+        form.querySelectorAll('.rb-joingroup').forEach(function(group) {
+            var shown = 0;
+            group.querySelectorAll('li[data-pos]').forEach(function(li) {
+                var fits = !li.dataset.pos || !pos || li.dataset.pos === pos;
+                li.hidden = !fits;
+                if (fits) {
+                    shown++;
+                    fresh += li.dataset.new ? 1 : 0;
+                    already += li.dataset.already ? 1 : 0;
+                }
+            });
+            var count = group.querySelector('[data-rb-joincount]');
+            if (count) {
+                count.textContent = count.textContent.replace(/\d+/, shown);
+            }
+            group.hidden = shown === 0;
+        });
+        if (summary) {
+            summary.textContent = summaryText.replace(/\d+/, fresh).replace(/(\D+)\d+/, '$1' + already);
+        }
+        if (yes) {
+            yes.textContent = yes.dataset.label.replace('__N__', fresh);
+        }
+    };
+    form.querySelectorAll('input[name="position"]').forEach(function(radio) {
+        radio.addEventListener('change', update);
+    });
+    if (form.querySelector('input[name="position"]')) {
+        update();
+    }
+})();
+// A second tap does not send the form again.
+require(['local_ruangbelajar/quick'], function(Quick) {
+    Quick.once();
+});
+{{/js}}

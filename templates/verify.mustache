@@ -1,0 +1,65 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ruangbelajar/verify
+
+    Public certificate check.
+
+    Example context (json):
+    {
+        "action": "#", "code": "AC-34-ABCDEF12", "hasresult": true, "logourl": "#",
+        "result": {"valid": true, "name": "Karyawan Contoh", "course": "Keamanan Pangan", "branch": "Kedai Contoh Melati",
+                   "date": "10 Desember 2026", "code": "AC-34-ABCDEF12"}
+    }
+}}
+<div class="rb-page rb-verifypage">
+    <div class="rb-verify-card">
+        <img class="rb-verify-logo" src="{{logourl}}" alt="" width="64" height="64">
+        <span class="rb-eyebrow">{{#str}}cert_issuer, local_ruangbelajar{{/str}}</span>
+        <h1 class="rb-title rb-display">{{#str}}verify_title, local_ruangbelajar{{/str}}</h1>
+        <p class="rb-subtitle">{{#str}}verify_intro, local_ruangbelajar{{/str}}</p>
+
+        <form class="rb-joinrow" method="get" action="{{action}}">
+            <label for="rb-verifycode" class="visually-hidden">{{#str}}cert_number, local_ruangbelajar{{/str}}</label>
+            <input type="text" id="rb-verifycode" name="code" class="form-control" value="{{code}}" placeholder="AC-34-XXXXXXXX" required>
+            <button type="submit" class="btn btn-primary"><i class="fa fa-magnifying-glass" aria-hidden="true"></i> {{#str}}verify_check, local_ruangbelajar{{/str}}</button>
+        </form>
+
+        {{#hasresult}}
+        {{#result}}
+        {{#valid}}
+        <div class="rb-verify-result is-valid" role="status">
+            <p class="rb-verify-head"><i class="fa fa-circle-check" aria-hidden="true"></i> {{#str}}verify_valid, local_ruangbelajar{{/str}}</p>
+            <dl>
+                <dt>{{#str}}col_name, local_ruangbelajar{{/str}}</dt><dd>{{name}}</dd>
+                <dt>{{#str}}col_course, local_ruangbelajar{{/str}}</dt><dd>{{course}}</dd>
+                {{#branch}}<dt>{{#str}}col_branch, local_ruangbelajar{{/str}}</dt><dd>{{branch}}</dd>{{/branch}}
+                <dt>{{#str}}col_issued, local_ruangbelajar{{/str}}</dt><dd>{{date}}</dd>
+                <dt>{{#str}}cert_number, local_ruangbelajar{{/str}}</dt><dd><code>{{code}}</code></dd>
+            </dl>
+        </div>
+        {{/valid}}
+        {{^valid}}
+        <div class="rb-verify-result is-invalid" role="alert">
+            {{#blocked}}<p class="rb-verify-head"><i class="fa fa-hourglass-half" aria-hidden="true"></i> {{#str}}verify_blocked, local_ruangbelajar{{/str}}</p>{{/blocked}}
+            {{^blocked}}<p class="rb-verify-head"><i class="fa fa-circle-xmark" aria-hidden="true"></i> {{#str}}verify_invalid, local_ruangbelajar, {{code}}{{/str}}</p>{{/blocked}}
+        </div>
+        {{/valid}}
+        {{/result}}
+        {{/hasresult}}
+    </div>
+</div>

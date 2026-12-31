@@ -1,0 +1,35 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ruangbelajar/forgot
+
+    "Lupa password": ask the PIC/Trainer or SPV for a temporary password.
+
+    Example context (json):
+    { "loginurl": "#" }
+}}
+<div class="rb-signup rb-forgot">
+    <span class="rb-eyebrow">{{#str}}signup_eyebrow, local_ruangbelajar{{/str}}</span>
+    <h1 class="rb-display rb-login-form-title">{{#str}}forgot_title, local_ruangbelajar{{/str}}</h1>
+    <p>{{#str}}forgot_intro, local_ruangbelajar{{/str}}</p>
+    <ol class="rb-forgot-steps">
+        <li>{{#str}}forgot_step1, local_ruangbelajar{{/str}}</li>
+        <li>{{#str}}forgot_step2, local_ruangbelajar{{/str}}</li>
+        <li>{{#str}}forgot_step3, local_ruangbelajar{{/str}}</li>
+    </ol>
+    <a class="btn btn-primary w-100" href="{{loginurl}}"><i class="fa fa-arrow-left" aria-hidden="true"></i> {{#str}}forgot_back, local_ruangbelajar{{/str}}</a>
+</div>

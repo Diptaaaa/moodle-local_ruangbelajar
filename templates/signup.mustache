@@ -1,0 +1,192 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ruangbelajar/signup
+
+    "Daftar Akun": sign-up form for employees (name, own username, optional email, password, pledge).
+    The outlet comes from the class code and the position is "Crew".
+
+    Example context (json):
+    {
+        "enabled": true, "action": "#", "sesskey": "x", "loginurl": "#",
+        "formerror": "", "hasformerror": false,
+        "fullname": {"value": "", "error": "", "haserror": false},
+        "username": {"value": "contoh", "error": "Username contoh sudah dipakai.", "haserror": true, "max": 20,
+            "help": "4-20 huruf kecil, angka, titik.", "hassuggestions": true,
+            "suggestions": [{"value": "contoh.karyawan"}, {"value": "contoh2"}]},
+        "email": {"value": "", "error": "", "haserror": false},
+        "password": {"error": "", "haserror": false},
+        "password2": {"error": "", "haserror": false},
+        "pledge": {"checked": false, "error": "", "haserror": false},
+        "pwpolicy": "minimal 8 karakter, minimal 1 angka", "haspwpolicy": true
+    }
+}}
+<div class="rb-signup">
+    <span class="rb-eyebrow">{{#str}}signup_eyebrow, local_ruangbelajar{{/str}}</span>
+    <h1 class="rb-display rb-login-form-title">{{#str}}signup_title, local_ruangbelajar{{/str}}</h1>
+
+    {{^enabled}}
+    <div class="alert alert-info" role="status">{{#str}}signup_closed, local_ruangbelajar{{/str}}</div>
+    {{/enabled}}
+    {{#enabled}}
+    <p class="text-muted mb-3">{{#str}}signup_intro, local_ruangbelajar{{/str}}</p>
+    {{#hasformerror}}
+    <div class="alert alert-danger" role="alert" id="rb-signup-error">{{formerror}}</div>
+    {{/hasformerror}}
+
+    <form class="rb-signupform" method="post" action="{{action}}" novalidate>
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <div class="rb-hp" aria-hidden="true">
+            <label for="rb-website">Website</label>
+            <input type="text" id="rb-website" name="website" value="" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="mb-3">
+            <label for="rb-fullname" class="form-label">{{#str}}signup_fullname, local_ruangbelajar{{/str}}</label>
+            <input type="text" id="rb-fullname" name="fullname" value="{{fullname.value}}" maxlength="100" required
+                   class="form-control {{#fullname.haserror}}is-invalid{{/fullname.haserror}}" autocomplete="name"
+                   placeholder="{{#str}}signup_fullname_ph, local_ruangbelajar{{/str}}"
+                   {{#fullname.haserror}}aria-describedby="rb-fullname-err"{{/fullname.haserror}}>
+            {{#fullname.haserror}}<div class="invalid-feedback d-block" id="rb-fullname-err">{{fullname.error}}</div>{{/fullname.haserror}}
+            {{#fullname.samename}}
+            <div class="form-check mt-2">
+                <input type="checkbox" class="form-check-input" id="rb-notdup" name="notdup" value="1" {{#fullname.notdup}}checked{{/fullname.notdup}}>
+                <label class="form-check-label" for="rb-notdup">{{#str}}signup_notdup, local_ruangbelajar{{/str}}</label>
+            </div>
+            {{/fullname.samename}}
+        </div>
+
+        <div class="mb-3">
+            <label for="rb-username" class="form-label">{{#str}}signup_username, local_ruangbelajar{{/str}}</label>
+            <input type="text" id="rb-username" name="username" value="{{username.value}}" maxlength="{{username.max}}" required
+                   class="form-control {{#username.haserror}}is-invalid{{/username.haserror}}" autocomplete="username"
+                   autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text"
+                   placeholder="{{#str}}signup_username_ph, local_ruangbelajar{{/str}}"
+                   aria-describedby="rb-username-help{{#username.haserror}} rb-username-err{{/username.haserror}}">
+            {{#username.haserror}}<div class="invalid-feedback d-block" id="rb-username-err">{{username.error}}</div>{{/username.haserror}}
+            {{#username.hassuggestions}}
+            <div class="rb-namechips" role="group" aria-label="{{#str}}signup_username_suggest, local_ruangbelajar{{/str}}">
+                <span>{{#str}}signup_username_suggest, local_ruangbelajar{{/str}}</span>
+                {{#username.suggestions}}<button type="button" class="rb-namechip" data-value="{{value}}">{{value}}</button>{{/username.suggestions}}
+            </div>
+            {{/username.hassuggestions}}
+            <div class="form-text" id="rb-username-help">{{username.help}}</div>
+        </div>
+
+        <div class="mb-3">
+            <label for="rb-email" class="form-label">{{#str}}signup_email, local_ruangbelajar{{/str}} <span class="rb-optional">{{#str}}signup_optional, local_ruangbelajar{{/str}}</span></label>
+            <input type="email" id="rb-email" name="email" value="{{email.value}}" maxlength="100"
+                   class="form-control {{#email.haserror}}is-invalid{{/email.haserror}}" autocomplete="email"
+                   placeholder="{{#str}}signup_email_ph, local_ruangbelajar{{/str}}" aria-describedby="rb-email-help{{#email.haserror}} rb-email-err{{/email.haserror}}">
+            {{#email.haserror}}<div class="invalid-feedback d-block" id="rb-email-err">{{email.error}}</div>{{/email.haserror}}
+            <div class="form-text" id="rb-email-help">{{#str}}signup_email_help, local_ruangbelajar{{/str}}</div>
+        </div>
+
+        <div class="mb-3">
+            <label for="rb-password" class="form-label">{{#str}}password{{/str}}</label>
+            <div class="toggle-sensitive-wrapper input-group">
+            <input type="password" id="rb-password" name="password" value="" required
+                   class="form-control {{#password.haserror}}is-invalid{{/password.haserror}}" autocomplete="new-password"
+                   aria-describedby="{{#haspwpolicy}}rb-pw-help{{/haspwpolicy}}{{#password.haserror}} rb-password-err{{/password.haserror}}">
+            <button type="button" class="toggle-sensitive-btn btn btn-secondary rb-pwtoggle" data-target="rb-password" aria-controls="rb-password" aria-pressed="false" aria-label="{{#str}}togglesensitive, form{{/str}}"><span class="rb-pw-show">{{#pix}}t/hide, core{{/pix}}</span><span class="rb-pw-hide" hidden>{{#pix}}t/show, core{{/pix}}</span></button>
+            </div>
+            {{#password.haserror}}<div class="invalid-feedback d-block" id="rb-password-err">{{password.error}}</div>{{/password.haserror}}
+            {{#haspwpolicy}}<div class="form-text" id="rb-pw-help">{{#str}}signup_pwrules, local_ruangbelajar, {{pwpolicy}}{{/str}}</div>{{/haspwpolicy}}
+        </div>
+
+        <div class="mb-3">
+            <label for="rb-password2" class="form-label">{{#str}}signup_password2, local_ruangbelajar{{/str}}</label>
+            <div class="toggle-sensitive-wrapper input-group">
+            <input type="password" id="rb-password2" name="password2" value="" required
+                   class="form-control {{#password2.haserror}}is-invalid{{/password2.haserror}}" autocomplete="new-password"
+                   {{#password2.haserror}}aria-describedby="rb-password2-err"{{/password2.haserror}}>
+            <button type="button" class="toggle-sensitive-btn btn btn-secondary rb-pwtoggle" data-target="rb-password2" aria-controls="rb-password2" aria-pressed="false" aria-label="{{#str}}togglesensitive, form{{/str}}"><span class="rb-pw-show">{{#pix}}t/hide, core{{/pix}}</span><span class="rb-pw-hide" hidden>{{#pix}}t/show, core{{/pix}}</span></button>
+            </div>
+            {{#password2.haserror}}<div class="invalid-feedback d-block" id="rb-password2-err">{{password2.error}}</div>{{/password2.haserror}}
+        </div>
+
+        <div class="rb-pledge {{#pledge.haserror}}is-invalid{{/pledge.haserror}}">
+            <input type="checkbox" class="form-check-input" id="rb-pledge" name="pledge" value="1" {{#pledge.checked}}checked{{/pledge.checked}} required
+                   {{#pledge.haserror}}aria-describedby="rb-pledge-err"{{/pledge.haserror}}>
+            <label for="rb-pledge"><strong>{{#str}}signup_pledge_title, local_ruangbelajar{{/str}}</strong> {{#str}}signup_pledge, local_ruangbelajar{{/str}}</label>
+        </div>
+        {{#pledge.haserror}}<p class="rb-joinerror" id="rb-pledge-err" role="alert">{{pledge.error}}</p>{{/pledge.haserror}}
+
+        <button type="submit" class="btn btn-primary w-100 mt-3" id="rb-signupbtn"><i class="fa fa-user-plus" aria-hidden="true"></i> {{#str}}signup_submit, local_ruangbelajar{{/str}}</button>
+    </form>
+    {{/enabled}}
+
+    <p class="rb-signup-login">{{#str}}signup_haveaccount, local_ruangbelajar{{/str}} <a href="{{loginurl}}">{{#str}}signup_login, local_ruangbelajar{{/str}}</a></p>
+</div>
+{{#js}}
+    // Each eye button shows or hides its own password field. (Moodle's core/togglesensitive remembers only one
+    // field per page, so with two fields both buttons toggled the second one.)
+    document.querySelectorAll('.rb-pwtoggle').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var input = document.getElementById(btn.getAttribute('data-target'));
+            if (!input) {
+                return;
+            }
+            var show = input.getAttribute('type') === 'password';
+            input.setAttribute('type', show ? 'text' : 'password');
+            btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+            btn.querySelector('.rb-pw-show').hidden = show;
+            btn.querySelector('.rb-pw-hide').hidden = !show;
+        });
+    });
+    // Username: suggested from the first word of the full name until the employee types their own;
+    // tidied like the server does (lower case, spaces become dots); a suggestion chip fills it in.
+    var nameinput = document.getElementById('rb-fullname');
+    var userinput = document.getElementById('rb-username');
+    if (nameinput && userinput) {
+        var max = parseInt(userinput.getAttribute('maxlength'), 10) || 20;
+        var fromname = function() {
+            var first = (nameinput.value.trim().split(/\s+/)[0] || '').normalize('NFD');
+            return first.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, max);
+        };
+        var auto = userinput.value === '' || userinput.value === fromname();
+        nameinput.addEventListener('input', function() {
+            if (auto) {
+                userinput.value = fromname();
+            }
+        });
+        userinput.addEventListener('input', function() {
+            auto = userinput.value === '';
+        });
+        userinput.addEventListener('blur', function() {
+            userinput.value = userinput.value.trim().toLowerCase().replace(/\s+/g, '.');
+        });
+        document.querySelectorAll('.rb-namechip').forEach(function(chip) {
+            chip.addEventListener('click', function() {
+                userinput.value = chip.getAttribute('data-value');
+                auto = false;
+                userinput.classList.remove('is-invalid');
+                userinput.focus();
+            });
+        });
+    }
+    require(['core_form/submit'], function(Submit) {
+        if (document.getElementById('rb-signupbtn')) {
+            Submit.init('rb-signupbtn');
+        }
+    });
+    var first = document.querySelector('.rb-signupform input.is-invalid')
+        || document.querySelector('.rb-pledge.is-invalid input');
+    if (first) {
+        first.focus();
+    }
+{{/js}}

@@ -1,0 +1,149 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ruangbelajar/memo
+
+    "Memo & Pengumuman": list, one memo (with read button and, for PIC/Trainers, the read recap), or the write form.
+
+    Example context (json):
+    {
+        "listing": true, "canwrite": false, "addurl": "#", "membersnote": "", "hasmemos": true,
+        "memos": [{"title": "Jam operasional Natal", "url": "#", "date": "12/12/26, 09:00", "outlets": "Semua outlet",
+                   "kindlabel": "Teks", "icon": "fa-file-lines", "unread": true, "read": false}]
+    }
+}}
+<div class="rb-page rb-memopage">
+    {{#listing}}
+    <div class="rb-manage-head">
+        <div>
+            <span class="rb-eyebrow">{{#str}}memo_eyebrow, local_ruangbelajar{{/str}}</span>
+            <h1 class="rb-title rb-display">{{#str}}memo_title, local_ruangbelajar{{/str}}</h1>
+            <p class="rb-subtitle">{{#str}}memo_intro, local_ruangbelajar{{/str}}</p>
+        </div>
+        {{#canwrite}}<a class="btn btn-primary" href="{{addurl}}"><i class="fa fa-pen" aria-hidden="true"></i> {{#str}}memo_add, local_ruangbelajar{{/str}}</a>{{/canwrite}}
+    </div>
+    {{#membersnote}}<p class="rb-rhelp"><i class="fa fa-circle-info" aria-hidden="true"></i> {{{membersnote}}}</p>{{/membersnote}}
+    {{#hasmemos}}
+    <ul class="rb-pb-list">
+        {{#memos}}
+        <li>
+            <a class="rb-pb-row rb-memo-row {{#unread}}is-unread{{/unread}}" href="{{url}}">
+                <span class="rb-tile-icon"><i class="fa {{icon}}" aria-hidden="true"></i></span>
+                <span class="rb-pb-main">
+                    <strong class="rb-pb-name">{{title}}</strong>
+                    <span class="rb-pb-meta">{{date}} · {{kindlabel}} · {{outlets}}</span>
+                </span>
+                <span class="rb-memo-state">
+                    {{#unread}}<span class="rb-pill rb-pill-red">{{#str}}memo_new, local_ruangbelajar{{/str}}</span>{{/unread}}
+                    {{#read}}<span class="rb-pill rb-pill-green"><i class="fa fa-check" aria-hidden="true"></i> {{#str}}memo_isread, local_ruangbelajar{{/str}}</span>{{/read}}
+                    {{#readcount}}<span class="rb-pill rb-pill-cream">{{readcount}}</span>{{/readcount}}
+                </span>
+                <i class="fa fa-chevron-right rb-tile-go" aria-hidden="true"></i>
+            </a>
+        </li>
+        {{/memos}}
+    </ul>
+    {{/hasmemos}}
+    {{^hasmemos}}<div class="rb-empty"><p>{{#str}}memo_none, local_ruangbelajar{{/str}}</p>{{#canwrite}}<a class="btn rb-btn-outline-navy rb-emptyaction" href="{{addurl}}"><i class="fa fa-pen" aria-hidden="true"></i> {{#str}}memo_add, local_ruangbelajar{{/str}}</a>{{/canwrite}}</div>{{/hasmemos}}
+    {{/listing}}
+
+    {{#adding}}
+    <a class="rb-back" href="{{listurl}}"><i class="fa fa-arrow-left" aria-hidden="true"></i> {{#str}}memo_title, local_ruangbelajar{{/str}}</a>
+    <div class="rb-manage-head">
+        <div>
+            <span class="rb-eyebrow">{{#str}}memo_eyebrow, local_ruangbelajar{{/str}}</span>
+            <h1 class="rb-title rb-display">{{#editing}}{{#str}}memo_edittitle, local_ruangbelajar{{/str}}{{/editing}}{{^editing}}{{#str}}memo_add, local_ruangbelajar{{/str}}{{/editing}}</h1>
+        </div>
+    </div>
+    <div class="rb-tpanel rb-memoform">{{{formhtml}}}</div>
+    {{/adding}}
+
+    {{#viewing}}
+    <a class="rb-back" href="{{listurl}}"><i class="fa fa-arrow-left" aria-hidden="true"></i> {{#str}}memo_title, local_ruangbelajar{{/str}}</a>
+    <article class="rb-tpanel rb-memo">
+        <span class="rb-eyebrow"><i class="fa {{icon}}" aria-hidden="true"></i> {{kindlabel}} · {{outlets}}</span>
+        <h1 class="rb-title rb-display">{{title}}</h1>
+        <p class="rb-pb-meta">{{date}}</p>
+        {{#istext}}<div class="rb-memo-body">{{{body}}}</div>{{/istext}}
+        {{#isimage}}<img class="rb-memo-image" src="{{fileurl}}" alt="{{title}}">{{/isimage}}
+        {{#ispdf}}
+        <p><a class="btn rb-btn-outline-navy" href="{{pdfurl}}"><i class="fa fa-file-pdf" aria-hidden="true"></i> {{#str}}memo_openpdf, local_ruangbelajar, {{filename}}{{/str}}</a></p>
+        {{/ispdf}}
+        {{#isfile}}<p><a class="btn rb-btn-outline-navy" href="{{fileurl}}"><i class="fa fa-paperclip" aria-hidden="true"></i> {{filename}}</a></p>{{/isfile}}
+
+        <div class="rb-memo-foot">
+            {{#canmark}}
+            <form method="post" action="{{action}}" data-rb-markread data-cmid="{{cmid}}">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <input type="hidden" name="markread" value="1">
+                <button type="submit" class="btn btn-primary"><i class="fa fa-check" aria-hidden="true"></i> {{#str}}memo_markread, local_ruangbelajar{{/str}}</button>
+            </form>
+            {{/canmark}}
+            {{#read}}<span class="rb-pill rb-pill-green"><i class="fa fa-check" aria-hidden="true"></i> {{#str}}memo_readat, local_ruangbelajar, {{readat}}{{/str}}</span>{{/read}}
+        </div>
+    </article>
+
+    {{#canwrite}}
+    <section class="rb-tpanel rb-accounts">
+        <div class="rb-pb-chead">
+            <h2 class="rb-tgroup-title"><i class="fa fa-eye" aria-hidden="true"></i> {{#str}}memo_recap, local_ruangbelajar{{/str}} · {{recapsummary}}</h2>
+            <span class="rb-memo-tools">
+                <a class="btn rb-actbtn" href="{{downloadurl}}"><i class="fa fa-file-excel" aria-hidden="true"></i> {{#str}}download_excel, local_ruangbelajar{{/str}}</a>
+                <a class="btn rb-actbtn" href="{{editurl}}"><i class="fa fa-pen" aria-hidden="true"></i> {{#str}}memo_edit, local_ruangbelajar{{/str}}</a>
+                <form method="post" action="{{action}}" class="rb-inlineform rb-memo-delete" data-rb-confirm="{{deleteconfirm}}" data-rb-confirm-title="{{#str}}memo_delete_title, local_ruangbelajar{{/str}}" data-rb-confirm-label="{{#str}}delete{{/str}}" data-rb-once>
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="delete" value="1">
+                    <button type="submit" class="btn rb-actbtn rb-actbtn-danger"><i class="fa fa-trash-can" aria-hidden="true"></i> {{#str}}delete{{/str}}</button>
+                </form>
+            </span>
+        </div>
+        {{#hasrecap}}
+        <div class="rb-rtable-wrap">
+            <table class="rb-rtable rb-accounttable">
+                <thead><tr>
+                    <th scope="col">{{#str}}col_name, local_ruangbelajar{{/str}}</th>
+                    <th scope="col">{{#str}}col_nik, local_ruangbelajar{{/str}}</th>
+                    <th scope="col">{{#str}}access_role, local_ruangbelajar{{/str}}</th>
+                    <th scope="col">{{#str}}access_outlets, local_ruangbelajar{{/str}}</th>
+                    <th scope="col">{{#str}}memo_col_read, local_ruangbelajar{{/str}}</th>
+                </tr></thead>
+                <tbody>
+                    {{#recap}}
+                    <tr>
+                        <th scope="row">{{name}}</th>
+                        <td><code class="rb-joinname">{{nik}}</code></td>
+                        <td>{{role}}</td>
+                        <td class="rb-wrap">{{outlets}}</td>
+                        <td>{{#read}}<span class="rb-pill rb-pill-green">{{timelabel}}</span>{{/read}}{{^read}}<span class="rb-pill rb-pill-amber">{{#str}}memo_notread, local_ruangbelajar{{/str}}</span>{{/read}}</td>
+                    </tr>
+                    {{/recap}}
+                </tbody>
+            </table>
+        </div>
+        {{/hasrecap}}
+        {{^hasrecap}}<p class="rb-subtitle">{{#str}}memo_noaudience, local_ruangbelajar{{/str}}</p>{{/hasrecap}}
+    </section>
+    {{/canwrite}}
+    {{/viewing}}
+</div>
+{{#js}}
+    // "Sudah saya baca" without reloading the page; deleting a memo asks first in a Moodle dialog.
+    require(['local_ruangbelajar/quick'], function(Quick) {
+        Quick.confirmForms();
+        Quick.memo();
+    });
+{{/js}}

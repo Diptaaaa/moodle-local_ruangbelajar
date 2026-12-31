@@ -1,0 +1,162 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ruangbelajar/index
+
+    Ruang Belajar home: hero greeting, summary cards, continue learning, category cards.
+
+    Example context (json):
+    {
+        "firstname": "Karyawan", "meta": "Melati · Kitchen Crew", "hasmeta": true, "mascoturl": "#",
+        "percent": 45, "ringdash": 56.6, "done": 9, "total": 20,
+        "pending": 2, "haspending": true, "hasdue": true, "duelabel": "Tenggat 2 hari",
+        "hascontinue": true,
+        "continue": {"name": "Cara Membuat Kaldu Bening", "playurl": "#", "thumb": "", "hasthumb": false,
+                     "type": "video", "icon": "fa-circle-play", "typelabel": "Video",
+                     "coursename": "Standar Resep", "coursepercent": 30},
+        "hascourses": true, "joinurl": "#",
+        "programs": [{"name": "Kitchen Crew",
+            "courses": [{"name": "Standar Resep dan Penyajian", "url": "#", "count": 6, "done": 3, "percent": 50, "hidden": false}]}]
+    }
+}}
+<div class="rb-home">
+    <section class="rb-hero">
+        <div class="rb-hero-inner">
+            <div class="rb-hero-text">
+                <span class="rb-eyebrow">{{#str}}pluginname, local_ruangbelajar{{/str}}</span>
+                <h1 class="rb-display rb-hero-title">{{#str}}greeting, local_ruangbelajar, {{firstname}}{{/str}}</h1>
+                {{#hasmeta}}<p class="rb-hero-meta">{{meta}}</p>{{/hasmeta}}
+            </div>
+            <img class="rb-hero-mascot" src="{{mascoturl}}" alt="" width="160" height="161">
+        </div>
+    </section>
+
+    <div class="rb-page rb-page-home">
+        <div class="rb-summary" role="list">
+            <div class="rb-summary-card" role="listitem">
+                <svg class="rb-ring" viewBox="0 0 48 48" aria-hidden="true">
+                    <circle cx="24" cy="24" r="20" class="rb-ring-track"/>
+                    <circle cx="24" cy="24" r="20" class="rb-ring-value" stroke-dasharray="{{ringdash}} 125.7"/>
+                </svg>
+                <div>
+                    <strong class="rb-summary-value">{{#str}}progresslabel, local_ruangbelajar, {{percent}}{{/str}}</strong>
+                    <span class="rb-summary-sub">{{#str}}progresssub, local_ruangbelajar{{/str}}</span>
+                </div>
+            </div>
+            <div class="rb-summary-card" role="listitem">
+                <span class="rb-summary-icon rb-summary-icon-red"><i class="fa fa-book-open" aria-hidden="true"></i></span>
+                <div>
+                    <strong class="rb-summary-value">{{#str}}donelabel, local_ruangbelajar, { "done": {{done}}, "total": {{total}} }{{/str}}</strong>
+                    <span class="rb-summary-sub">{{#str}}donesub, local_ruangbelajar{{/str}}</span>
+                </div>
+            </div>
+            <div class="rb-summary-card" role="listitem">
+                <span class="rb-summary-icon rb-summary-icon-gold"><i class="fa fa-clipboard-list" aria-hidden="true"></i></span>
+                <div>
+                    {{#haspending}}
+                        <strong class="rb-summary-value">{{#str}}pendinglabel, local_ruangbelajar, {{pending}}{{/str}}</strong>
+                        {{#hasdue}}<span class="rb-pill rb-pill-amber">{{duelabel}}</span>{{/hasdue}}
+                        {{^hasdue}}<span class="rb-summary-sub">{{#str}}pendingsub, local_ruangbelajar{{/str}}</span>{{/hasdue}}
+                    {{/haspending}}
+                    {{^haspending}}
+                        <strong class="rb-summary-value">{{#str}}nopending, local_ruangbelajar{{/str}}</strong>
+                        <span class="rb-summary-sub">{{#str}}nopendingsub, local_ruangbelajar{{/str}}</span>
+                    {{/haspending}}
+                </div>
+            </div>
+        </div>
+
+        {{#memounread}}
+        <a class="rb-memo-banner" href="{{memourl}}">
+            <i class="fa fa-bullhorn" aria-hidden="true"></i>
+            <span><strong>{{memobanner}}</strong> {{#str}}memo_banner_cta, local_ruangbelajar{{/str}}</span>
+            <i class="fa fa-chevron-right rb-tile-go" aria-hidden="true"></i>
+        </a>
+        {{/memounread}}
+
+        {{#hascontinue}}
+        {{#continue}}
+        <a class="rb-continue" href="{{playurl}}">
+            <div class="rb-continue-thumb rb-thumb-{{type}}">
+                {{#hasthumb}}<img src="{{thumb}}" alt="" loading="lazy">{{/hasthumb}}
+                {{^hasthumb}}<i class="fa {{icon}}" aria-hidden="true"></i>{{/hasthumb}}
+                {{#hasthumb}}<span class="rb-play"><i class="fa fa-play" aria-hidden="true"></i></span>{{/hasthumb}}
+            </div>
+            <div class="rb-continue-body">
+                <div class="rb-continue-top">
+                    <span class="rb-eyebrow">{{#str}}continueeyebrow, local_ruangbelajar{{/str}}</span>
+                    <span class="rb-pill rb-pill-cream">{{coursename}}</span>
+                </div>
+                <h2 class="rb-continue-title">{{name}}</h2>
+                <div class="rb-progress-label"><span>{{#str}}coursepercent, local_ruangbelajar{{/str}}</span><span>{{coursepercent}}%</span></div>
+                <div class="rb-progress"><span style="width: {{coursepercent}}%"></span></div>
+                <span class="btn btn-primary rb-continue-btn">{{#str}}continuebtn, local_ruangbelajar{{/str}}</span>
+            </div>
+        </a>
+        {{/continue}}
+        {{/hascontinue}}
+
+        <div class="rb-section-head rb-section-head-join">
+            <div>
+                <h2 class="rb-display rb-h2">{{#str}}categoriestitle, local_ruangbelajar{{/str}}</h2>
+                <p class="rb-subtitle">{{#str}}indexsubtitle, local_ruangbelajar{{/str}}</p>
+            </div>
+            <a class="btn rb-btn-outline-navy rb-joinbtn" href="{{joinurl}}"><i class="fa fa-right-to-bracket" aria-hidden="true"></i> {{#str}}join_title, local_ruangbelajar{{/str}}</a>
+        </div>
+
+        {{#hascourses}}
+        {{#programs}}
+        <details class="rb-progcard" {{#open}}open{{/open}}>
+            <summary>
+                <span class="rb-progcard-body">
+                    <span class="rb-brandpill rb-brandpill-{{brand}}">{{brandname}}</span>
+                    <strong class="rb-progcard-name">{{name}}</strong>
+                    {{#desc}}<span class="rb-progcard-desc">{{desc}}</span>{{/desc}}
+                    <span class="rb-progress"><span style="width: {{percent}}%"></span></span>
+                    <span class="rb-progcard-count">{{#str}}program_classesdone, local_ruangbelajar, { "done": {{classesdone}}, "total": {{classestotal}} }{{/str}}</span>
+                </span>
+                <i class="fa fa-chevron-down" aria-hidden="true"></i>
+            </summary>
+        <div class="rb-grid rb-grid-categories">
+            {{#courses}}
+            <a class="rb-catcard" href="{{url}}">
+                <span class="rb-caticon"><i class="fa fa-bowl-food" aria-hidden="true"></i></span>
+                <div class="rb-catcard-body">
+                    <div class="rb-catcard-top">
+                        <span class="rb-pill rb-pill-cream">{{#str}}modules, local_ruangbelajar, {{count}}{{/str}}</span>
+                        <span class="rb-catcard-count">{{#str}}categoryprogress, local_ruangbelajar, { "done": {{done}}, "total": {{count}} }{{/str}}</span>
+                    </div>
+                    <h3 class="rb-catname"><code class="rb-catcode">{{code}}</code> {{name}}</h3>
+                    {{#hidden}}<span class="rb-pill rb-pill-muted">{{#str}}hidden, local_ruangbelajar{{/str}}</span>{{/hidden}}
+                    <div class="rb-progress"><span style="width: {{percent}}%"></span></div>
+                    <span class="rb-catlink">{{#str}}openmaterials, local_ruangbelajar{{/str}} <i class="fa fa-arrow-right" aria-hidden="true"></i></span>
+                </div>
+            </a>
+            {{/courses}}
+        </div>
+        </details>
+        {{/programs}}
+        {{/hascourses}}
+        {{^hascourses}}
+        <div class="rb-empty">
+            <img src="{{mascoturl}}" alt="" width="120" height="121">
+            <p>{{#str}}nocourses, local_ruangbelajar{{/str}}</p>
+            <a class="btn btn-primary" href="{{joinurl}}"><i class="fa fa-right-to-bracket" aria-hidden="true"></i> {{#str}}join_title, local_ruangbelajar{{/str}}</a>
+        </div>
+        {{/hascourses}}
+    </div>
+</div>

@@ -1,0 +1,66 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ruangbelajar/progressboard_charts
+
+    "Pantau Progres": two compact cards, materials completed per week and progress per program (or class).
+    Plain HTML and CSS, no chart library.
+
+    Example context (json):
+    {
+        "weeks": [{"label": "28 Nov", "tip": "Minggu 28 Nov: 11 materi", "count": 11, "height": 34, "current": false},
+                  {"label": "Minggu ini", "tip": "Minggu 5 Des: 32 materi", "count": 32, "height": 100, "current": true}],
+        "hasweekly": true, "weeklysub": "Minggu ini 32 · minggu lalu 11",
+        "breakdowntitle": "Progres per program",
+        "groups": [{"name": "Kitchen Crew", "meta": "5 karyawan", "hasbar": true, "percent": 33, "tone": "amber", "note": ""}]
+    }
+}}
+<div class="rb-pd-charts">
+    <section class="rb-pd-card" aria-labelledby="rb-pb-weekly">
+        <h2 class="rb-pd-h3" id="rb-pb-weekly">{{#str}}board_chart_weekly, local_ruangbelajar{{/str}}</h2>
+        <p class="rb-pd-sub">{{weeklysub}}</p>
+        {{#hasweekly}}
+        <ul class="rb-pd-cols">
+            {{#weeks}}
+            <li class="{{#current}}is-current{{/current}}" tabindex="0" aria-label="{{tip}}">
+                <span class="rb-pd-colval" aria-hidden="true">{{#count}}{{count}}{{/count}}</span>
+                <span class="rb-pd-colbar" style="height: calc({{height}}% - {{height}} * .42px)"></span>
+                <span class="rb-pd-collabel" aria-hidden="true">{{label}}</span>
+            </li>
+            {{/weeks}}
+        </ul>
+        {{/hasweekly}}
+        {{^hasweekly}}<p class="rb-pd-empty">{{#str}}board_chart_weeklyempty, local_ruangbelajar{{/str}}</p>{{/hasweekly}}
+    </section>
+
+    <section class="rb-pd-card" aria-labelledby="rb-pb-breakdown">
+        <h2 class="rb-pd-h3" id="rb-pb-breakdown">{{breakdowntitle}}</h2>
+        <p class="rb-pd-sub">{{#str}}board_chart_breakdownsub, local_ruangbelajar{{/str}}</p>
+        <ul class="rb-pd-meters">
+            {{#groups}}
+            <li>
+                <span class="rb-pd-mname">{{name}}{{#meta}} <small>{{meta}}</small>{{/meta}}</span>
+                {{#hasbar}}
+                <span class="rb-pb-bar rb-pb-bar-sm rb-pb-{{tone}}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{percent}}" aria-label="{{name}}"><span style="width: {{percent}}%"></span></span>
+                <b class="rb-pd-mval">{{percent}}%</b>
+                {{/hasbar}}
+                {{^hasbar}}<i class="rb-pd-mnote">{{note}}</i>{{/hasbar}}
+            </li>
+            {{/groups}}
+        </ul>
+    </section>
+</div>

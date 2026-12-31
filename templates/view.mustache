@@ -1,0 +1,245 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ruangbelajar/view
+
+    Video player, PDF reader or link page of one material, with "Tandai selesai" and the category's materials list.
+
+    Example context (json):
+    {
+        "cmid": 11, "name": "Mencuci Tangan dengan Benar", "type": "video", "typelabel": "Video",
+        "typeicon": "fa-circle-play", "kind": "youtube", "isyoutube": true, "isvideo": true,
+        "embedurl": "https://www.youtube-nocookie.com/embed/abcdefghijk", "meta": "Video YouTube",
+        "position": "Materi 1 dari 6", "description": "<p>Langkah mencuci tangan.</p>", "hasdescription": true,
+        "haskeypoints": true, "keypoints": [{"text": "Basahi tangan"}], "canmark": true, "done": false,
+        "materials": [{"name": "Mencuci Tangan", "url": "#", "icon": "fa-circle-play", "type": "video",
+                       "done": false, "current": true, "cmid": 11}],
+        "next": {"name": "Membersihkan Dapur", "url": "#"}, "prev": null,
+        "indexurl": "#", "courseurl": "#", "coursename": "Keamanan Pangan"
+    }
+}}
+<div class="rb-page rb-player" data-region="rb-player" data-cmid="{{cmid}}" data-done="{{#done}}1{{/done}}{{^done}}0{{/done}}"
+     data-str-markdone="{{#str}}player_markdone, local_ruangbelajar{{/str}}"
+     data-str-isdone="{{#str}}player_isdone, local_ruangbelajar{{/str}}"
+     data-str-marked="{{#str}}player_marked, local_ruangbelajar{{/str}}"
+     data-str-unmarked="{{#str}}player_unmarked, local_ruangbelajar{{/str}}"
+     data-str-error="{{#str}}player_error, local_ruangbelajar{{/str}}">
+
+    <nav class="rb-crumbs" aria-label="{{#str}}breadcrumb, local_ruangbelajar{{/str}}">
+        <a href="{{indexurl}}">{{#str}}pluginname, local_ruangbelajar{{/str}}</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{courseurl}}">{{coursename}}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{typelabel}}</span>
+    </nav>
+
+    <div class="rb-player-grid">
+        <div class="rb-player-main">
+            {{#isyoutube}}
+            <div class="rb-video" data-region="rb-videobox" {{#wmon}}data-wm-badge{{/wmon}}>
+                <iframe src="{{embedurl}}" title="{{name}}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; encrypted-media; gyroscope{{^wmon}}; picture-in-picture; fullscreen{{/wmon}}" {{^wmon}}allowfullscreen{{/wmon}}></iframe>
+                {{#wmon}}<button type="button" class="rb-video-fs" data-action="rb-videofs" title="{{#str}}reader_fullscreen, local_ruangbelajar{{/str}}" aria-label="{{#str}}reader_fullscreen, local_ruangbelajar{{/str}}"><i class="fa fa-expand" aria-hidden="true"></i></button>{{/wmon}}
+            </div>
+            {{/isyoutube}}
+            {{#isdrive}}
+            <div class="rb-video rb-video-drive" data-region="rb-videobox" {{#wmon}}data-wm-badge{{/wmon}}>
+                <iframe src="{{embedurl}}" title="{{name}}" loading="lazy" allow="autoplay"></iframe>
+                {{! Covers Google Drive's "open in a new window" button, so the file is watched here, with the watermark. }}
+                <span class="rb-drive-cover" aria-hidden="true"></span>
+                {{#wmon}}<button type="button" class="rb-video-fs" data-action="rb-videofs" title="{{#str}}reader_fullscreen, local_ruangbelajar{{/str}}" aria-label="{{#str}}reader_fullscreen, local_ruangbelajar{{/str}}"><i class="fa fa-expand" aria-hidden="true"></i></button>{{/wmon}}
+            </div>
+            {{/isdrive}}
+            {{#isvideofile}}
+            <div class="rb-video" data-region="rb-videobox" {{#wmon}}data-wm-badge{{/wmon}}>
+                <video controls preload="metadata" playsinline controlslist="nodownload{{#wmon}} nofullscreen{{/wmon}} noremoteplayback" disablepictureinpicture>
+                    <source src="{{fileurl}}" type="{{mimetype}}">
+                    {{#candownload}}<a href="{{downloadurl}}">{{filename}}</a>{{/candownload}}
+                </video>
+                {{#wmon}}<button type="button" class="rb-video-fs" data-action="rb-videofs" title="{{#str}}reader_fullscreen, local_ruangbelajar{{/str}}" aria-label="{{#str}}reader_fullscreen, local_ruangbelajar{{/str}}"><i class="fa fa-expand" aria-hidden="true"></i></button>{{/wmon}}
+            </div>
+            {{/isvideofile}}
+            {{#ispdf}}
+            <div class="rb-reader" data-region="rb-reader"
+                 data-str-pageof="{{#str}}reader_pageof, local_ruangbelajar, { "current": "__C__", "total": "__T__" }{{/str}}"
+                 data-str-pages="{{#str}}reader_pages, local_ruangbelajar, __N__{{/str}}"
+                 data-str-page="{{#str}}reader_page, local_ruangbelajar{{/str}}"
+                 data-str-rotate="{{#str}}reader_rotate, local_ruangbelajar{{/str}}">
+                <div class="rb-reader-toolbar" role="toolbar" aria-label="{{#str}}reader_toolbar, local_ruangbelajar{{/str}}">
+                    <button type="button" class="rb-tool rb-tool-thumbs" data-action="thumbs" aria-pressed="true"
+                            title="{{#str}}reader_thumbs, local_ruangbelajar{{/str}}" aria-label="{{#str}}reader_thumbs, local_ruangbelajar{{/str}}">
+                        <i class="fa fa-table-columns" aria-hidden="true"></i>
+                    </button>
+                    <span class="rb-tool-sep rb-tool-thumbs" aria-hidden="true"></span>
+                    <button type="button" class="rb-tool" data-action="prev" title="{{#str}}reader_prev, local_ruangbelajar{{/str}}" aria-label="{{#str}}reader_prev, local_ruangbelajar{{/str}}" disabled>
+                        <i class="fa fa-chevron-up" aria-hidden="true"></i>
+                    </button>
+                    <span class="rb-reader-pageno">
+                        <label class="visually-hidden" for="rb-pageinput-{{cmid}}">{{#str}}reader_page, local_ruangbelajar{{/str}}</label>
+                        <input type="number" id="rb-pageinput-{{cmid}}" class="rb-pageinput" data-action="page" min="1" value="1" inputmode="numeric">
+                        <span>/ <span data-region="pagecount">&hellip;</span></span>
+                    </span>
+                    <button type="button" class="rb-tool" data-action="next" title="{{#str}}reader_next, local_ruangbelajar{{/str}}" aria-label="{{#str}}reader_next, local_ruangbelajar{{/str}}" disabled>
+                        <i class="fa fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+                    <span class="rb-tool-sep rb-tool-zoom" aria-hidden="true"></span>
+                    <button type="button" class="rb-tool rb-tool-zoom" data-action="zoomout" title="{{#str}}reader_zoomout, local_ruangbelajar{{/str}}" aria-label="{{#str}}reader_zoomout, local_ruangbelajar{{/str}}">
+                        <i class="fa fa-minus" aria-hidden="true"></i>
+                    </button>
+                    <span class="rb-reader-zoom rb-tool-zoom" data-region="zoom" aria-live="polite">100%</span>
+                    <button type="button" class="rb-tool rb-tool-zoom" data-action="zoomin" title="{{#str}}reader_zoomin, local_ruangbelajar{{/str}}" aria-label="{{#str}}reader_zoomin, local_ruangbelajar{{/str}}">
+                        <i class="fa fa-plus" aria-hidden="true"></i>
+                    </button>
+                    <span class="rb-tool-grow" aria-hidden="true"></span>
+                    <button type="button" class="rb-tool rb-tool-text rb-tool-fullscreen" data-action="fullscreen" title="{{#str}}reader_fullscreen, local_ruangbelajar{{/str}}">
+                        <i class="fa fa-expand" aria-hidden="true"></i> <span class="rb-tool-label">{{#str}}reader_fullscreen, local_ruangbelajar{{/str}}</span>
+                    </button>
+                    {{#candownload}}
+                    <a class="rb-tool rb-tool-text rb-tool-download" href="{{downloadurl}}" title="{{#str}}reader_download, local_ruangbelajar{{/str}}">
+                        <i class="fa fa-download" aria-hidden="true"></i> <span class="rb-tool-label">{{#str}}reader_download, local_ruangbelajar{{/str}}</span>
+                    </a>
+                    {{/candownload}}
+                    {{#secret}}<span class="rb-secret-tag"><i class="fa fa-lock" aria-hidden="true"></i> <span class="rb-tool-label">{{#str}}secret_label, local_ruangbelajar{{/str}}</span></span>{{/secret}}
+                </div>
+                {{#canmark}}
+                {{! Phone full screen: on the last page this replaces the "Selesai membaca?" card (local_ruangbelajar/reader). }}
+                <button type="button" class="btn rb-mark rb-reader-fsdone {{#done}}is-done{{/done}}" data-action="rb-mark" aria-pressed="{{#done}}true{{/done}}{{^done}}false{{/done}}">
+                    <i class="fa {{#done}}fa-circle-check{{/done}}{{^done}}fa-check{{/done}}" aria-hidden="true"></i>
+                    <span>{{#done}}{{#str}}player_isdone, local_ruangbelajar{{/str}}{{/done}}{{^done}}{{#str}}player_markdone, local_ruangbelajar{{/str}}{{/done}}</span>
+                </button>
+                {{/canmark}}
+                <div class="rb-reader-body">
+                    <div class="rb-reader-thumbs" data-region="thumbs" aria-label="{{#str}}reader_thumbs, local_ruangbelajar{{/str}}"></div>
+                    <div class="rb-reader-pages" data-region="pages" tabindex="0" aria-label="{{name}}">
+                        <div class="rb-reader-status" data-region="status">
+                            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                            {{#str}}reader_loading, local_ruangbelajar{{/str}}
+                        </div>
+                        <div class="rb-reader-failed d-none" data-region="failed">
+                            <i class="fa fa-file-pdf" aria-hidden="true"></i>
+                            <p>{{#str}}reader_failed, local_ruangbelajar{{/str}}</p>
+                            {{#candownload}}<a class="btn btn-primary" href="{{fileurl}}" target="_blank" rel="noopener">{{#str}}reader_openfile, local_ruangbelajar{{/str}}</a>{{/candownload}}
+                        </div>
+                        {{#canmark}}
+                        <div class="rb-reader-end d-none" data-region="end">
+                            <p>{{#str}}reader_end, local_ruangbelajar{{/str}}</p>
+                            <button type="button" class="btn rb-mark {{#done}}is-done{{/done}}" data-action="rb-mark" aria-pressed="{{#done}}true{{/done}}{{^done}}false{{/done}}">
+                                <i class="fa {{#done}}fa-circle-check{{/done}}{{^done}}fa-check{{/done}}" aria-hidden="true"></i>
+                                <span>{{#done}}{{#str}}player_isdone, local_ruangbelajar{{/str}}{{/done}}{{^done}}{{#str}}player_markdone, local_ruangbelajar{{/str}}{{/done}}</span>
+                            </button>
+                        </div>
+                        {{/canmark}}
+                    </div>
+                </div>
+            </div>
+            {{/ispdf}}
+            {{#islink}}
+            <div class="rb-linkcard">
+                <span class="rb-linkcard-icon"><i class="fa fa-link" aria-hidden="true"></i></span>
+                <div class="rb-linkcard-body">
+                    <span class="rb-linkcard-host">{{linkhost}}</span>
+                    <span class="rb-linkcard-hint">{{#str}}link_hint, local_ruangbelajar{{/str}}</span>
+                </div>
+                <a class="btn btn-primary rb-linkcard-btn" href="{{linkurl}}" target="_blank" rel="noopener">
+                    {{#str}}link_open, local_ruangbelajar{{/str}} <i class="fa fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+            </div>
+            {{/islink}}
+
+            <div class="rb-player-head">
+                <div class="rb-player-head-main">
+                    <span class="rb-player-type rb-type-{{type}}"><i class="fa {{typeicon}}" aria-hidden="true"></i> {{typelabel}}</span>
+                    {{#secret}}<span class="rb-player-type rb-player-secret"><i class="fa fa-lock" aria-hidden="true"></i> {{#str}}secret_label, local_ruangbelajar{{/str}}</span>{{/secret}}
+                    <h1 class="rb-player-title">{{name}}</h1>
+                    <p class="rb-player-meta">{{meta}}{{#ispdf}}<span data-region="pagemeta"></span>{{/ispdf}} &middot; {{position}}</p>
+                    {{#secret}}<p class="rb-secret-note"><i class="fa fa-lock" aria-hidden="true"></i> {{#str}}shield_note, local_ruangbelajar{{/str}}</p>{{/secret}}
+                </div>
+                <span class="rb-pill rb-pill-green rb-player-donepill {{^done}}d-none{{/done}}" data-region="donepill">
+                    <i class="fa fa-check" aria-hidden="true"></i> {{#str}}status_done, local_ruangbelajar{{/str}}
+                </span>
+            </div>
+
+            {{#hasdescription}}
+            <div class="rb-player-desc">{{{description}}}</div>
+            {{/hasdescription}}
+
+            {{#haskeypoints}}
+            <details class="rb-keypoints" open data-region="keypoints">
+                <summary><i class="fa fa-lightbulb" aria-hidden="true"></i> {{#str}}player_keypoints, local_ruangbelajar{{/str}}</summary>
+                <ul>
+                    {{#keypoints}}<li>{{text}}</li>{{/keypoints}}
+                </ul>
+            </details>
+            {{/haskeypoints}}
+
+            <div class="rb-player-actions" data-region="actions">
+                {{#canmark}}
+                <button type="button" class="btn rb-mark {{#done}}is-done{{/done}}" data-action="rb-mark" aria-pressed="{{#done}}true{{/done}}{{^done}}false{{/done}}">
+                    <i class="fa {{#done}}fa-circle-check{{/done}}{{^done}}fa-check{{/done}}" aria-hidden="true"></i>
+                    <span>{{#done}}{{#str}}player_isdone, local_ruangbelajar{{/str}}{{/done}}{{^done}}{{#str}}player_markdone, local_ruangbelajar{{/str}}{{/done}}</span>
+                </button>
+                {{/canmark}}
+                {{#autocompletion}}
+                <span class="rb-player-autonote"><i class="fa fa-circle-info" aria-hidden="true"></i> {{#str}}player_autocompletion, local_ruangbelajar{{/str}}</span>
+                {{/autocompletion}}
+                <span class="rb-tool-grow" aria-hidden="true"></span>
+                {{#prev}}
+                <a class="btn rb-btn-ghost" href="{{url}}" title="{{name}}"><i class="fa fa-arrow-left" aria-hidden="true"></i> {{#str}}player_prev, local_ruangbelajar{{/str}}</a>
+                {{/prev}}
+                {{#next}}
+                <a class="btn rb-btn-navy" href="{{url}}" title="{{name}}">{{#str}}player_next, local_ruangbelajar{{/str}} <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                {{/next}}
+                {{^next}}
+                <a class="btn rb-btn-navy" href="{{courseurl}}">{{#str}}player_backtocourse, local_ruangbelajar{{/str}} <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                {{/next}}
+            </div>
+        </div>
+
+        <aside class="rb-player-side">
+            <div class="rb-side-card">
+                <h2 class="rb-side-title">{{#str}}player_materials, local_ruangbelajar{{/str}}</h2>
+                <ol class="rb-side-list">
+                    {{#materials}}
+                    <li>
+                        <a class="rb-side-item {{#current}}is-current{{/current}}" href="{{url}}" {{#current}}aria-current="page"{{/current}} data-cmid="{{cmid}}">
+                            <i class="fa {{icon}} rb-type-{{type}} rb-side-icon" aria-hidden="true"></i>
+                            <span class="rb-side-name">{{name}}</span>
+                            <span class="rb-side-check {{^done}}d-none{{/done}}" data-region="sidecheck">
+                                <i class="fa fa-circle-check" aria-hidden="true"></i><span class="visually-hidden">{{#str}}status_done, local_ruangbelajar{{/str}}</span>
+                            </span>
+                        </a>
+                    </li>
+                    {{/materials}}
+                </ol>
+            </div>
+        </aside>
+    </div>
+
+    {{#canmark}}
+    {{^ispdf}}
+    <div class="rb-bottombar" data-region="bottombar">
+        <button type="button" class="btn rb-mark {{#done}}is-done{{/done}}" data-action="rb-mark" aria-pressed="{{#done}}true{{/done}}{{^done}}false{{/done}}">
+            <i class="fa {{#done}}fa-circle-check{{/done}}{{^done}}fa-check{{/done}}" aria-hidden="true"></i>
+            <span>{{#done}}{{#str}}player_isdone, local_ruangbelajar{{/str}}{{/done}}{{^done}}{{#str}}player_markdone, local_ruangbelajar{{/str}}{{/done}}</span>
+        </button>
+        {{#next}}
+        <a class="btn rb-btn-navy rb-bottombar-next" href="{{url}}" aria-label="{{#str}}player_next, local_ruangbelajar{{/str}}: {{name}}"><i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+        {{/next}}
+    </div>
+    {{/ispdf}}
+    {{/canmark}}
+</div>

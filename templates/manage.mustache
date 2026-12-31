@@ -1,0 +1,169 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ruangbelajar/manage
+
+    "Kelola Materi": materials of one category with add / edit / show-hide / reorder / delete.
+
+    Example context (json):
+    {
+        "coursename": "Standar Resep", "courseurl": "#", "indexurl": "#", "moodleurl": "#",
+        "hasrows": true, "count": 1, "learners": 25, "ordering": false,
+        "rows": [{"cmid": 5, "name": "Cara Membuat Kaldu", "section": "Video", "type": "video", "typelabel": "Video",
+                  "icon": "fa-circle-play", "visible": true, "tracked": true, "donecount": "18/25 karyawan",
+                  "viewurl": "#", "editurl": "#", "toggleurl": "#", "upurl": "#", "downurl": "#", "canup": false, "candown": true, "sectionnum": 1, "deleteurl": "#",
+                  "extra": [], "hasextra": false}],
+        "types": [{"type": "video", "label": "Video YouTube", "desc": "Link video YouTube", "icon": "fa-circle-play", "url": "#"}]
+    }
+}}
+<div class="rb-page rb-managepage {{#ordering}}is-ordering{{/ordering}}" data-region="rb-manage">
+    <a class="rb-back" href="{{courseurl}}"><i class="fa fa-arrow-left" aria-hidden="true"></i> {{#str}}manage_backcourse, local_ruangbelajar{{/str}}</a>
+
+    <div class="rb-manage-head">
+        <div>
+            <span class="rb-eyebrow">{{#str}}manage_title, local_ruangbelajar{{/str}}</span>
+            <h1 class="rb-title rb-display">{{coursename}}</h1>
+            <p class="rb-subtitle">{{#str}}manage_summary, local_ruangbelajar, { "count": {{count}}, "learners": {{learners}} }{{/str}} · {{#str}}manage_brand, local_ruangbelajar, {{brandname}}{{/str}}</p>
+        </div>
+        <div class="rb-manage-tools">
+            <button type="button" class="btn btn-primary rb-manage-add" data-action="rb-add">
+                <i class="fa fa-plus" aria-hidden="true"></i> {{#str}}manage_add, local_ruangbelajar{{/str}}
+            </button>
+            <button type="button" class="btn rb-btn-outline-navy" data-action="rb-order" aria-pressed="{{#ordering}}true{{/ordering}}{{^ordering}}false{{/ordering}}">
+                <i class="fa fa-arrow-down-up-across-line" aria-hidden="true"></i> <span>{{#str}}manage_order, local_ruangbelajar{{/str}}</span>
+            </button>
+            <a class="btn rb-btn-ghost-sm" href="{{courseurl}}"><i class="fa fa-eye" aria-hidden="true"></i> {{#str}}manage_preview, local_ruangbelajar{{/str}}</a>
+        </div>
+    </div>
+
+    <p class="rb-order-hint" role="status">{{#str}}manage_orderhint, local_ruangbelajar{{/str}}</p>
+
+    {{#haswrongmembers}}
+    <section class="rb-wrongbrand" role="alert" aria-labelledby="rb-wrongbrand-title">
+        <h2 id="rb-wrongbrand-title"><i class="fa fa-triangle-exclamation" aria-hidden="true"></i> {{#str}}brand_wrong_title, local_ruangbelajar{{/str}}</h2>
+        <ul>
+            {{#wrongmembers}}<li><strong>{{branch}}</strong> ({{count}}): {{names}}</li>{{/wrongmembers}}
+        </ul>
+        <p>{{#str}}brand_wrong_help, local_ruangbelajar{{/str}}</p>
+        <form method="post" action="{{action}}" data-rb-once data-rb-confirm="{{#str}}brand_wrong_confirm, local_ruangbelajar{{/str}}" data-rb-confirm-title="{{#str}}brand_wrong_title, local_ruangbelajar{{/str}}" data-rb-confirm-label="{{#str}}brand_wrong_remove, local_ruangbelajar{{/str}}">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <button type="submit" name="removewrong" value="1" class="btn btn-primary">{{#str}}brand_wrong_remove, local_ruangbelajar{{/str}}</button>
+        </form>
+    </section>
+    {{/haswrongmembers}}
+
+    {{#hasrows}}
+    <div class="rb-mtable" role="table" aria-label="{{#str}}manage_title, local_ruangbelajar{{/str}}">
+        <div class="rb-mrow rb-mhead" role="row">
+            <span class="rb-mcol-order" role="columnheader"><span class="visually-hidden">{{#str}}manage_order, local_ruangbelajar{{/str}}</span></span>
+            <span class="rb-mcol-type" role="columnheader">{{#str}}manage_col_type, local_ruangbelajar{{/str}}</span>
+            <span class="rb-mcol-name" role="columnheader">{{#str}}manage_col_title, local_ruangbelajar{{/str}}</span>
+            <span class="rb-mcol-status" role="columnheader">{{#str}}manage_col_status, local_ruangbelajar{{/str}}</span>
+            <span class="rb-mcol-done" role="columnheader">{{#str}}manage_col_done, local_ruangbelajar{{/str}}</span>
+            <span class="rb-mcol-actions" role="columnheader">{{#str}}manage_col_actions, local_ruangbelajar{{/str}}</span>
+        </div>
+        {{#rows}}
+        <div class="rb-mrow {{^visible}}is-hidden{{/visible}}" role="row" data-cmid="{{cmid}}" data-section="{{sectionnum}}">
+            <span class="rb-mcol-order" role="cell">
+                <a class="rb-iconbtn {{^canup}}is-disabled{{/canup}}" href="{{upurl}}" data-rb-move="up" {{^canup}}aria-disabled="true" tabindex="-1"{{/canup}} title="{{#str}}manage_up, local_ruangbelajar{{/str}}" aria-label="{{#str}}manage_up, local_ruangbelajar{{/str}}: {{name}}"><i class="fa fa-arrow-up" aria-hidden="true"></i></a>
+                <a class="rb-iconbtn {{^candown}}is-disabled{{/candown}}" href="{{downurl}}" data-rb-move="down" {{^candown}}aria-disabled="true" tabindex="-1"{{/candown}} title="{{#str}}manage_down, local_ruangbelajar{{/str}}" aria-label="{{#str}}manage_down, local_ruangbelajar{{/str}}: {{name}}"><i class="fa fa-arrow-down" aria-hidden="true"></i></a>
+            </span>
+            <span class="rb-mcol-type" role="cell"><span class="rb-typetag rb-typetag-{{type}}" title="{{typelabel}}"><i class="fa {{icon}}" aria-hidden="true"></i> <span class="rb-typetag-text">{{typelabel}}</span></span></span>
+            <span class="rb-mcol-name" role="cell">
+                <a class="rb-mname" href="{{editurl}}">{{name}}</a>{{#secret}} <span class="rb-secret-badge"><i class="fa fa-lock" aria-hidden="true"></i> {{#str}}secret_label, local_ruangbelajar{{/str}}</span>{{/secret}}{{#exam}} <span class="rb-exam-badge"><i class="fa fa-shield-halved" aria-hidden="true"></i> {{#str}}exam_mode_label, local_ruangbelajar{{/str}}</span>{{/exam}}
+                <span class="rb-msection">{{{section}}}</span>
+            </span>
+            <span class="rb-mcol-status" role="cell">
+                <a class="rb-toggle {{#visible}}is-on{{/visible}}" href="{{toggleurl}}" data-rb-toggle role="switch" aria-checked="{{#visible}}true{{/visible}}{{^visible}}false{{/visible}}"
+                   title="{{#visible}}{{#str}}manage_hide, local_ruangbelajar{{/str}}{{/visible}}{{^visible}}{{#str}}manage_show, local_ruangbelajar{{/str}}{{/visible}}">
+                    <span class="rb-toggle-track" aria-hidden="true"><span class="rb-toggle-knob"></span></span>
+                    <span class="rb-toggle-label">{{#visible}}{{#str}}manage_visible, local_ruangbelajar{{/str}}{{/visible}}{{^visible}}{{#str}}hidden, local_ruangbelajar{{/str}}{{/visible}}</span>
+                </a>
+            </span>
+            <span class="rb-mcol-done" role="cell"><span class="{{^tracked}}rb-muted{{/tracked}}">{{donecount}}</span></span>
+            <span class="rb-mcol-actions" role="cell">
+                {{#viewurl}}<a class="rb-iconbtn" href="{{viewurl}}" title="{{#str}}manage_view, local_ruangbelajar{{/str}}" aria-label="{{#str}}manage_view, local_ruangbelajar{{/str}}: {{name}}"><i class="fa fa-eye" aria-hidden="true"></i></a>{{/viewurl}}
+                <a class="rb-iconbtn" href="{{editurl}}" title="{{#str}}manage_edit, local_ruangbelajar{{/str}}" aria-label="{{#str}}manage_edit, local_ruangbelajar{{/str}}: {{name}}"><i class="fa fa-pen" aria-hidden="true"></i></a>
+                {{#extra}}<a class="rb-iconbtn" href="{{url}}" title="{{label}}" aria-label="{{label}}: {{name}}"><i class="fa {{icon}}" aria-hidden="true"></i></a>{{/extra}}
+                <a class="rb-iconbtn rb-iconbtn-danger" href="{{deleteurl}}" title="{{#str}}manage_delete, local_ruangbelajar{{/str}}" aria-label="{{#str}}manage_delete, local_ruangbelajar{{/str}}: {{name}}"><i class="fa fa-trash-can" aria-hidden="true"></i></a>
+            </span>
+        </div>
+        {{/rows}}
+    </div>
+    {{/hasrows}}
+    {{^hasrows}}
+    <div class="rb-empty">
+        <p>{{#str}}nomaterials, local_ruangbelajar{{/str}}</p>
+        <button type="button" class="btn btn-primary" data-action="rb-add"><i class="fa fa-plus" aria-hidden="true"></i> {{#str}}manage_add, local_ruangbelajar{{/str}}</button>
+    </div>
+    {{/hasrows}}
+
+    <p class="rb-manage-foot"><a href="{{moodleurl}}">{{#str}}manage_moodlepage, local_ruangbelajar{{/str}}</a></p>
+
+    <button type="button" class="rb-fab" data-action="rb-add" aria-label="{{#str}}manage_add, local_ruangbelajar{{/str}}"><i class="fa fa-plus" aria-hidden="true"></i></button>
+
+    <dialog class="rb-dialog" data-region="rb-add-dialog" aria-labelledby="rb-add-title">
+        <div class="rb-dialog-head">
+            <h2 id="rb-add-title">{{#str}}manage_add, local_ruangbelajar{{/str}}</h2>
+            <button type="button" class="rb-iconbtn" data-action="rb-close" aria-label="{{#str}}closebuttontitle{{/str}}"><i class="fa fa-xmark" aria-hidden="true"></i></button>
+        </div>
+        <p class="rb-subtitle">{{#str}}manage_choosetype, local_ruangbelajar{{/str}}</p>
+        <div class="rb-typegrid">
+            {{#types}}
+            <a class="rb-typetile" href="{{url}}">
+                <span class="rb-typetile-icon rb-thumb-{{type}}"><i class="fa {{icon}}" aria-hidden="true"></i></span>
+                <strong>{{label}}</strong>
+                <span>{{desc}}</span>
+            </a>
+            {{/types}}
+        </div>
+    </dialog>
+</div>
+{{#js}}
+(function() {
+    var root = document.querySelector('[data-region="rb-manage"]');
+    if (!root) {
+        return;
+    }
+    var dialog = root.querySelector('[data-region="rb-add-dialog"]');
+    root.querySelectorAll('[data-action="rb-add"]').forEach(function(button) {
+        button.addEventListener('click', function() {
+            dialog.showModal();
+        });
+    });
+    root.querySelector('[data-action="rb-close"]').addEventListener('click', function() {
+        dialog.close();
+    });
+    // Click on the backdrop closes the dialog.
+    dialog.addEventListener('click', function(e) {
+        if (e.target === dialog) {
+            dialog.close();
+        }
+    });
+    var order = root.querySelector('[data-action="rb-order"]');
+    order.addEventListener('click', function() {
+        var on = root.classList.toggle('is-ordering');
+        order.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+})();
+// Show/hide switch and up/down buttons work without reloading the page (links still work without JavaScript);
+// removing participants asks first in a Moodle dialog.
+require(['local_ruangbelajar/quick'], function(Quick) {
+    Quick.confirmForms();
+    Quick.manage();
+});
+{{/js}}

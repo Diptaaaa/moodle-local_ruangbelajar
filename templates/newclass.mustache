@@ -1,0 +1,130 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ruangbelajar/newclass
+
+    "Buat kelas": program (decides the brand), code = Excel ID, name, position, and a summary
+    of the outlets and employees the class gets.
+
+    Example context (json):
+    {
+        "action": "#", "sesskey": "x", "backurl": "#", "fullname": "", "shortname": "",
+        "programs": [{"value": 3, "label": "Kedai Contoh", "selected": false, "brand": "kd", "brandname": "Kedai Contoh",
+                      "summary": "{}"}],
+        "positions": [{"value": "", "label": "Semua", "selected": true}],
+        "haserrors": false, "moodleurl": "#"
+    }
+}}
+<div class="rb-page rb-newclass">
+    <a class="rb-back" href="{{backurl}}"><i class="fa fa-arrow-left" aria-hidden="true"></i> {{#str}}trainer_title, local_ruangbelajar{{/str}}</a>
+    <span class="rb-eyebrow">{{#str}}trainer_title, local_ruangbelajar{{/str}}</span>
+    <h1 class="rb-title rb-display">{{#str}}newclass_title, local_ruangbelajar{{/str}}</h1>
+    <p class="rb-subtitle">{{#str}}newclass_intro, local_ruangbelajar{{/str}}</p>
+
+    <form class="rb-newclass-form" method="post" action="{{action}}" data-rb-once data-rb-newclass novalidate>
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+
+        <div class="rb-newclass-field">
+            <div class="rb-newclass-labelrow">
+                <label for="rb-nc-program" class="form-label">{{#str}}newclass_program, local_ruangbelajar{{/str}}</label>
+                <span class="rb-brandpill" data-rb-ncpill hidden></span>
+            </div>
+            <select id="rb-nc-program" name="program" class="form-select {{#err_program}}is-invalid{{/err_program}}" required
+                    aria-describedby="rb-nc-brand{{#err_program}} rb-nc-program-err{{/err_program}}" {{#err_program}}aria-invalid="true"{{/err_program}}>
+                <option value="">{{#str}}newclass_program_pick, local_ruangbelajar{{/str}}</option>
+                {{#programs}}<option value="{{value}}" data-brand="{{brand}}" data-brandname="{{brandname}}" data-summary="{{summary}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/programs}}
+            </select>
+            <p class="rb-newclass-help" id="rb-nc-brand" data-rb-ncbrand data-label="{{#str}}newclass_brandline, local_ruangbelajar, __B__{{/str}}">{{#str}}newclass_brand_help, local_ruangbelajar{{/str}}</p>
+            {{#err_program}}<p class="rb-newclass-err" id="rb-nc-program-err">{{err_program}}</p>{{/err_program}}
+        </div>
+
+        <div class="rb-newclass-field">
+            <label for="rb-nc-code" class="form-label">{{#str}}newclass_code, local_ruangbelajar{{/str}}</label>
+            <input type="text" id="rb-nc-code" name="shortname" value="{{shortname}}" class="form-control rb-newclass-code {{#err_shortname}}is-invalid{{/err_shortname}}"
+                   maxlength="100" required autocapitalize="characters" spellcheck="false" aria-describedby="rb-nc-code-help{{#err_shortname}} rb-nc-code-err{{/err_shortname}}"
+                   {{#err_shortname}}aria-invalid="true"{{/err_shortname}}>
+            <p class="rb-newclass-help" id="rb-nc-code-help">{{#str}}newclass_code_help, local_ruangbelajar{{/str}}</p>
+            {{#err_shortname}}<p class="rb-newclass-err" id="rb-nc-code-err">{{err_shortname}}</p>{{/err_shortname}}
+        </div>
+
+        <div class="rb-newclass-field">
+            <label for="rb-nc-name" class="form-label">{{#str}}newclass_name, local_ruangbelajar{{/str}}</label>
+            <input type="text" id="rb-nc-name" name="fullname" value="{{fullname}}" class="form-control {{#err_fullname}}is-invalid{{/err_fullname}}"
+                   maxlength="254" required placeholder="{{#str}}newclass_name_ph, local_ruangbelajar{{/str}}"
+                   {{#err_fullname}}aria-describedby="rb-nc-name-err" aria-invalid="true"{{/err_fullname}}>
+            {{#err_fullname}}<p class="rb-newclass-err" id="rb-nc-name-err">{{err_fullname}}</p>{{/err_fullname}}
+        </div>
+
+        <fieldset class="rb-newclass-field">
+            <legend class="form-label">{{#str}}position_field, local_ruangbelajar{{/str}}</legend>
+            <div class="rb-segment rb-segment-3" role="radiogroup">
+                {{#positions}}<label class="rb-segment-option"><input type="radio" name="position" value="{{value}}" {{#selected}}checked{{/selected}}> <span>{{label}}</span></label>{{/positions}}
+            </div>
+            <p class="rb-newclass-help">{{#str}}newclass_position_help, local_ruangbelajar{{/str}}</p>
+        </fieldset>
+
+        <p class="rb-newclass-summary" data-rb-ncsummary hidden
+           data-label="{{#str}}newclass_summary, local_ruangbelajar, { "outlets": "__O__", "count": "__C__", "people": "__P__" }{{/str}}"
+           data-none="{{#str}}newclass_summary_none, local_ruangbelajar{{/str}}"><i class="fa fa-circle-info" aria-hidden="true"></i> <span></span></p>
+
+        <button type="submit" class="btn btn-primary rb-newclass-submit"><i class="fa fa-plus" aria-hidden="true"></i> {{#str}}newclass_submit, local_ruangbelajar{{/str}}</button>
+        <p class="rb-newclass-help"><a href="{{moodleurl}}">{{#str}}newclass_moodle, local_ruangbelajar{{/str}}</a></p>
+    </form>
+</div>
+{{#js}}
+// The program shows its brand; the summary lists the outlets and the employees (of the chosen position) the class gets.
+(function() {
+    var form = document.querySelector('[data-rb-newclass]');
+    if (!form) {
+        return;
+    }
+    var select = form.querySelector('#rb-nc-program');
+    var pill = form.querySelector('[data-rb-ncpill]');
+    var brandline = form.querySelector('[data-rb-ncbrand]');
+    var box = form.querySelector('[data-rb-ncsummary]');
+    var update = function() {
+        var option = select.options[select.selectedIndex];
+        var picked = form.querySelector('input[name="position"]:checked');
+        var pos = picked ? picked.value : '';
+        if (!option || !option.value) {
+            pill.hidden = true;
+            box.hidden = true;
+            return;
+        }
+        pill.hidden = false;
+        pill.className = 'rb-brandpill rb-brandpill-' + option.dataset.brand;
+        pill.textContent = option.dataset.brandname;
+        brandline.textContent = brandline.dataset.label.replace('__B__', option.dataset.brandname);
+        var data = JSON.parse(option.dataset.summary || '{}');
+        var outlets = data.outlets || [];
+        box.hidden = false;
+        box.querySelector('span').textContent = outlets.length
+            ? box.dataset.label.replace('__O__', outlets.join(', ')).replace('__C__', outlets.length)
+                .replace('__P__', (data.counts || {})[pos] || 0)
+            : box.dataset.none;
+    };
+    select.addEventListener('change', update);
+    form.querySelectorAll('input[name="position"]').forEach(function(radio) {
+        radio.addEventListener('change', update);
+    });
+    update();
+})();
+// A second tap does not create the class twice.
+require(['local_ruangbelajar/quick'], function(Quick) {
+    Quick.once();
+});
+{{/js}}
