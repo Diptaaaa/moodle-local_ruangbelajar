@@ -6,7 +6,7 @@ Moodle itu lengkap, tetapi buat karyawan outlet yang belajar lewat HP di sela sh
 
 *A Moodle plugin for multi-outlet staff training: join with one branch code, learn on a phone, get a verifiable certificate. Trainers see progress per outlet.*
 
-**[Tampilan](#tampilan)** · **[Fitur](#fitur)** · **[Cara kerja](#cara-kerja)** · **[Pasang](#pasang)** · **[Sesuaikan](#sesuaikan-untuk-perusahaan-lain)**
+**[Tampilan](#tampilan)** · **[Fitur](#fitur)** · **[Cara kerja](#cara-kerja)** · **[Pasang](#pasang)** · **[Sesuaikan](#sesuaikan-untuk-perusahaan-lain)** · **[Tema pasangan](#tema-pasangan)**
 
 > Versi ini dibuat untuk portofolio. Semua brand, cabang, dan orang di dalamnya fiktif, dan logo serta gambarnya dibuat baru.
 
@@ -83,6 +83,10 @@ Setelah terpasang, buat kategori kursus sebagai program, tambahkan kelas dan cab
 | Logo, maskot, dan pola | folder `pix` |
 | Font judul | variabel CSS `--rb-font-display` di tema |
 | Penanda tangan, posisi, dan watermark | halaman pengaturan plugin |
+
+## Tema pasangan
+
+Plugin ini jalan di tema Boost bawaan Moodle. Supaya halaman masuk, kuis, dan tugasnya ikut senada, pasang juga [tema Ruang Belajar](https://github.com/Diptaaaa/moodle-theme_ruangbelajar). Nama dan warna brandnya bisa diganti lewat pengaturan.
 
 ## Batasannya
 
